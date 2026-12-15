@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/logo.png">
-    <img width="480" src="assets/logo-light.svg" alt="Syrian Demon List">
+    <source media="(prefers-color-scheme: dark)" srcset="previews-v3/logo3.png">
+    <img width="480" src="previews-v3/logo3-light.svg" alt="Syrian Demon List">
   </picture>
 </p>
 
@@ -19,7 +19,7 @@
 </p>
 
 <p align="center">
-  <a href="assets/list.png"><img src="assets/list.png" width="100%" alt="LIMBO at number one on the Syrian Demon List, with its creators, showcase and record requirements"></a>
+  <a href="previews-v3/list.png"><img src="previews-v3/list.png" width="100%" alt="LIMBO at number one on the Syrian Demon List, with its creators, showcase and record requirements"></a>
 </p>
 
 <p align="center">
@@ -36,16 +36,16 @@ Follow a player into the leaderboard to see how each clear contributed to their 
 <details>
 <summary><strong>View the desktop leaderboard and governorate map</strong></summary>
 
-![Syria’s governorate map and zeinbgr’s hardest completions](assets/leaderboard.png)
+![Syria’s governorate map and zeinbgr’s hardest completions](previews-v3/leaderboard.png)
 
 </details>
 
 ## On mobile
 
 <p align="center">
-  <a href="assets/mobile-list.png"><img src="assets/mobile-list.png" width="31%" alt="Searchable level rankings on mobile"></a>&nbsp;
-  <a href="assets/mobile-leaderboard.png"><img src="assets/mobile-leaderboard.png" width="31%" alt="A player’s score, hardest level and completions"></a>&nbsp;
-  <a href="assets/mobile-roulette.png"><img src="assets/mobile-roulette.png" width="31%" alt="A 25-level roulette run starting with Acu"></a>
+  <a href="previews-v3/mobile-list.png"><img src="previews-v3/mobile-list.png" width="31%" alt="Searchable level rankings on mobile"></a>&nbsp;
+  <a href="previews-v3/mobile-leaderboard.png"><img src="previews-v3/mobile-leaderboard.png" width="31%" alt="A player’s score, hardest level and completions"></a>&nbsp;
+  <a href="previews-v3/mobile-roulette.png"><img src="previews-v3/mobile-roulette.png" width="31%" alt="A 25-level roulette run starting with Acu"></a>
 </p>
 
 **Try Demon Roulette.** Choose a run length and play the first random level. If you get 12%, you need at least 13% on the next level. Reach 100% before you run out of levels to win. Your browser saves the run automatically.
@@ -76,8 +76,8 @@ Use `/request` in GD Syria. Choose a correction, appeal or account merge and inc
 Paste a profile or level link into Discord. A profile card shows the player’s four hardest clears. A level card shows what it takes to qualify and who has already done it.
 
 <p align="center">
-  <a href="assets/player.png"><img src="assets/player.png" width="49%" alt="Player card for zeinbgr showing Trickshot, Judgement Knights, Cognition and RUST"></a>
-  <a href="assets/level.png"><img src="assets/level.png" width="49%" alt="Level card for LIMBO showing Slicer's 100% record"></a>
+  <a href="previews-v3/player.png"><img src="previews-v3/player.png" width="49%" alt="Player card for zeinbgr showing Trickshot, Judgement Knights, Cognition and RUST"></a>
+  <a href="previews-v3/level.png"><img src="previews-v3/level.png" width="49%" alt="Level card for LIMBO showing Slicer's 100% record"></a>
 </p>
 
 | Milestone | Discord role |
