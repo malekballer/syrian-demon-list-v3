@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo.png">
-    <img width="460" src="assets/logo-light.svg" alt="Syrian Demon List">
+    <img width="420" src="assets/logo-light.svg" alt="Syrian Demon List">
   </picture>
 </p>
 
@@ -12,22 +12,43 @@
 
 <p align="center">
   <a href="https://malekballer.github.io/syrian-demon-list/"><strong>Open the current list</strong></a>
+  &nbsp; · &nbsp; <a href="#on-mobile">Mobile</a>
   &nbsp; · &nbsp; <a href="#submit-a-record">Submit a record</a>
   &nbsp; · &nbsp; <a href="#discord">Discord</a>
   &nbsp; · &nbsp; <a href="https://github.com/malekballer/syrian-demon-list-v3/issues">Report a bug</a>
 </p>
 
-<br>
+<p align="center">
+  <a href="assets/list.png"><img src="assets/list.png" width="100%" alt="LIMBO at number one on the Syrian Demon List, with its creators, showcase and record requirements"></a>
+</p>
 
-![The v3 list with LIMBO selected, its creators, showcase video and qualifying percentage](assets/list.png)
+<p align="center">
+  <strong>133</strong> levels &nbsp; · &nbsp; <strong>211</strong> approved records &nbsp; · &nbsp; <strong>21</strong> ranked players<br>
+  <sub>V3 preview &nbsp; · &nbsp; 15 December 2026</sub>
+</p>
 
-<p align="center"><sub>V3 PREVIEW &nbsp; / &nbsp; LIMBO by Evasium and collaborators &nbsp; / &nbsp; Verified by BGram</sub></p>
+## From a level to its first victor
 
-## The Syrian leaderboard
+Open **LIMBO** and you’ll see two names with different roles. **BGram** verified the level. **Slicer** earned the first 100% record on SDL. The level page brings the showcase, qualifying percentage and player runs together.
 
-Select a governorate on the map to see who leads locally. Switch between points and completions, then open a player’s profile to see their hardest clears and the points each run earned.
+Follow a player into the leaderboard to see how each clear contributed to their score. Select a governorate on the map to compare local players, or switch the ranking from points to completions.
 
-![The map of Syria alongside zeinbgr’s profile and completed levels](assets/leaderboard.png)
+<details>
+<summary><strong>View the desktop leaderboard and governorate map</strong></summary>
+
+![Syria’s governorate map and zeinbgr’s hardest completions](assets/leaderboard.png)
+
+</details>
+
+## On mobile
+
+<p align="center">
+  <a href="assets/mobile-list.png"><img src="assets/mobile-list.png" width="31%" alt="Searchable level rankings on mobile"></a>&nbsp;
+  <a href="assets/mobile-leaderboard.png"><img src="assets/mobile-leaderboard.png" width="31%" alt="A player’s score, hardest level and completions"></a>&nbsp;
+  <a href="assets/mobile-roulette.png"><img src="assets/mobile-roulette.png" width="31%" alt="A 25-level roulette run starting with Judgement Knights"></a>
+</p>
+
+**Try Demon Roulette.** Choose a run length and play the first random level. If you get 12%, you need at least 13% on the next level. Reach 100% before you run out of levels to win. Your browser saves the run automatically.
 
 ## Submit a record
 
@@ -52,7 +73,7 @@ Use `/request` in GD Syria. Choose a correction, appeal or account merge and inc
 
 ## Discord
 
-Share a profile to show your four hardest completions, or share a level to show its qualifying percentage and top records.
+Paste a profile or level link into Discord. A profile card shows the player’s four hardest clears. A level card shows what it takes to qualify and who has already done it.
 
 <p align="center">
   <a href="assets/player.png"><img src="assets/player.png" width="49%" alt="Player card for zeinbgr showing Trickshot, Judgement Knights, Cognition and RUST"></a>
@@ -91,6 +112,12 @@ The Next.js website and Discord bot share a Supabase queue for records. Reviewer
 Takumi renders the share cards using the same leaderboard and approved records as the website.
 
 </details>
+
+## Help improve SDL
+
+For a website or bot bug, [open an issue](https://github.com/malekballer/syrian-demon-list-v3/issues/new) with the page or command, what you tried and what happened. Include your browser and screen size for layout issues.
+
+For a disputed record, account merge or private footage, use `/request` in GD Syria so only reviewers see the details.
 
 ---
 
