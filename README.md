@@ -1,7 +1,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/logo.png">
-    <img width="420" src="assets/logo-light.svg" alt="Syrian Demon List">
+    <img width="480" src="assets/logo-light.svg" alt="Syrian Demon List">
   </picture>
 </p>
 
@@ -45,7 +45,7 @@ Follow a player into the leaderboard to see how each clear contributed to their 
 <p align="center">
   <a href="assets/mobile-list.png"><img src="assets/mobile-list.png" width="31%" alt="Searchable level rankings on mobile"></a>&nbsp;
   <a href="assets/mobile-leaderboard.png"><img src="assets/mobile-leaderboard.png" width="31%" alt="A player’s score, hardest level and completions"></a>&nbsp;
-  <a href="assets/mobile-roulette.png"><img src="assets/mobile-roulette.png" width="31%" alt="A 25-level roulette run starting with Judgement Knights"></a>
+  <a href="assets/mobile-roulette.png"><img src="assets/mobile-roulette.png" width="31%" alt="A 25-level roulette run starting with Acu"></a>
 </p>
 
 **Try Demon Roulette.** Choose a run length and play the first random level. If you get 12%, you need at least 13% on the next level. Reach 100% before you run out of levels to win. Your browser saves the run automatically.
@@ -123,7 +123,6 @@ For a disputed record, account merge or private footage, use `/request` in GD Sy
 
 <p align="center">
   <a href="https://github.com/malekballer/syrian-demon-list">Original Syrian Demon List</a> &nbsp; · &nbsp;
-  <a href="https://github.com/TheShittyList/GDListTemplate">GDListTemplate</a> &nbsp; · &nbsp;
   <a href="https://aredl.net/">AREDL</a> &nbsp; · &nbsp;
   <a href="https://github.com/All-Rated-Extreme-Demon-List/Thumbnails">Level thumbnails</a>
 </p>
