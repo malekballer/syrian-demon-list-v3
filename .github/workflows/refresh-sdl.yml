@@ -1,0 +1,43 @@
+name: Refresh SDL data and previews
+
+on:
+  schedule:
+    - cron: '23 7 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sdl-public-refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: ${{ vars.SDL_PUBLIC_URL != '' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      SDL_PUBLIC_URL: ${{ vars.SDL_PUBLIC_URL }}
+      SDL_FORCE_CAPTURE: ${{ github.event_name == 'workflow_dispatch' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10
+      - run: |
+          printf '{"private":true}\n' > package.json
+          pnpm add --save-exact playwright@1.58.2
+          pnpm exec playwright install --with-deps chromium
+      - run: node scripts/refresh-sdl.mjs
+      - name: Publish the snapshot and screenshots
+        run: |
+          git add -- data/snapshot.json previews-v3
+          if git diff --cached --quiet; then exit 0; fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh SDL data and previews'
+          git push
