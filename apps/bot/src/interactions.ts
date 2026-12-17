@@ -84,7 +84,8 @@ async function decision(i: ButtonInteraction | ModalSubmitInteraction) {
   }
   if (action !== 'approve' && !(action === 'deny' && reason) && action !== 'place') return i.editReply('Invalid review.');
   const item = (await pendingRecords()).find(r => String(r.id) === id && Date.parse(r.created_at) === Number(stamp));
-  if (!item || item.player_id === staff.id) return i.editReply('Record changed, already reviewed or your own. Refresh /queue.');
+  if (!item) return i.editReply('This record changed or was already reviewed. Refresh /queue.');
+  if (item.player_id === staff.id && action !== 'deny') return i.editReply('You cannot approve your own record. Another reviewer must approve it.');
   const status = action === 'deny' ? 'rejected' : 'approved';
   const gdLevelId = action === 'place' ? Number(reason) : undefined;
   if (action === 'place') {

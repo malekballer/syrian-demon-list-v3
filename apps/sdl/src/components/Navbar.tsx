@@ -176,7 +176,6 @@ export default function Navbar() {
         </nav>
 
         <div className="nav__actions desktop-actions">
-          {!loading && !user && <Link className="glass-alpha-control" href="/settings">Settings</Link>}
           <a
             className="nav__icon"
             href="https://discord.gg/pPT7QK2cyv"
@@ -186,6 +185,14 @@ export default function Navbar() {
           >
             <img src="/assets/discord.svg" alt="Discord Logo" />
           </a>
+          {!loading && !user && (
+            <Link className="nav__icon" href="/settings" aria-label="Settings" title="Settings">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Z" />
+                <path d="m9.7 4.3.5-1.8h3.6l.5 1.8a2 2 0 0 0 2.9 1.2l1.6-.9 2.6 2.6-.9 1.6a2 2 0 0 0 1.2 2.9l1.8.5v3.6l-1.8.5a2 2 0 0 0-1.2 2.9l.9 1.6-2.6 2.6-1.6-.9a2 2 0 0 0-2.9 1.2l-.5 1.8h-3.6l-.5-1.8a2 2 0 0 0-2.9-1.2l-1.6.9-2.6-2.6.9-1.6a2 2 0 0 0-1.2-2.9L.5 15.8v-3.6l1.8-.5a2 2 0 0 0 1.2-2.9l-.9-1.6 2.6-2.6 1.6.9a2 2 0 0 0 2.9-1.2Z" transform="translate(1 1) scale(.9167)" />
+              </svg>
+            </Link>
+          )}
 
           {!loading && !user ? (
             <motion.button
