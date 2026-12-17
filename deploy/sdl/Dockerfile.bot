@@ -6,7 +6,7 @@ COPY apps/bot ./apps/bot
 COPY apps/sdl ./apps/sdl
 COPY packages/shared ./packages/shared
 COPY scripts/sync-updates.mjs ./scripts/sync-updates.mjs
-RUN pnpm install --frozen-lockfile --filter bot...
+RUN pnpm install --frozen-lockfile --filter bot... --filter sdl...
 RUN pnpm --filter bot build
 RUN mkdir -p /data && chown node:node /data
 ENV NODE_ENV=production SDL_DATA_DIR=/data
