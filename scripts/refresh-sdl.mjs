@@ -35,7 +35,7 @@ if (previous !== snapshot || process.env.SDL_FORCE_CAPTURE === 'true') {
   }
   async function capture(name, route, mobile, prepare) {
     await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 840 });
-    const navigation = await page.goto(new URL(route, origin), { waitUntil: 'domcontentloaded' });
+    const navigation = await page.goto(new URL(route, origin).href, { waitUntil: 'domcontentloaded' });
     if (!navigation?.ok() || new URL(page.url()).origin !== origin.origin) throw new Error(`Could not load ${route}.`);
     await prepare();
     await page.evaluate(async () => {
