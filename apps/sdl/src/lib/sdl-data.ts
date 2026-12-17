@@ -197,7 +197,15 @@ async function fetchSdlDataUncached(): Promise<SdlPageData> {
   return { levels, bannedUsernames };
 }
 
-export const getSdlData = cache(unstable_cache(fetchSdlDataUncached, ['sdl-data'], { revalidate: 60 }));
+const getCachedSdlData = unstable_cache(async () => {
+  const data = await fetchSdlDataUncached();
+  return { ...data, bannedUsernames: [...data.bannedUsernames] };
+}, ['sdl-data-v2'], { revalidate: 60 });
+
+export const getSdlData = cache(async (): Promise<SdlPageData> => {
+  const data = await getCachedSdlData();
+  return { ...data, bannedUsernames: new Set(data.bannedUsernames) };
+});
 
 export async function fetchLeaderboardData(): Promise<LeaderboardData> {
   const [rankedList, allApprovedRecords, bannedUsernames, allSyrianPlayers] = await Promise.all([
