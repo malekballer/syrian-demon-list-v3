@@ -1,0 +1,2310 @@
+
+.site-footer {
+    width: 100%;
+    box-sizing: border-box;
+    background: rgba(0, 18, 16, 0.95);
+    border-top: 1px solid rgba(185, 167, 121, 0.25);
+    padding: 3.5rem 2rem 2rem;
+    margin-top: auto;
+    backdrop-filter: blur(12px);
+    position: relative !important;
+    z-index: 5;
+    flex-shrink: 0;
+}
+
+.site-footer__inner {
+    max-width: 1400px;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
+}
+
+.site-footer__grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 2.5rem;
+    align-items: flex-start;
+}
+
+.site-footer__brand {
+    display: flex;
+    flex-direction: column;
+    gap: 0.85rem;
+    max-width: 340px;
+}
+
+.site-footer__brand-row {
+    display: flex;
+    align-items: center;
+    gap: 0.65rem;
+    flex-wrap: wrap;
+}
+
+.site-footer__logo {
+    width: 32px;
+    height: 32px;
+    object-fit: contain;
+}
+
+.site-footer__name {
+    font-family: 'Hayyakum Allah', 'Lexend Deca', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 400;
+    color: #ffffff;
+}
+
+.site-footer__version {
+    font-size: 0.72rem;
+    color: #002623;
+    background: #b9a779;
+    padding: 2px 7px;
+    border-radius: 6px;
+    font-weight: 800;
+    letter-spacing: 0.4px;
+}
+
+.site-footer__description {
+    font-size: 0.88rem;
+    opacity: 0.75;
+    line-height: 1.6;
+    color: #edebe0;
+    margin: 0;
+}
+
+.site-footer__column {
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.site-footer__column-title {
+    font-size: 0.75rem;
+    font-weight: 800;
+    color: #b9a779;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+}
+
+.site-footer__links {
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+}
+
+.site-footer__links a {
+    color: #edebe0;
+    opacity: 0.75;
+    text-decoration: none;
+    transition: color 0.2s, opacity 0.2s;
+}
+
+.site-footer__links a:hover {
+    color: #b9a779;
+    opacity: 1;
+}
+
+.site-footer__divider {
+    width: 100%;
+    height: 1px;
+    background: rgba(185, 167, 121, 0.15);
+}
+
+.site-footer__bottom {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    font-size: 0.82rem;
+    opacity: 0.75;
+    color: #edebe0;
+}
+
+.site-footer__socials {
+    display: flex;
+    align-items: center;
+    gap: 1.25rem;
+}
+
+.site-footer__socials a {
+    color: #edebe0;
+    transition: color 0.2s;
+}
+
+.site-footer__socials a:hover {
+    color: #b9a779;
+}
+
+@media screen and (max-width: 640px) {
+    .site-footer {
+        padding: 2.5rem 1rem 1.5rem;
+        margin-top: 2rem;
+    }
+
+    .home-partners-grid {
+        grid-template-columns: 1fr !important;
+        max-width: 340px !important;
+    }
+}
+
+@font-face {
+    font-family: 'Hayyakum Allah';
+    src: url('https://syrian.zone/syid-assets/fonts/HayyakumAllah/WOFF/HayyakumAllah-Regular.woff') format('woff');
+    font-weight: normal;
+    font-style: normal;
+}
+
+/* ============================================================
+   DESIGN TOKENS & PALETTE (Primary #002623 & Accent #b9a779)
+   ============================================================ */
+:root {
+    --color-background: #002623;
+    --color-on-background: #edebe0;
+    --color-background-hover: #05332f;
+    --color-on-background-hover: #ffffff;
+    --color-primary: #b9a779 !important;
+    --color-accent-gold: #b9a779;
+    --color-accent-gold-hover: #c0a25c;
+    --color-on-primary: #002623;
+    --color-error: #de0000;
+    --color-on-error: #ffffff;
+    --color-border-subtle: rgba(185, 167, 121, 0.25);
+}
+
+main.dark,
+header.dark,
+.dark {
+    color-scheme: dark;
+    --color-background: #002623;
+    --color-on-background: #edebe0;
+    --color-background-hover: #05332f;
+    --color-on-background-hover: #ffffff;
+    --color-primary: #b9a779 !important;
+    --color-primary-disabled: #081816;
+    --color-on-primary: #002623;
+    --color-error: #de0000;
+    --color-on-error: #ffffff;
+}
+
+/* ============================================================
+   GLOBAL BODY & SEAMLESS MOSAIC TILE BACKGROUND
+   ============================================================ */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    font-family: 'Lexend Deca', sans-serif !important;
+    background-color: #002623 !important;
+    color: #edebe0;
+    background-image: url("/assets/mosaic.png") !important;
+    background-repeat: repeat !important;
+    background-size: 180px 180px !important;
+    background-attachment: fixed !important;
+    zoom: 1.1;
+    min-height: calc(100dvh / 1.1);
+}
+
+body#app {
+    height: auto !important;
+    max-height: none !important;
+    min-height: calc(100dvh / 1.1) !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+.page-leaderboard-container {
+    overflow-x: hidden !important;
+}
+
+header,
+main {
+    background-color: transparent;
+    color: var(--color-on-background);
+}
+
+/* ============================================================
+   EXTRA-WIDE FLOATING PILL NAVBAR
+   ============================================================ */
+header {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 2.5rem !important;
+    height: 4.5rem !important;
+    background-color: rgba(0, 38, 35, 0.9) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(185, 167, 121, 0.35) !important;
+    border-radius: 9999px !important;
+    width: 98.5% !important;
+    max-width: 1980px !important;
+    margin: 0.75rem auto 0 auto !important;
+    position: sticky !important;
+    top: 0.75rem !important;
+    z-index: 1000 !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.1) !important;
+    box-sizing: border-box !important;
+}
+
+header .logo {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    justify-self: start !important;
+    flex: 0 0 auto !important;
+}
+
+header .logo img.nav__logo {
+    width: 42px !important;
+    height: 42px !important;
+    object-fit: contain !important;
+}
+
+header .logo h2 {
+    font-family: 'Hayyakum Allah', sans-serif !important;
+    font-size: 2rem !important;
+    font-weight: normal !important;
+    color: #ffffff !important;
+    margin: 0 !important;
+    transform: translateY(3px);
+}
+
+header .logo p {
+    font-family: 'Lexend Deca', sans-serif;
+    font-size: 0.7rem !important;
+    color: #002623 !important;
+    background: #b9a779 !important;
+    padding: 2px 6px !important;
+    border-radius: 6px !important;
+    margin: 0 !important;
+    font-weight: 700;
+}
+
+header .nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2.5rem !important;
+    flex: 1 !important;
+    margin: 0 1rem !important;
+}
+
+header .nav__actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    flex: 0 0 auto !important;
+}
+
+/* ============================================================
+   FORCE FLAT SOLID WHEAT COLOR ON ALL CTA BUTTONS
+   ============================================================ */
+button.syrian-cta,
+a.syrian-cta,
+.nav__actions .syrian-cta {
+    background: #b9a779 !important;
+    background-image: none !important;
+    color: #002623 !important;
+    font-weight: 800 !important;
+    border: none !important;
+    cursor: pointer;
+    box-shadow: 0 4px 12px rgba(185, 167, 121, 0.35);
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+button.syrian-cta:hover,
+a.syrian-cta:hover {
+    background: #c5b487 !important;
+    background-image: none !important;
+    transform: translateY(-1px);
+    filter: brightness(1.05);
+}
+
+/* ============================================================
+   MAIN THREE-COLUMN LAYOUT (Wider Left & Right Columns)
+   ============================================================ */
+/* Restores full 460px list width & uses minmax(0, 1fr) so middle column can never push Editors off-screen */
+/* 1. Full Desktop (1920px): Restores wide 440px list cards and guarantees all 3 columns fit on screen */
+main, main.page-list {
+    flex: 1;
+    display: grid !important;
+    grid-template-columns: 440px minmax(0, 1fr) 420px !important;
+    gap: 1.5rem !important;
+    padding: 0.75rem 1.5rem !important;
+    width: 100% !important;
+    max-width: 1980px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+    height: calc(100vh - 90px) !important;
+    overflow: hidden !important;
+}
+
+/* 2. Smaller Laptops (1200px - 1440px): Proportionally scales columns so the right column NEVER disappears */
+@media screen and (max-width: 1440px) {
+    main, main.page-list {
+        grid-template-columns: 360px minmax(0, 1fr) 350px !important;
+        gap: 1rem !important;
+        padding: 0.75rem 1rem !important;
+    }
+}
+
+@media screen and (max-width: 1200px) and (min-width: 1025px) {
+    main, main.page-list {
+        grid-template-columns: 310px minmax(0, 1fr) 300px !important;
+        gap: 0.75rem !important;
+        padding: 0.75rem 0.75rem !important;
+    }
+}
+
+@media screen and (min-width: 1025px) {
+    :root {
+        --desktop-gutter: clamp(1rem, 1.4vw, 2.5rem);
+        --desktop-panel-gap: clamp(0.75rem, 1vw, 1.5rem);
+    }
+
+    main.page-list {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1.75fr) minmax(0, 1fr) !important;
+        gap: var(--desktop-panel-gap) !important;
+        padding-inline: var(--desktop-gutter) !important;
+        max-width: none !important;
+    }
+}
+
+/* Prevents any child from blowing out column widths */
+.list-container,
+.level-container,
+.meta-container {
+    min-width: 0 !important;
+}
+
+main > div,
+.list-container,
+.meta-container {
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 4px;
+}
+
+.level-container {
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 4px;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    width: 100% !important;
+}
+
+.level-container > .level {
+    width: 100% !important;
+    margin: 0 auto !important;
+}
+
+/* ============================================================
+   HERO LEVEL CARD COMPONENT (Centering & Gap Fix)
+   ============================================================ */
+.hero-level-card {
+    position: relative;
+    width: 100%;
+    border-radius: 16px;
+    overflow: hidden;
+    border: 1px solid var(--color-border-subtle);
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+    background: #001f1c;
+    color: #ffffff;
+    display: flex;
+    flex-direction: column;
+    padding: 20px 24px !important;
+    box-sizing: border-box;
+}
+
+.hero-bg {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background-size: cover;
+    background-position: center;
+    filter: brightness(0.4) contrast(1.1);
+    z-index: 1;
+}
+
+.hero-overlay {
+    position: absolute;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: linear-gradient(180deg, rgba(0,38,35,0.3) 0%, rgba(0,26,24,0.95) 100%);
+    z-index: 2;
+}
+
+.hero-content {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 12px !important;
+}
+
+/* 1. Header Bar Alignment Fix (Centers Title with Rank Badge) */
+.hero-content > div:first-child {
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important; /* Forces title and #1 badge onto the exact same horizontal center line */
+    gap: 1rem !important;
+    margin-bottom: 0 !important;
+    min-height: 52px !important;
+}
+
+/* 2. Vertically Centered Title */
+.hero-title {
+    margin: 0 !important;
+    padding: 0 !important;
+    font-size: 2.2rem !important;
+    line-height: 1.2 !important; /* Smooth line-height to prevent vertical text clipping */
+    display: flex !important;
+    align-items: center !important;
+    height: 100% !important;
+}
+
+.hero-content span.hero-rank-badge.type-label-lg {
+    font-size: 1.6rem !important;
+    font-weight: 900 !important;
+    color: #b9a779 !important;
+    background: rgba(0, 38, 35, 0.95) !important;
+    padding: 0.4rem 1.4rem !important;
+    height: 52px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(185, 167, 121, 0.4) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.6) !important;
+    box-sizing: border-box !important;
+}
+
+.hero-stats-row {
+    display: grid !important;
+    grid-template-columns: repeat(auto-fit, minmax(95px, 1fr)) !important;
+    gap: 8px !important;
+    margin-top: 2px !important;
+    width: 100% !important;
+}
+
+.stat-pill {
+    display: flex !important;
+    align-items: center !important;
+    gap: 8px !important;
+    background: rgba(0, 20, 18, 0.85) !important;
+    backdrop-filter: blur(16px) !important;
+    padding: 7px 10px !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(185, 167, 121, 0.2) !important;
+    min-width: 0 !important;
+    box-sizing: border-box !important;
+}
+
+.stat-pill > div[style*="border-radius: 50%"],
+.stat-pill img {
+    width: 28px !important;
+    height: 28px !important;
+    flex-shrink: 0 !important;
+}
+
+/* ============================================================
+   AREDL BANNER CARDS
+   ============================================================ */
+table.list,
+.leaderboard-container table.completed-list {
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+    width: 100% !important;
+}
+
+table.list td.level,
+.leaderboard-container table.completed-list td.level {
+    width: 100% !important;
+    padding: 0 !important;
+}
+
+table.list td.level button,
+.leaderboard-container table.completed-list td.level button {
+    position: relative !important;
+    overflow: hidden !important;
+    width: 100% !important;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    text-align: left !important;
+    padding: 0 1.25rem !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    outline: none !important;
+    -webkit-appearance: none !important;
+    appearance: none !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    border-radius: 10px !important;
+    -webkit-mask-image: -webkit-radial-gradient(white, black) !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    transition: border-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease !important;
+}
+
+table.list td.level button::before,
+.leaderboard-container table.completed-list td.level button::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: linear-gradient(90deg, rgba(0, 24, 22, 0.75) 0%, rgba(0, 38, 35, 0.45) 55%, rgba(0, 38, 35, 0.15) 100%) !important;
+    z-index: 1 !important;
+    border-radius: inherit !important;
+    transition: background 0.2s ease !important;
+}
+
+table.list td.level button span,
+table.list td.level button p,
+table.list td.level button h2,
+table.list td.level button div,
+.leaderboard-container table.completed-list td.level button * {
+    position: relative !important;
+    z-index: 2 !important;
+    margin: 0 !important;
+}
+
+table.list td.level button h2,
+table.list td.level button span.level-name,
+.leaderboard-container table.completed-list td.level button span.level-name {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 1.05rem !important;
+    font-weight: 700 !important;
+    color: #edebe0 !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
+}
+
+table.list td.level:not(.active) button:hover,
+.leaderboard-container table.completed-list td.level button:hover {
+    border-color: rgba(185, 167, 121, 0.6) !important;
+    transform: translateX(3px) !important;
+}
+
+table.list td.level:not(.active) button:hover::before,
+.leaderboard-container table.completed-list td.level button:hover::before {
+    background: linear-gradient(90deg, rgba(0, 24, 22, 0.65) 0%, rgba(0, 38, 35, 0.35) 55%, rgba(0, 38, 35, 0.1) 100%) !important;
+}
+
+table.list td.level.active button {
+    border: 1.5px solid #b9a779 !important;
+    box-shadow: 0 0 16px rgba(185, 167, 121, 0.3) !important;
+}
+
+table.list td.level.active button::before {
+    background: linear-gradient(90deg, rgba(185, 167, 121, 0.85) 0%, rgba(185, 167, 121, 0.5) 60%, rgba(0, 38, 35, 0.3) 100%) !important;
+}
+
+table.list td.level.active button h2,
+table.list td.level.active button span {
+    color: #002623 !important;
+    font-weight: 800 !important;
+    text-shadow: none !important;
+}
+
+table.list td.rank,
+.leaderboard-container table.completed-list td.rank,
+.leaderboard-container table.players-list td.rank {
+    padding: 0 8px 0 0 !important;
+    vertical-align: middle !important;
+    width: 56px !important;
+}
+
+table.list td.rank p,
+table.list td.rank div,
+.leaderboard-container table.completed-list td.rank p,
+.leaderboard-container table.players-list td.rank p {
+    background: rgba(0, 20, 18, 0.85) !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    border-radius: 10px !important;
+    color: #b9a779 !important;
+    font-weight: 800 !important;
+    font-size: 0.95rem !important;
+    width: 56px !important;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+
+/* ============================================================
+   LEADERBOARD PLAYER LIST CARDS (Pusab Text Clipping Fix)
+   ============================================================ */
+.leaderboard-container table.players-list {
+    border-collapse: separate !important;
+    border-spacing: 0 8px !important;
+    width: 100% !important;
+}
+
+.leaderboard-container table.players-list td.rank {
+    padding: 0 8px 0 0 !important;
+    vertical-align: middle !important;
+    width: 56px !important;
+}
+
+.leaderboard-container table.players-list td.rank p {
+    background: rgba(0, 20, 18, 0.85) !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    border-radius: 10px !important;
+    color: #b9a779 !important;
+    font-weight: 800 !important;
+    font-size: 0.95rem !important;
+    width: 56px !important;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3) !important;
+}
+
+.leaderboard-container table.players-list td.player {
+    width: 100% !important;
+    padding: 0 !important;
+    vertical-align: middle !important;
+}
+
+.leaderboard-container table.players-list td.player button {
+    position: relative !important;
+    width: 100% !important;
+    height: 56px !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    padding: 0 0.85rem !important;
+    box-sizing: border-box !important;
+    cursor: pointer !important;
+    background: rgba(0, 20, 18, 0.65) !important;
+    border: 1px solid rgba(185, 167, 121, 0.2) !important;
+    border-radius: 10px !important;
+    transition: background 0.2s ease, border-color 0.2s ease, transform 0.15s ease !important;
+    overflow: visible !important;
+}
+
+.leaderboard-container table.players-list td.player button:hover {
+    background: rgba(185, 167, 121, 0.15) !important;
+    border-color: rgba(185, 167, 121, 0.4) !important;
+    transform: translateX(3px) !important;
+}
+
+.leaderboard-container table.players-list td.player.active button {
+    background: #b9a779 !important;
+    border-color: #b9a779 !important;
+    box-shadow: 0 0 12px rgba(185, 167, 121, 0.35) !important;
+}
+
+.leaderboard-container table.players-list td.player.active button *:not(.staff-badge-container):not(.staff-badge-container *):not(.staff-badge-wrap):not(.staff-badge-wrap *):not(.role-tooltip) {
+    color: #002623 !important;
+    font-weight: 800 !important;
+}
+
+.leaderboard-container table.players-list .player-info {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.75rem !important;
+    flex: 1 !important;
+    min-width: 0 !important;
+    height: 100% !important;
+}
+
+.leaderboard-container table.players-list img.player-pfp {
+    width: 34px !important;
+    height: 34px !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    border: 1.5px solid #b9a779 !important;
+    flex-shrink: 0 !important;
+}
+
+.leaderboard-container table.players-list span.player-name {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 0.95rem !important;
+    font-weight: 700 !important;
+    color: #edebe0;
+    line-height: 0.95 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+
+.leaderboard-container table.players-list span.player-score {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 0.9rem !important;
+    font-weight: 800 !important;
+    color: #b9a779;
+    line-height: 0.95 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+
+.leaderboard-container table.players-list span.player-subtext {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 0.72rem !important;
+    opacity: 0.75 !important;
+    line-height: 0.95 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: block !important;
+}
+
+
+/* ============================================================
+   SUBMISSION RULES SPECIFIC FIX
+   ============================================================ */
+.rules-list .rule-card,
+.page-rules .rule-item {
+    background: rgba(0, 38, 35, 0.6) !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    border-radius: 12px !important;
+}
+
+.page-rules span,
+.page-rules [class*="rule"] span,
+.rules-list span,
+.rule-number, 
+.rules-list .number, 
+.rule-step-number,
+.rule-badge,
+.rule-num {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-style: normal !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    line-height: 1 !important;
+    background-color: #b9a779 !important;
+    color: #002623 !important;
+    border: none !important;
+    border-radius: 8px !important;
+    min-width: 28px !important;
+    height: 28px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+}
+
+.page-rules p,
+.rules-list p {
+    color: #edebe0 !important;
+    margin: 0 !important;
+    font-size: 1rem !important;
+    line-height: 1.5 !important;
+}
+
+/* ============================================================
+   SINGLE COLUMN PAGE LAYOUT OVERRIDE
+   ============================================================ */
+main:has(.page-rules),
+main.page-rules-container,
+main.page-rules,
+main:has(.page-queue),
+main.page-queue {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: flex-start !important;
+    grid-template-columns: none !important;
+    width: 100% !important;
+    max-width: 1000px !important;
+    margin: 0 auto !important;
+    height: auto !important;
+    overflow: visible !important;
+}
+
+/* Allow scrollable pages to grow naturally and push footer to the bottom */
+main:has(.home-page-wrapper),
+.home-page-wrapper,
+main.submit-page,
+main.page-rules,
+main:has(.page-rules),
+main:has(.page-queue),
+main.page-queue,
+main.admin-panel-page {
+    display: block !important;
+    grid-template-columns: none !important;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 1 0 auto !important;
+}
+
+main.page-roulette {
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
+    flex: 1 0 auto !important;
+}
+
+/* Keep split-pane pages contained inside main so footer sits below them */
+main.page-list,
+main.page-leaderboard-container {
+    flex-shrink: 0;
+    height: calc(100dvh / 1.1 - 85px) !important;
+    min-height: calc(100dvh / 1.1 - 85px) !important;
+}
+
+.page-rules {
+    width: 100% !important;
+    max-width: 1024px !important;
+    margin: 0 auto !important;
+}
+
+/* ============================================================
+   WHEAT OVERRIDES & BADGES
+   ============================================================ */
+.editor-card img:not(.avatar),
+.role-icon,
+.editor-badge img {
+    width: 16px;
+    height: 16px;
+    object-fit: contain;
+    vertical-align: middle;
+}
+
+/* .editor-card img[src*="svg"]:onerror {
+    display: none !important;
+} */
+
+.list .type-label-lg.active,
+.list-item.selected,
+span.tag, 
+div.tag, 
+.badge, 
+.level-tags span,
+.version,
+.version-tag,
+span.version {
+    background-color: #b9a779 !important;
+    background-image: none !important;
+    border-color: #b9a779 !important;
+    color: #002623 !important;
+    font-weight: 800 !important;
+}
+
+.level-container button[style*="border: 1px solid #007A3D"],
+.level-container button[style*="background:"] {
+    background-color: rgba(185, 167, 121, 0.15) !important;
+    border: 1px solid #b9a779 !important;
+    color: #b9a779 !important;
+}
+
+.level-container button[style*="background: rgb(0, 122, 61)"],
+.level-container button[style*="background: #007A3D"] {
+    background-color: #b9a779 !important;
+    color: #002623 !important;
+}
+
+.profile-card img, 
+.user-profile img, 
+.leaderboard-container img,
+img.avatar,
+.profile-icon-wrap,
+.player-avatar,
+.profile-card,
+.user-profile {
+    border-color: #b9a779 !important;
+}
+
+.editor-card *, .activity-card * {
+    color: #edebe0 !important;
+}
+
+input:focus, 
+select:focus, 
+textarea:focus,
+.search-input:focus {
+    border-color: #b9a779 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(185, 167, 121, 0.35) !important;
+}
+
+/* Lock horizontal scrolling globally without breaking sticky navbar/search */
+html {
+    width: 100% !important;
+    max-width: 100vw !important;
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    margin: 0 !important;
+    padding: 0 !important;
+}
+
+body,
+body#app {
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+html::-webkit-scrollbar {
+    display: none !important;
+}
+
+/* ============================================================
+   GLOBAL MOBILE RESPONSIVE MASTER FIX (< 1024px)
+   ============================================================ */
+@media screen and (max-width: 1024px) {
+    main,
+    main.page-list,
+    main.page-leaderboard-container,
+    main.page-roulette,
+    main.admin-panel-page {
+        margin-top: 0 !important;
+    }
+
+    body#app {
+        zoom: 1 !important;
+        min-height: 100dvh !important;
+    }
+
+    header {
+        position: sticky !important;
+        top: 0 !important;
+        z-index: 1000 !important;
+        flex-direction: column !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding: 0.75rem 0.5rem !important;
+        gap: 0.5rem !important;
+        height: auto !important;
+        border-radius: 24px !important;
+        width: 95% !important;
+    }
+
+    header.dark,
+    header {
+        margin-bottom: 1.5rem !important;
+    }
+
+    header .logo {
+        justify-content: center !important;
+    }
+
+    header .nav {
+        flex-wrap: wrap !important;
+        margin: 0 !important;
+        gap: 0.5rem !important;
+    }
+
+    main {
+        display: flex !important;
+        flex-direction: column !important;
+        padding: 0 !important;
+        width: 100% !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        box-sizing: border-box !important;
+    }
+
+    main.page-list,
+    .page-list {
+        display: block !important;
+        padding: 0 !important;
+    }
+
+    .page-leaderboard-container,
+    .page-leaderboard,
+    main.page-leaderboard {
+        display: block !important;
+        padding: 0 0.5rem 6rem !important;
+    }
+
+    .page-roulette,
+    main.page-roulette {
+        display: block !important;
+        padding: 0 !important;
+    }
+
+    /* Uniform mobile top buffer */
+    .home-page-wrapper,
+    .page-leaderboard-container,
+    .page-leaderboard,
+    main.page-list,
+    main.page-roulette,
+    body main.submit-page,
+    main.admin-panel-page {
+        padding-top: 1.25rem !important;
+    }
+
+    /* Inner wrappers must not add a second top buffer */
+    .home-page-wrapper > div:first-child,
+    .home-content-container {
+        padding-top: 0 !important;
+    }
+
+    /* Bottom clearance above mobile floating pill bars */
+    .board-scroll-wrap,
+    .completions-scroll-wrap,
+    .player-container.mobile-tab-active,
+    .list-container.mobile-tab-active,
+    .level-container.mobile-tab-active,
+    .meta-container.mobile-tab-active {
+        padding-bottom: 8.5rem !important;
+    }
+
+    main > div,
+    .list-container,
+    .level-container,
+    .meta-container {
+        height: auto !important;
+        overflow: visible !important;
+    }
+
+    body:has(main.page-list) .site-footer,
+    body:has(main.page-leaderboard-container) .site-footer {
+        padding-bottom: 6.5rem !important;
+    }
+
+    .hero-stats-row {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* ============================================================
+   HOME PAGE POLISH
+   ============================================================ */
+.home-page-wrapper {
+    width: 95% !important;
+    max-width: 1380px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+}
+
+.home-page-container {
+    max-width: 1380px;
+    padding: 2rem 0;
+}
+
+.home-content-container {
+    padding: 2.5rem 1.5rem 3rem !important;
+    max-width: 1400px;
+    width: 100%;
+    margin: 0 auto;
+    box-sizing: border-box;
+}
+
+.home-community-badge {
+    align-self: flex-start;
+}
+
+.home-hero-heading {
+    align-items: flex-start;
+}
+
+.home-hero-title,
+.home-hero-title span {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-weight: 900 !important;
+}
+
+.home-hero-emblem::before {
+    content: '';
+    position: absolute;
+    width: 280px;
+    height: 280px;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(185, 167, 121, 0.22) 0%, rgba(185, 167, 121, 0.08) 42%, transparent 70%);
+    filter: blur(8px);
+    pointer-events: none;
+}
+
+.home-hero-emblem img {
+    position: relative;
+}
+
+.home-mid-grid > div,
+.home-mid-grid > div > div {
+    height: 100%;
+}
+
+.home-mid-grid > div > div {
+    min-height: 270px;
+}
+
+.home-player-content {
+    position: relative;
+    padding: 0.8rem;
+    border-radius: 14px;
+    background: radial-gradient(circle at 18% 40%, rgba(185, 167, 121, 0.12), transparent 58%);
+}
+
+.home-player-stats {
+    width: 100%;
+}
+
+.home-player-stats span {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+}
+
+@media screen and (max-width: 1024px) {
+    .home-page-wrapper {
+        width: 95% !important;
+        max-width: 1380px !important;
+    }
+
+    .home-page-container {
+        padding: 1rem 0;
+    }
+
+    .home-mid-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .home-hero-emblem::before {
+        width: 220px;
+        height: 220px;
+    }
+}
+
+
+main.loading-container {
+    display: flex !important;
+    justify-content: center !important;
+    align-items: center !important;
+    width: 100% !important;
+    min-height: 50vh !important;
+}
+
+.modal-overlay {
+    position: fixed;
+    top: 0; left: 0; right: 0; bottom: 0;
+    background: rgba(0, 0, 0, 0.8);
+    backdrop-filter: blur(6px);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 10000;
+    padding: 1rem;
+}
+
+.modal-card {
+    background: #002623;
+    color: #edebe0;
+    border-radius: 14px;
+    padding: 1.5rem;
+    width: 100%;
+    max-width: 460px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.6);
+    border: 1px solid var(--color-border-subtle);
+    max-height: 90vh;
+    overflow-y: auto;
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page-list .list .level button,
+.leaderboard-container table.players-list td.player button,
+.leaderboard-container table.completed-list td.level button,
+.home-partners-grid a {
+    transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+}
+
+.page-list .list .level button:hover,
+.leaderboard-container table.players-list td.player button:hover,
+.leaderboard-container table.completed-list td.level button:hover,
+.home-partners-grid a:hover {
+    transform: translateY(-2px);
+    border-color: rgba(185, 167, 121, 0.65);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.28);
+}
+
+/* ============================================================
+   LEADERBOARD PAGE SPECIFIC OVERRIDES
+   ============================================================ */
+main:has(.page-leaderboard-container),
+main.page-leaderboard-container {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    max-width: none !important;
+    height: calc(100dvh / 1.1 - 85px) !important;
+    min-height: calc(100dvh / 1.1 - 85px) !important;
+    flex-shrink: 0;
+    margin: 0 auto !important;
+    padding: 1rem 1.5rem !important;
+    box-sizing: border-box !important;
+    overflow: hidden !important;
+}
+
+.page-leaderboard-container .leaderboard-container {
+    display: flex !important;
+    flex-direction: column !important;
+    width: 100% !important;
+    height: 100% !important;
+    gap: 1rem !important;
+    overflow: hidden !important;
+}
+
+.top-map-section {
+    width: 100% !important;
+    flex-shrink: 0 !important;
+    margin: 0 !important;
+}
+
+.syria-map-wrapper.interactive-aaredl-map {
+    position: relative;
+    width: 100% !important;
+    height: 240px !important;
+    background: rgba(0, 15, 13, 0.85) !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5) !important;
+    overflow: hidden !important;
+    cursor: grab;
+    user-select: none;
+}
+
+.syria-map-wrapper.interactive-aaredl-map:active {
+    cursor: grabbing;
+}
+
+.aaredl-svg-canvas {
+    width: 100% !important;
+    height: 100% !important;
+    display: block !important;
+}
+
+.board-and-profile-grid {
+    display: grid !important;
+    grid-template-columns: 460px minmax(0, 1fr) !important;
+    grid-template-rows: 1fr !important;
+    align-content: start !important;
+    align-items: stretch !important;
+    gap: 1.5rem !important;
+    width: 100% !important;
+    flex: 1 !important;
+    min-height: 0 !important;
+    overflow: hidden !important;
+}
+
+.board-container {
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 4px;
+}
+
+.player-container {
+    grid-row: 1 !important;
+    width: 100% !important;
+    height: 100% !important;
+    overflow-y: auto !important;
+    overflow-x: hidden !important;
+    padding-right: 4px;
+}
+
+.map-overlay-info {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    z-index: 10;
+}
+
+.hovered-gov-name {
+    background: rgba(0, 0, 0, 0.85);
+    color: #b9a779;
+    padding: 3px 8px;
+    border-radius: 6px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    border: 1px solid rgba(185, 167, 121, 0.3);
+}
+
+.clear-gov-btn, .reset-view-btn {
+    background: #b9a779 !important;
+    color: #002623 !important;
+    font-weight: 800 !important;
+    font-size: 0.7rem !important;
+    padding: 3px 8px !important;
+    border-radius: 6px !important;
+    border: none !important;
+    cursor: pointer !important;
+    transition: transform 0.15s ease, filter 0.15s ease, background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.clear-gov-btn:hover {
+    filter: brightness(1.15) !important;
+    transform: translateY(-1px);
+}
+
+.reset-view-btn {
+    background: rgba(0, 38, 35, 0.9) !important;
+    color: #edebe0 !important;
+    border: 1px solid rgba(185, 167, 121, 0.3) !important;
+}
+
+.reset-view-btn:hover {
+    background: rgba(185, 167, 121, 0.25) !important;
+    border-color: #b9a779 !important;
+    color: #ffffff !important;
+    transform: translateY(-1px);
+}
+
+@media screen and (max-width: 1024px) {
+    main:has(.page-leaderboard-container),
+    main.page-leaderboard-container {
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .board-and-profile-grid {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    .board-container, .player-container {
+        height: auto !important;
+        overflow: visible !important;
+    }
+}
+
+/* ============================================================
+   MODAL INPUT STYLING FIX
+   ============================================================ */
+.modal-input {
+    width: 100% !important;
+    background: rgba(0, 20, 18, 0.85) !important;
+    border: 1px solid rgba(185, 167, 121, 0.3) !important;
+    border-radius: 8px !important;
+    color: #edebe0 !important;
+    padding: 0.6rem 0.8rem !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 0.9rem !important;
+    box-sizing: border-box !important;
+}
+
+.modal-input:focus {
+    border-color: #b9a779 !important;
+    outline: none !important;
+    box-shadow: 0 0 0 2px rgba(185, 167, 121, 0.35) !important;
+}
+
+select.modal-input option {
+    background: #002623 !important;
+    color: #edebe0 !important;
+}
+
+/* ============================================================
+   FORCE HIDE MOSAIC PATTERN WHEN TOGGLED
+   ============================================================ */
+body.no-bg-pattern {
+    background-image: none !important;
+}
+
+/* ============================================================
+   HOME PAGE FULL-HEIGHT OVERRIDE
+   ============================================================ */
+body:has(.home-page-wrapper) {
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+.home-page-wrapper {
+    width: 100% !important;
+    max-width: 1980px !important;
+    margin: 0 auto !important;
+    overflow-y: visible !important;
+}
+
+/* Lock vertical scrollbar globally so header doesn't shrink/shift between pages */
+html {
+    overflow-y: scroll;
+}
+
+/* Ensure home page wrapper matches the max-width of the rest of the site */
+.home-page-wrapper {
+    width: 98.5% !important;
+    max-width: 1980px !important;
+    margin: 0 auto !important;
+    box-sizing: border-box !important;
+}
+
+html {
+    overflow-y: scroll;
+    scrollbar-gutter: stable;
+}
+
+/* ============================================================
+   STAFF BADGE HOVER TOOLTIP
+   ============================================================ */
+.staff-badge-container {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+}
+
+.staff-badge-container .staff-tooltip {
+    visibility: hidden;
+    position: absolute;
+    bottom: 135%;
+    left: 50%;
+    transform: translateX(-50%);
+    background: #181818 !important;
+    color: #ffffff !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    border: 1px solid rgba(185, 167, 121, 0.4) !important;
+    padding: 0.3rem 0.65rem !important;
+    border-radius: 6px !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.5) !important;
+    opacity: 0;
+    transition: opacity 0.2s ease, visibility 0.2s ease, transform 0.2s ease;
+    z-index: 1000;
+    pointer-events: none;
+}
+
+.staff-badge-container:hover .staff-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) translateY(-2px);
+}
+
+/* ============================================================
+   REWORKED EDITORS & AREDL-STYLE CHANGELOG
+   ============================================================ */
+
+/* Hero Title Font Restoration */
+.hero-title {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 2.2rem !important;
+    line-height: 1.1 !important;
+    color: #ffffff !important;
+    text-shadow: 0 4px 12px rgba(0, 0, 0, 0.8) !important;
+}
+
+/* Section Titles */
+.section-header {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.85rem;
+}
+
+.section-title {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 1.15rem !important;
+    font-weight: 800 !important;
+    color: #edebe0 !important;
+    letter-spacing: 0.5px;
+    margin: 0 !important;
+    text-transform: uppercase;
+}
+
+/* 1. EDITORS HIERARCHY */
+.editors-section {
+    margin-bottom: 1.75rem;
+}
+
+.editor-group {
+    margin-bottom: 0.9rem;
+}
+
+.editor-group-label {
+    display: inline-block;
+    font-size: 0.7rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    color: #b9a779;
+    opacity: 0.85;
+    margin-bottom: 0.45rem;
+    padding-left: 0.2rem;
+}
+
+.editors-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+    gap: 0.6rem;
+}
+
+.editor-card {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.8rem;
+    background: rgba(0, 20, 18, 0.75);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border: 1px solid rgba(185, 167, 121, 0.2);
+    border-radius: 12px;
+    text-decoration: none;
+    color: inherit;
+    /* NO movement on hover: clean border and glow only */
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+}
+
+.editor-card:hover {
+    border-color: #b9a779;
+    background: rgba(0, 32, 29, 0.9);
+    box-shadow: 0 0 16px rgba(185, 167, 121, 0.35);
+}
+
+/* PFP FULL-SIZE FIX */
+.editor-avatar-wrap {
+    position: relative !important;
+    width: 38px !important;
+    height: 38px !important;
+    min-width: 38px !important;
+    min-height: 38px !important;
+    border-radius: 50% !important;
+    flex-shrink: 0 !important;
+    overflow: hidden !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+.editor-card img.editor-avatar,
+.editor-avatar-wrap img,
+img.editor-avatar {
+    width: 100% !important;
+    height: 100% !important;
+    min-width: 100% !important;
+    min-height: 100% !important;
+    max-width: 100% !important;
+    max-height: 100% !important;
+    border-radius: 50% !important;
+    object-fit: cover !important;
+    display: block !important;
+}
+
+/* Avatar Border Accents */
+.editor-avatar-wrap.role-owner {
+    box-shadow: 0 0 0 2px #b9a779, 0 0 10px rgba(185, 167, 121, 0.4);
+}
+.editor-avatar-wrap.role-dev {
+    box-shadow: 0 0 0 2px #38bdf8, 0 0 10px rgba(56, 189, 248, 0.35);
+}
+.editor-avatar-wrap.role-admin {
+    box-shadow: 0 0 0 2px #f59e0b, 0 0 10px rgba(245, 158, 11, 0.35);
+}
+.editor-avatar-wrap.role-helper {
+    box-shadow: 0 0 0 2px #10b981, 0 0 8px rgba(16, 185, 129, 0.3);
+}
+
+.editor-info {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    flex: 1;
+}
+
+.editor-name-row {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.editor-name {
+    font-size: 0.92rem;
+    font-weight: 800;
+    color: #ffffff;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.editor-card:hover .editor-name {
+    color: #b9a779;
+}
+
+.editor-icons {
+    display: flex;
+    align-items: center;
+    gap: 0.25rem;
+}
+
+.role-badge-icon {
+    width: 14px;
+    height: 14px;
+    object-fit: contain;
+    filter: invert(1);
+    opacity: 0.9;
+}
+
+.editor-tag {
+    font-size: 0.7rem;
+    color: rgba(237, 235, 224, 0.65);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* 2. MODERN CHANGELOG TIMELINE */
+.changelog-section {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+}
+
+.changelog-timeline-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+    max-height: 520px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 6px;
+}
+
+.changelog-timeline-container::-webkit-scrollbar {
+    width: 5px;
+}
+.changelog-timeline-container::-webkit-scrollbar-track {
+    background: rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+}
+.changelog-timeline-container::-webkit-scrollbar-thumb {
+    background: rgba(185, 167, 121, 0.3);
+    border-radius: 4px;
+}
+.changelog-timeline-container::-webkit-scrollbar-thumb:hover {
+    background: #b9a779;
+}
+
+.changelog-day-group {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.changelog-date-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    width: fit-content;
+    background: rgba(0, 38, 35, 0.9);
+    border: 1px solid rgba(185, 167, 121, 0.3);
+    color: #b9a779;
+    padding: 0.25rem 0.65rem;
+    border-radius: 8px;
+    font-size: 0.75rem;
+    font-weight: 800;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.changelog-items {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+    padding-left: 1.25rem;
+    border-left: 2px solid rgba(185, 167, 121, 0.2);
+    margin-left: 0.65rem;
+}
+
+.changelog-item {
+    position: relative;
+    background: rgba(0, 20, 18, 0.65);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+    padding: 0.75rem 0.9rem;
+    /* NO movement on hover */
+    transition: border-color 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.changelog-item:hover {
+    background: rgba(0, 26, 24, 0.9);
+    border-color: rgba(185, 167, 121, 0.5);
+    box-shadow: 0 0 14px rgba(185, 167, 121, 0.25);
+}
+
+.cl-dot {
+    position: absolute;
+    left: calc(-1.25rem - 6px);
+    top: 14px;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #002623;
+    border: 2px solid #b9a779;
+    box-shadow: 0 0 8px rgba(185, 167, 121, 0.6);
+}
+
+.changelog-item.type-placed .cl-dot {
+    border-color: #b9a779;
+    box-shadow: 0 0 8px #b9a779;
+}
+.changelog-item.type-raised .cl-dot {
+    border-color: #10b981;
+    box-shadow: 0 0 8px #10b981;
+}
+.changelog-item.type-lowered .cl-dot {
+    border-color: #f59e0b;
+    box-shadow: 0 0 8px #f59e0b;
+}
+.changelog-item.type-removed .cl-dot {
+    border-color: #ef4444;
+    box-shadow: 0 0 8px #ef4444;
+}
+
+.cl-body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.cl-header-line {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.cl-badge {
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 0.1rem 0.45rem;
+    border-radius: 6px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+}
+
+.badge-placed {
+    background: rgba(185, 167, 121, 0.2);
+    border: 1px solid rgba(185, 167, 121, 0.4);
+    color: #b9a779;
+}
+
+.badge-raised {
+    background: rgba(16, 185, 129, 0.2);
+    border: 1px solid rgba(16, 185, 129, 0.4);
+    color: #34d399;
+}
+
+.badge-lowered {
+    background: rgba(245, 158, 11, 0.2);
+    border: 1px solid rgba(245, 158, 11, 0.4);
+    color: #f59e0b;
+}
+
+.badge-removed {
+    background: rgba(239, 68, 68, 0.2);
+    border: 1px solid rgba(239, 68, 68, 0.4);
+    color: #ef4444;
+}
+
+.cl-time {
+    font-size: 0.68rem;
+    opacity: 0.5;
+    font-weight: 500;
+}
+
+.cl-message {
+    font-size: 0.88rem;
+    line-height: 1.45;
+    color: #edebe0;
+}
+
+/* CLICKABLE LEVEL LINKS */
+.cl-level-link {
+    color: #b9a779 !important;
+    font-weight: 800 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    cursor: pointer !important;
+    transition: color 0.15s ease;
+}
+
+.cl-level-link:hover {
+    color: #ffffff !important;
+    text-shadow: 0 0 10px rgba(185, 167, 121, 0.8);
+}
+
+.cl-level-sublink {
+    color: #ffffff !important;
+    font-weight: 700 !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px;
+    cursor: pointer !important;
+    transition: color 0.15s ease;
+}
+
+.cl-level-sublink:hover {
+    color: #b9a779 !important;
+}
+
+.cl-rank {
+    font-weight: 800;
+    color: #b9a779;
+}
+
+.changelog-empty {
+    padding: 1.5rem;
+    text-align: center;
+    opacity: 0.5;
+    font-size: 0.9rem;
+}
+
+/* ============================================================
+   FIX RIGHT COLUMN GAP & TIGHTEN CHANGELOG
+   ============================================================ */
+.meta {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important; /* Eliminates the huge empty gap */
+    gap: 1.25rem !important;
+    height: auto !important;
+    min-height: 100% !important;
+}
+
+.editors-section {
+    margin-bottom: 0 !important;
+    flex-shrink: 0 !important;
+}
+
+.changelog-section {
+    margin-top: 0 !important;
+    flex: 1 !important;
+    display: flex !important;
+    flex-direction: column !important;
+}
+
+.changelog-timeline-container {
+    flex: 1 !important;
+    max-height: calc(100vh - 360px) !important;
+}
+
+/* AREDL Rank Clickable Pill Hover */
+.aredl-pill-link {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.aredl-pill-link:hover {
+    border-color: #b9a779 !important;
+    background: rgba(0, 32, 29, 0.95) !important;
+    box-shadow: 0 0 16px rgba(185, 167, 121, 0.35) !important;
+}
+
+.copy-id-pill {
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.copy-id-pill:hover {
+    border-color: #b9a779 !important;
+    background: rgba(0, 32, 29, 0.95) !important;
+    box-shadow: 0 0 16px rgba(185, 167, 121, 0.35) !important;
+}
+
+
+/* ============================================================
+   STAFF BADGE ICON-ONLY & HOVER TOOLTIP FIX
+   ============================================================ */
+.staff-badge-wrap,
+.staff-badge-container {
+    position: relative !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    cursor: pointer !important;
+    flex-shrink: 0 !important;
+}
+
+.staff-icon-only {
+    width: 18px !important;
+    height: 18px !important;
+    object-fit: contain !important;
+    filter: brightness(0) invert(1) !important; /* Pure crisp white */
+    opacity: 0.9 !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+.staff-icon-only-sm {
+    width: 14px !important;
+    height: 14px !important;
+    object-fit: contain !important;
+    filter: brightness(0) invert(1) !important; /* Pure crisp white */
+    opacity: 0.85 !important;
+    transition: transform 0.2s ease, opacity 0.2s ease !important;
+}
+
+.staff-badge-wrap:hover .staff-icon-only,
+.staff-badge-wrap:hover .staff-icon-only-sm {
+    opacity: 1 !important;
+    transform: scale(1.15) !important;
+}
+
+/* Tooltip container */
+.staff-badge-wrap .staff-tooltip,
+.staff-badge-container .staff-tooltip {
+    visibility: hidden;
+    opacity: 0;
+    position: absolute !important;
+    bottom: calc(100% + 6px) !important;
+    left: 50% !important;
+    transform: translateX(-50%) !important;
+    pointer-events: none !important;
+    z-index: 100 !important;
+    white-space: nowrap !important;
+    background: #001f1c !important;
+    color: #ffffff !important; /* Always crisp white */
+    border: 1px solid rgba(185, 167, 121, 0.5) !important;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.7) !important;
+    padding: 0.35rem 0.65rem !important;
+    border-radius: 8px !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    white-space: nowrap !important;
+    pointer-events: none;
+    z-index: 99999 !important;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s ease;
+}
+
+.staff-badge-wrap .staff-tooltip::after,
+.staff-badge-container .staff-tooltip::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border-width: 5px;
+    border-style: solid;
+    border-color: #001f1c transparent transparent transparent;
+}
+
+.staff-badge-wrap:hover .staff-tooltip,
+.staff-badge-container:hover .staff-tooltip {
+    visibility: visible;
+    opacity: 1;
+    transform: translateX(-50%) !important;
+}
+
+/* FIX BUG 1: Prevents active button state from turning tooltip text dark */
+.leaderboard-container table.players-list td.player.active button .staff-tooltip,
+.leaderboard-container table.players-list td.player.active button .staff-tooltip * {
+    color: #ffffff !important;
+    background-color: #001f1c !important;
+}
+
+/* Replaces old tight line-heights */
+.leaderboard-container table.players-list span.player-name,
+.leaderboard-container table.players-list span.player-score,
+.leaderboard-container table.players-list span.player-subtext {
+    line-height: 1.3 !important;
+}
+
+/* Turns staff icons dark when the player is selected */
+.leaderboard-container table.players-list td.player.active button .staff-icon-only-sm,
+.leaderboard-container table.players-list td.player.active button .staff-icon-only {
+    filter: brightness(0) !important;
+    opacity: 0.85 !important;
+}
+
+
+/* ============================================================
+   STEALTH SCROLLBARS (Hidden until hovered on all pages)
+   ============================================================ */
+::-webkit-scrollbar {
+    width: 6px !important;
+    height: 6px !important;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent !important;
+}
+
+::-webkit-scrollbar-thumb {
+    background: transparent !important;
+    border-radius: 9999px !important;
+    transition: background 0.25s ease !important;
+}
+
+/* Appears only when the mouse hovers over the scrollable container */
+*:hover::-webkit-scrollbar-thumb {
+    background: rgba(185, 167, 121, 0.35) !important;
+}
+
+*::-webkit-scrollbar-thumb:hover {
+    background: #b9a779 !important;
+}
+
+/* Firefox Support */
+* {
+    scrollbar-width: thin;
+    scrollbar-color: transparent transparent;
+}
+
+*:hover {
+    scrollbar-color: rgba(185, 167, 121, 0.35) transparent;
+}
+
+/* REMOVE MAIN PAGE SLIDER ON THE HOME PAGE */
+html:has(.home-page-wrapper) {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+}
+
+body:has(.home-page-wrapper) {
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+html:has(.home-page-wrapper)::-webkit-scrollbar,
+body:has(.home-page-wrapper)::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+
+
+
+/* ============================================================
+   2. ELIMINATE HOME PAGE SCROLLBAR COMPLETELY
+   ============================================================ */
+html.home-no-scrollbar {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+}
+
+html.home-no-scrollbar body,
+div:has(> .home-page-wrapper),
+div:has(.home-page-wrapper),
+.hide-home-scroll {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+html.home-no-scrollbar::-webkit-scrollbar,
+html.home-no-scrollbar body::-webkit-scrollbar,
+div:has(> .home-page-wrapper)::-webkit-scrollbar,
+div:has(.home-page-wrapper)::-webkit-scrollbar,
+.hide-home-scroll::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+    background: transparent !important;
+}
+
+/* ============================================================
+   3. FULL-WIDTH ZERO-GAP FOOTER FIX
+   ============================================================ */
+.home-page-wrapper {
+    width: 95% !important;
+    max-width: 1380px !important;
+    margin: 0 auto !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+}
+
+/* ============================================================
+   ZERO-SHIFT NAVBAR LOCK (Fixes navbar twitching between pages)
+   ============================================================ */
+
+/* 1. Remove the outer window scrollbar globally so width is 100% identical on all pages */
+html {
+    scrollbar-width: none !important;
+    -ms-overflow-style: none !important;
+    overflow-y: auto !important;
+    overflow-x: clip !important;
+}
+
+body,
+body#app {
+    overflow-y: visible !important;
+    overflow-x: visible !important;
+}
+
+html::-webkit-scrollbar {
+    display: none !important;
+    width: 0 !important;
+    height: 0 !important;
+}
+
+/* 2. Lock header dimensions permanently */
+header {
+    width: 98.5% !important;
+    max-width: 1980px !important;
+    margin: 0.75rem auto 0 auto !important;
+    padding: 0 2.5rem !important;
+    box-sizing: border-box !important;
+}
+
+
+/* ============================================================
+   HOME PAGE MOBILE POLISH (<= 1024px)
+   ============================================================ */
+@media screen and (max-width: 1024px) {
+    .home-page-wrapper {
+        padding-top: 1.25rem !important;
+        padding-bottom: 5rem !important;
+    }
+
+    .home-content-container,
+    .home-page-wrapper > div:first-child {
+        padding: 0 1rem !important;
+        gap: 2rem !important;
+    }
+
+    /* 1. Prevent Hero Demon Logo Clipping */
+    .home-page-wrapper > div:first-child > div:first-child {
+        flex-direction: column-reverse !important;
+        align-items: center !important;
+        text-align: center !important;
+        padding: 2.25rem 1.5rem !important;
+        margin-bottom: 0.5rem !important;
+        gap: 1.25rem !important;
+    }
+
+    .home-page-wrapper > div:first-child > div:first-child > div:last-child img {
+        width: 110px !important;
+        height: 110px !important;
+    }
+
+    .home-page-wrapper > div:first-child > div:first-child h1 {
+        font-size: 2.2rem !important;
+    }
+
+    .home-page-wrapper > div:first-child > div:first-child .home-hero-heading {
+        align-items: center !important;
+        text-align: center !important;
+        width: 100% !important;
+    }
+
+    .home-page-wrapper > div:first-child > div:first-child div[style*="display: flex; gap: 0.85rem;"] {
+        justify-content: center !important;
+        width: 100% !important;
+    }
+
+    /* 2. Platform Statistics & Spotlights Mobile Spacing */
+    .home-page-wrapper div[style*="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));"] {
+        grid-template-columns: 1fr !important;
+    }
+
+    /* Fix Mobile Home Page Scrolling & Proportions */
+    .home-page-wrapper {
+        display: flex !important;
+        flex-direction: column !important;
+        height: auto !important;
+        min-height: 100% !important;
+        overflow-y: visible !important;
+        padding-top: 2rem !important;
+    }
+
+    .home-page-wrapper > div:first-child {
+        padding: 0 1rem !important;
+        gap: 2rem !important;
+    }
+
+    .home-page-wrapper div[style*="padding: 2.2rem;"] {
+        padding: 1.6rem 1.25rem !important;
+    }
+
+    .home-page-wrapper div[style*="min-height: 270px;"] {
+        min-height: 260px !important;
+    }
+
+    /* 3. Footer: Remove 100vw blowout on touch screens */
+    .home-page-wrapper footer {
+        width: 100% !important;
+        left: 0 !important;
+        right: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding: 2rem 1.25rem calc(2rem + env(safe-area-inset-bottom, 0px)) 1.25rem !important;
+    }
+}
+
+/* ============================================================
+   DESKTOP SCROLL CONTAINMENT & FOOTER FLOW (>= 1025px)
+   ============================================================ */
+@media screen and (min-width: 1025px) {
+    body#app {
+        height: auto !important;
+        overflow-y: visible !important;
+        overflow-x: visible !important;
+    }
+
+    main:has(.home-page-wrapper),
+    main.page-roulette,
+    main:has(.page-rules),
+    main.page-rules,
+    main.submit-page,
+    main:has(.page-queue),
+    main.page-queue {
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+    }
+
+    main.page-list {
+        display: grid !important;
+        height: calc(100dvh / 1.1 - 86px) !important;
+        max-height: calc(100dvh / 1.1 - 86px) !important;
+        overflow: hidden !important;
+    }
+
+    .list-container,
+    .level-container,
+    .meta-container {
+        height: 100% !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    .changelog-timeline-container {
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+
+    main:has(.page-leaderboard-container),
+    main.page-leaderboard-container {
+        height: calc(100dvh / 1.1 - 86px) !important;
+        max-height: calc(100dvh / 1.1 - 86px) !important;
+        overflow: hidden !important;
+    }
+
+    .page-leaderboard {
+        height: 100% !important;
+        min-height: 0 !important;
+    }
+
+    .board-scroll-wrap,
+    .completions-scroll-wrap {
+        flex: 1 1 auto !important;
+        min-height: 0 !important;
+        overflow-y: auto !important;
+        overflow-x: hidden !important;
+    }
+}

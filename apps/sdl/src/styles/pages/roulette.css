@@ -1,0 +1,889 @@
+/* ============================================================
+   ROULETTE PAGE (css/pages/roulette.css)
+   Glassmorphism redesign with motion-ready hooks
+   ============================================================ */
+
+main.page-roulette {
+    display: grid !important;
+    grid-template-columns: 360px minmax(0, 1fr) !important;
+    gap: 2rem !important;
+    max-width: 1180px !important;
+    margin: 0 auto !important;
+    padding: 2.5rem 1.5rem !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: calc(100vh - 90px) !important;
+    align-items: start !important;
+    overflow: visible !important;
+}
+
+/* Before a run starts the panel sits centered; starting slides it left. */
+main.page-roulette.is-selecting {
+    grid-template-columns: minmax(0, 440px) !important;
+    justify-content: center !important;
+    align-content: center !important;
+    padding-top: 1.25rem !important;
+}
+
+/* 1. Glass control panel */
+.page-roulette .roulette-panel {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.5rem !important;
+    padding: 1.75rem !important;
+    background: rgba(0, 25, 23, 0.65) !important;
+    border: 1px solid rgba(185, 167, 121, 0.35) !important;
+    border-radius: 22px !important;
+    backdrop-filter: blur(22px) saturate(140%) !important;
+    -webkit-backdrop-filter: blur(22px) saturate(140%) !important;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+    overflow: hidden !important;
+    animation: roulette-panel-in 0.55s cubic-bezier(0.22, 1, 0.36, 1) both !important;
+}
+
+@keyframes roulette-panel-in {
+    from {
+        opacity: 0 !important;
+        transform: translateY(14px) scale(0.97) !important;
+    }
+    to {
+        opacity: 1 !important;
+        transform: translateY(0) scale(1) !important;
+    }
+}
+
+.page-roulette .roulette-panel::before {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    background: radial-gradient(circle at 15% 0%, rgba(185, 167, 121, 0.18), transparent 55%) !important;
+    pointer-events: none !important;
+}
+
+.page-roulette .roulette-panel > * {
+    position: relative !important;
+    z-index: 1 !important;
+}
+
+.page-roulette .roulette-panel__heading {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.4rem !important;
+    text-align: left !important;
+    width: 100% !important;
+}
+
+.page-roulette.is-selecting .roulette-panel__heading {
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.page-roulette.is-selecting .roulette-panel__footer {
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.page-roulette .roulette-eyebrow {
+    font-size: 0.68rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.22em !important;
+    text-transform: uppercase !important;
+    color: var(--color-primary) !important;
+    opacity: 0.9 !important;
+}
+
+.page-roulette .roulette-title {
+    margin: 0 !important;
+    font-size: 2.4rem !important;
+    font-weight: 900 !important;
+    line-height: 1 !important;
+    letter-spacing: -0.02em !important;
+    color: #ffffff !important;
+}
+
+.page-roulette .roulette-subtitle {
+    margin: 0 !important;
+    font-size: 0.88rem !important;
+    line-height: 1.55 !important;
+    color: rgba(237, 235, 224, 0.72) !important;
+}
+
+.page-roulette .roulette-state {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    width: 100% !important;
+    gap: 0.9rem !important;
+    padding: 1.15rem !important;
+    border-radius: 16px !important;
+    background: rgba(0, 38, 35, 0.55) !important;
+    border: 1px solid rgba(185, 167, 121, 0.22) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+.page-roulette.is-selecting .roulette-state,
+.page-roulette.is-selecting .roulette-counts {
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.page-roulette .roulette-state__label {
+    font-size: 0.7rem !important;
+    font-weight: 800 !important;
+    letter-spacing: 0.16em !important;
+    text-transform: uppercase !important;
+    color: rgba(185, 167, 121, 0.9) !important;
+}
+
+.page-roulette .roulette-counts {
+    display: grid !important;
+    grid-template-columns: repeat(5, minmax(0, 1fr)) !important;
+    gap: 0.5rem !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-count {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    min-width: 0 !important;
+    height: 40px !important;
+    padding: 0 0.5rem !important;
+    border-radius: 11px !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    background: rgba(255, 255, 255, 0.05) !important;
+    color: #edebe0 !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-weight: 800 !important;
+    font-size: 0.9rem !important;
+    font-variant-numeric: tabular-nums !important;
+    line-height: 1 !important;
+    cursor: pointer !important;
+    transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease !important;
+}
+
+.page-roulette .roulette-count:hover {
+    border-color: rgba(185, 167, 121, 0.6) !important;
+    background: rgba(185, 167, 121, 0.12) !important;
+}
+
+.page-roulette .roulette-count.is-active {
+    background: linear-gradient(135deg, #b9a779, #c9b98d) !important;
+    border-color: #b9a779 !important;
+    color: #002623 !important;
+}
+
+.page-roulette .roulette-stats {
+    display: grid !important;
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 0.6rem !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-stat {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.2rem !important;
+    padding: 0.75rem 0.85rem !important;
+    border-radius: 12px !important;
+    background: rgba(0, 20, 18, 0.7) !important;
+    border: 1px solid rgba(185, 167, 121, 0.18) !important;
+}
+
+.page-roulette .roulette-stat__value {
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 1.25rem !important;
+    font-weight: 900 !important;
+    color: #ffffff !important;
+    line-height: 1 !important;
+}
+
+.page-roulette .roulette-stat__caption {
+    font-size: 0.68rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.1em !important;
+    text-transform: uppercase !important;
+    color: rgba(185, 167, 121, 0.85) !important;
+}
+
+.page-roulette .roulette-progress {
+    width: 100% !important;
+    height: 7px !important;
+    border-radius: 999px !important;
+    background: rgba(255, 255, 255, 0.08) !important;
+    overflow: hidden !important;
+    box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.5) !important;
+}
+
+.page-roulette .roulette-progress__fill {
+    display: block !important;
+    height: 100% !important;
+    border-radius: inherit !important;
+    background: linear-gradient(90deg, #b9a779, #f0e2bb) !important;
+    box-shadow: 0 0 12px rgba(185, 167, 121, 0.6) !important;
+}
+
+.page-roulette .roulette-verdict {
+    font-size: 0.75rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.18em !important;
+    text-transform: uppercase !important;
+    padding: 0.6rem 0.85rem !important;
+    border-radius: 10px !important;
+    text-align: center !important;
+    border: 1px solid rgba(185, 167, 121, 0.4) !important;
+    background: rgba(185, 167, 121, 0.12) !important;
+    color: #b9a779 !important;
+}
+
+.page-roulette .roulette-verdict--won {
+    background: rgba(52, 211, 153, 0.12) !important;
+    border-color: rgba(52, 211, 153, 0.5) !important;
+    color: #6ee7b7 !important;
+}
+
+.page-roulette .roulette-verdict--lost {
+    background: rgba(206, 17, 38, 0.14) !important;
+    border-color: rgba(206, 17, 38, 0.55) !important;
+    color: #f87171 !important;
+}
+
+.page-roulette .roulette-note {
+    margin: 0 !important;
+    font-size: 0.76rem !important;
+    line-height: 1.5 !important;
+    color: rgba(237, 235, 224, 0.55) !important;
+}
+
+.page-roulette .roulette-note a {
+    color: var(--color-primary) !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
+
+.page-roulette .roulette-panel__footer {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    text-align: left !important;
+    gap: 1rem !important;
+    padding-top: 1.1rem !important;
+    border-top: 1px solid rgba(185, 167, 121, 0.18) !important;
+    margin-top: auto !important;
+    width: 100% !important;
+}
+
+.page-roulette.is-selecting .roulette-panel__footer,
+.page-roulette.is-selecting .roulette-save,
+.page-roulette.is-selecting .roulette-save__buttons {
+    align-items: center !important;
+    text-align: center !important;
+}
+
+.page-roulette .roulette-save {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.6rem !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-save__buttons {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    width: 100% !important;
+}
+
+/* 2. Buttons */
+.page-roulette .roulette-primary {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 100% !important;
+    height: 44px !important;
+    border-radius: 12px !important;
+    background: linear-gradient(135deg, #b9a779, #cbb98b) !important;
+    color: #002623 !important;
+    font-weight: 800 !important;
+    font-size: 0.92rem !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    box-shadow: 0 10px 24px rgba(185, 167, 121, 0.22) !important;
+}
+
+.page-roulette .roulette-primary:hover:not(:disabled) {
+    box-shadow: 0 12px 30px rgba(185, 167, 121, 0.38) !important;
+}
+
+.page-roulette .roulette-ghost {
+    display: inline-flex !important;
+    flex: 1 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 40px !important;
+    border-radius: 11px !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    color: #edebe0 !important;
+    font-weight: 800 !important;
+    font-size: 0.86rem !important;
+    border: 1px solid rgba(185, 167, 121, 0.28) !important;
+    box-shadow: none !important;
+}
+
+.page-roulette .roulette-ghost:hover:not(:disabled) {
+    border-color: rgba(185, 167, 121, 0.6) !important;
+    background: rgba(185, 167, 121, 0.12) !important;
+}
+
+.page-roulette .roulette-danger {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    height: 42px !important;
+    padding: 0 1.1rem !important;
+    border-radius: 11px !important;
+    background: rgba(206, 17, 38, 0.16) !important;
+    color: #f87171 !important;
+    border: 1px solid rgba(206, 17, 38, 0.6) !important;
+    font-weight: 800 !important;
+    font-size: 0.86rem !important;
+    box-shadow: none !important;
+}
+
+.page-roulette .roulette-danger:hover:not(:disabled) {
+    background: rgba(206, 17, 38, 0.3) !important;
+}
+
+.page-roulette .roulette-pulse {
+    animation: roulette-pulse 2.4s ease-in-out infinite !important;
+}
+
+@keyframes roulette-pulse {
+    0%, 100% {
+        box-shadow: 0 8px 20px rgba(185, 167, 121, 0.22) !important;
+    }
+    50% {
+        box-shadow: 0 8px 28px rgba(185, 167, 121, 0.55) !important;
+    }
+}
+
+/* 3. Right column */
+.page-roulette:not(.is-selecting) .roulette-panel {
+    position: sticky !important;
+    top: 1.5rem !important;
+}
+
+.page-roulette .levels-container {
+    width: 100% !important;
+    padding: 0 !important;
+    box-sizing: border-box !important;
+    align-self: start !important;
+    justify-content: flex-start !important;
+}
+
+.page-roulette .levels {
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: flex-start !important;
+    align-items: stretch !important;
+    gap: 1.1rem !important;
+    padding: 0 !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-card {
+    position: relative !important;
+    display: flex !important;
+    flex-direction: column !important;
+    min-height: 210px !important;
+    border-radius: 20px !important;
+    overflow: hidden !important;
+    background: linear-gradient(140deg, #001a18, #002f2a) !important;
+    border: 1px solid rgba(185, 167, 121, 0.3) !important;
+    backdrop-filter: blur(16px) !important;
+    -webkit-backdrop-filter: blur(16px) !important;
+    box-shadow: 0 18px 44px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.07) !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-card__bg {
+    position: absolute !important;
+    inset: 0 !important;
+    background-color: #001f1c !important;
+    background-image: var(--roulette-thumb, linear-gradient(140deg, #053c36, #001a18)) !important;
+    background-size: cover !important;
+    background-position: center !important;
+    background-repeat: no-repeat !important;
+    transform: scale(1.04) !important;
+    transition: transform 0.6s ease !important;
+}
+
+.page-roulette .roulette-card:hover .roulette-card__bg {
+    transform: scale(1.09) !important;
+}
+
+.page-roulette .roulette-card__overlay {
+    position: absolute !important;
+    inset: 0 !important;
+    background:
+        linear-gradient(105deg, rgba(0, 25, 23, 0.85) 0%, rgba(0, 25, 23, 0.72) 45%, rgba(0, 25, 23, 0.42) 100%),
+        radial-gradient(circle at 90% 12%, rgba(185, 167, 121, 0.28), transparent 58%) !important;
+    pointer-events: none !important;
+}
+
+.page-roulette .roulette-card--active {
+    border-color: rgba(185, 167, 121, 0.65) !important;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.6), 0 0 32px rgba(185, 167, 121, 0.18) !important;
+}
+
+.page-roulette .roulette-card--active::after {
+    content: '' !important;
+    position: absolute !important;
+    inset: 0 !important;
+    pointer-events: none !important;
+    z-index: 4 !important;
+    background: linear-gradient(110deg, transparent 20%, rgba(185, 167, 121, 0.28) 50%, transparent 80%) !important;
+    transform: translateX(-120%) skewX(-12deg) !important;
+    animation: roulette-sheen 0.6s cubic-bezier(0.22, 1, 0.36, 1) forwards !important;
+}
+
+@keyframes roulette-sheen {
+    to {
+        transform: translateX(120%) skewX(-12deg) !important;
+    }
+}
+
+.page-roulette .roulette-card--active .roulette-card__bg {
+    animation: roulette-drift 9s ease-in-out infinite alternate !important;
+}
+
+@keyframes roulette-drift {
+    from {
+        transform: scale(1.05) translate3d(0, 0, 0) !important;
+    }
+    to {
+        transform: scale(1.12) translate3d(-1.5%, -1%, 0) !important;
+    }
+}
+
+.page-roulette .roulette-card__body {
+    position: relative !important;
+    z-index: 2 !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    gap: 0.7rem !important;
+    padding: 1.6rem !important;
+    min-height: 210px !important;
+    box-sizing: border-box !important;
+}
+
+.page-roulette .roulette-card__body--done {
+    align-items: flex-start !important;
+}
+
+.page-roulette .roulette-card__content {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.7rem !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-card__meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    align-self: stretch !important;
+    gap: 0.75rem !important;
+}
+
+.page-roulette .roulette-rank {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0.3rem 0.7rem !important;
+    border-radius: 8px !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 0.78rem !important;
+    font-weight: 900 !important;
+    color: #b9a779 !important;
+    background: rgba(0, 20, 18, 0.75) !important;
+    border: 1px solid rgba(185, 167, 121, 0.35) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.page-roulette .roulette-percent {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0.3rem 0.75rem !important;
+    border-radius: 8px !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 1rem !important;
+    font-weight: 900 !important;
+    letter-spacing: 0.02em !important;
+    background: rgba(0, 20, 18, 0.75) !important;
+    border: 1px solid rgba(185, 167, 121, 0.35) !important;
+    backdrop-filter: blur(8px) !important;
+}
+
+.page-roulette .roulette-percent--done {
+    color: #b9a779 !important;
+}
+
+.page-roulette .roulette-percent--active {
+    color: #ffffff !important;
+    border-color: rgba(185, 167, 121, 0.7) !important;
+    box-shadow: 0 0 18px rgba(185, 167, 121, 0.45) !important;
+    animation: roulette-glow 2.2s ease-in-out infinite !important;
+}
+
+.page-roulette .roulette-percent--lost {
+    color: #f87171 !important;
+    border-color: rgba(206, 17, 38, 0.5) !important;
+}
+
+@keyframes roulette-glow {
+    0%, 100% {
+        box-shadow: 0 0 14px rgba(185, 167, 121, 0.35) !important;
+    }
+    50% {
+        box-shadow: 0 0 26px rgba(185, 167, 121, 0.7) !important;
+    }
+}
+
+.page-roulette .roulette-card__name {
+    margin: 0 !important;
+    align-self: flex-start !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    font-size: clamp(1.5rem, 3.4vw, 2.35rem) !important;
+    font-weight: 900 !important;
+    line-height: 1.12 !important;
+    letter-spacing: -0.015em !important;
+    color: #ffffff !important;
+    text-shadow: 0 4px 18px rgba(0, 0, 0, 0.75) !important;
+}
+
+.page-roulette .roulette-card__name a {
+    color: inherit !important;
+    text-decoration: none !important;
+    text-shadow: inherit !important;
+    transition: color 0.2s ease !important;
+}
+
+.page-roulette .roulette-card__name a:hover {
+    color: #b9a779 !important;
+}
+
+.page-roulette .roulette-card__footer {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    align-self: stretch !important;
+    gap: 0.75rem !important;
+    flex-wrap: wrap !important;
+}
+
+.page-roulette .roulette-card__video {
+    display: inline-flex !important;
+    align-items: center !important;
+    align-self: flex-start !important;
+    width: fit-content !important;
+    max-width: 100% !important;
+    gap: 0.35rem !important;
+    font-size: 0.78rem !important;
+    font-weight: 800 !important;
+    color: #b9a779 !important;
+    text-decoration: none !important;
+    border-bottom: 1px solid rgba(185, 167, 121, 0.4) !important;
+    padding-bottom: 1px !important;
+    transition: color 0.2s ease, border-color 0.2s ease !important;
+}
+
+.page-roulette .roulette-card__video:hover {
+    color: #ffffff !important;
+    border-color: #ffffff !important;
+}
+
+.page-roulette .roulette-card__id {
+    position: absolute !important;
+    right: 1.1rem !important;
+    bottom: 0.9rem !important;
+    z-index: 3 !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 0.72rem !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.08em !important;
+    color: rgba(237, 235, 224, 0.45) !important;
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.8) !important;
+}
+
+.page-roulette .roulette-card__id--corner {
+    cursor: pointer !important;
+    pointer-events: auto !important;
+    padding: 0.3rem 0.6rem !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(185, 167, 121, 0.3) !important;
+    background: rgba(0, 20, 18, 0.6) !important;
+    color: rgba(237, 235, 224, 0.75) !important;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease !important;
+}
+
+.page-roulette .roulette-card__id--corner:hover {
+    background: rgba(185, 167, 121, 0.14) !important;
+    border-color: rgba(185, 167, 121, 0.6) !important;
+    color: #ffffff !important;
+}
+
+.page-roulette .roulette-card__id--corner.is-copied {
+    color: #6ee7b7 !important;
+    border-color: rgba(52, 211, 153, 0.6) !important;
+    background: rgba(52, 211, 153, 0.12) !important;
+}
+
+.page-roulette .roulette-card__id--inline {
+    position: static !important;
+    inset: auto !important;
+    text-shadow: none !important;
+    pointer-events: auto !important;
+    font-family: 'Lexend Deca', sans-serif !important;
+    font-variant-numeric: tabular-nums !important;
+    font-size: 0.75rem !important;
+    font-weight: 700 !important;
+    line-height: 1 !important;
+    letter-spacing: 0.06em !important;
+    color: rgba(237, 235, 224, 0.85) !important;
+    border: 1px solid rgba(185, 167, 121, 0.45) !important;
+    background: rgba(0, 20, 18, 0.6) !important;
+    transition: color 0.2s ease, border-color 0.2s ease, background 0.2s ease, transform 0.2s ease !important;
+}
+
+.page-roulette .roulette-card__id--inline:hover {
+    background: rgba(185, 167, 121, 0.14) !important;
+    border-color: rgba(185, 167, 121, 0.6) !important;
+}
+
+.page-roulette .roulette-card__id--inline.is-copied,
+.page-roulette .roulette-card__id--inline.roulette-card__id--copied {
+    color: #6ee7b7 !important;
+    border-color: rgba(52, 211, 153, 0.6) !important;
+    background: rgba(52, 211, 153, 0.12) !important;
+}
+
+/* 4. Actions row */
+
+.page-roulette .roulette-actions__meta {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: flex-end !important;
+    align-self: stretch !important;
+    padding-bottom: 0.15rem !important;
+}
+
+.page-roulette .roulette-actions__meta .roulette-card__id--inline {
+    display: inline-flex !important;
+    align-items: center !important;
+    padding: 0.25rem 0.65rem !important;
+    border-radius: 8px !important;
+    cursor: copy !important;
+}
+
+.page-roulette .roulette-actions__meta .roulette-card__id--inline:hover {
+    transform: translateY(-1px) !important;
+}
+
+.page-roulette .roulette-actions {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.6rem !important;
+    margin-top: auto !important;
+    padding: 0.95rem !important;
+    border-radius: 14px !important;
+    background: rgba(0, 25, 23, 0.72) !important;
+    border: 1px solid rgba(185, 167, 121, 0.22) !important;
+    backdrop-filter: blur(12px) !important;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+    flex-wrap: wrap !important;
+}
+
+.page-roulette .roulette-input {
+    flex: 1 1 120px !important;
+    min-width: 0 !important;
+    height: 42px !important;
+    padding: 0 0.9rem !important;
+    font-size: 0.95rem !important;
+    font-family: inherit !important;
+    border-radius: 10px !important;
+    box-sizing: border-box !important;
+    color: #edebe0 !important;
+    background: rgba(255, 255, 255, 0.06) !important;
+    border: 1px solid rgba(185, 167, 121, 0.25) !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease, background 0.2s ease !important;
+}
+
+.page-roulette .roulette-input::placeholder {
+    color: rgba(237, 235, 224, 0.4) !important;
+}
+
+.page-roulette .roulette-input:focus {
+    outline: none !important;
+    border-color: #b9a779 !important;
+    background: rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 0 0 3px rgba(185, 167, 121, 0.22) !important;
+}
+
+.page-roulette .roulette-actions .roulette-primary {
+    width: auto !important;
+    min-width: 96px !important;
+}
+
+/* 5. Results */
+.page-roulette .roulette-results {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: flex-start !important;
+    gap: 0.5rem !important;
+    padding: 1.75rem !important;
+    border-radius: 20px !important;
+    background: rgba(0, 25, 23, 0.68) !important;
+    border: 1px solid rgba(185, 167, 121, 0.35) !important;
+    backdrop-filter: blur(20px) !important;
+    -webkit-backdrop-filter: blur(20px) !important;
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5) !important;
+    max-width: 650px !important;
+    box-sizing: border-box !important;
+    width: 100% !important;
+}
+
+.page-roulette .roulette-results__title {
+    margin: 0 0 0.35rem 0 !important;
+    font-size: 1.9rem !important;
+    font-weight: 900 !important;
+    color: #b9a779 !important;
+}
+
+.page-roulette .roulette-results--won .roulette-results__title {
+    color: #6ee7b7 !important;
+}
+
+.page-roulette .roulette-results--lost .roulette-results__title {
+    color: #f87171 !important;
+}
+
+.page-roulette .roulette-results__line {
+    margin: 0 !important;
+    font-size: 0.95rem !important;
+    color: rgba(237, 235, 224, 0.8) !important;
+}
+
+.page-roulette .roulette-results .roulette-primary {
+    width: auto !important;
+    margin-top: 0.6rem !important;
+}
+
+.page-roulette .roulette-remaining {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 1.1rem !important;
+}
+
+/* 6. Toasts */
+.page-roulette .toasts-container {
+    position: fixed !important;
+    bottom: 2rem !important;
+    right: 2rem !important;
+    z-index: 9999 !important;
+    pointer-events: none !important;
+}
+
+.page-roulette .toasts {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 0.5rem !important;
+}
+
+.page-roulette .toast {
+    background: rgba(206, 17, 38, 0.92) !important;
+    color: #ffffff !important;
+    padding: 0.85rem 1.25rem !important;
+    border-radius: 12px !important;
+    border: 1px solid rgba(255, 255, 255, 0.18) !important;
+    font-weight: 700 !important;
+    font-size: 0.88rem !important;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55) !important;
+    backdrop-filter: blur(10px) !important;
+}
+
+/* ============================================================
+   MOBILE RESPONSIVE (<= 1024px)
+   ============================================================ */
+@media screen and (max-width: 1024px) {
+    main.page-roulette {
+        display: block !important;
+        height: auto !important;
+        max-height: none !important;
+        overflow: visible !important;
+        padding: 1.25rem 0.5rem !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .page-roulette .roulette-panel,
+    .page-roulette .levels-container,
+    .page-roulette .levels .roulette-card,
+    .page-roulette .levels .roulette-results {
+        width: 100% !important;
+        max-width: 520px !important;
+    }
+
+    .page-roulette .roulette-card__body {
+        padding: 1.25rem !important;
+    }
+
+    .page-roulette .roulette-actions {
+        padding: 0.75rem !important;
+        gap: 0.5rem !important;
+    }
+
+    .page-roulette .roulette-input {
+        font-size: 0.9rem !important;
+    }
+
+    .page-roulette .roulette-actions .roulette-primary,
+    .page-roulette .roulette-danger {
+        padding: 0 0.9rem !important;
+        font-size: 0.84rem !important;
+    }
+
+    .page-roulette .toasts-container {
+        bottom: 1rem !important;
+        right: 1rem !important;
+        left: 1rem !important;
+    }
+}
+
+@media screen and (max-width: 420px) {
+    .page-roulette .roulette-title {
+        font-size: 2rem !important;
+    }
+
+    .page-roulette .roulette-actions {
+        flex-direction: column !important;
+        align-items: stretch !important;
+    }
+
+    .page-roulette .roulette-actions .roulette-primary,
+    .page-roulette .roulette-danger {
+        width: 100% !important;
+    }
+}

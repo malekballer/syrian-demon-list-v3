@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/.next
+**/dist
+**/.env
+**/.env.*
+**/.sdl-data
+apps/aaredl
+reference
+previews
+.playwright-cli

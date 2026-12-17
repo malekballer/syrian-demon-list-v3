@@ -1,0 +1,13 @@
+{
+  "name": "arab-gd-monorepo",
+  "private": true,
+  "scripts": {
+    "dev:sdl": "pnpm --filter sdl dev -p 3001",
+    "dev:aaredl": "pnpm --filter aaredl dev -p 3000",
+    "build:sdl": "pnpm --filter sdl build",
+    "build:aaredl": "pnpm --filter aaredl build"
+  },
+  "dependencies": {
+    "@supabase/supabase-js": "^2.118.0"
+  }
+}

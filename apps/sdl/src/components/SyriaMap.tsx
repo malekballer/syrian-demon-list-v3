@@ -1,0 +1,200 @@
+"use client";
+
+import { useState, useRef, useEffect, useCallback } from 'react';
+
+interface Governorate {
+  id: string;
+  title: string;
+  d: string;
+}
+
+interface SyriaMapProps {
+  selectedGov: string | null;
+  activeGovernorates: string[];
+  onSelect: (govTitle: string | null) => void;
+}
+
+const governorates: Governorate[] = [
+  { id: 'SY-HA', title: 'Al-Hasakah', d: 'M1023.204,301.898L1007.588,299.791L990.869,299.882L978.019,298.497L961.019,293.982L952.586,289.225L850.221,187.98L845.423,181.827L836.097,163.884L829.011,155.191L813.945,149.022L802.257,148.762L795.085,139.372L791.413,128.555L819.024,123.899L826.11,121.15L840.687,119.394L866.4,107.044L870.696,103.282L882.188,100.528L913.667,80.606L926.909,77.862L946.675,66.972L955.719,63.458L964.14,65.607L976.317,62.875L1003.206,67.816L1009.167,72.204L1015.616,69.811L1043.741,69.765L1062.883,64.716L1075.281,63.934L1101.778,57.47L1117.811,49.282L1121.862,43.671L1131.604,38.35L1142.435,41.842L1148.567,47.038L1146.082,55.12L1151.908,71.651L1121.336,103.741L1097.298,132.371L1083.811,144.129L1068.941,148.046L1034.207,154.567L1031.87,156.424L1018.48,180.201L1018.15,194.265L1014.013,225.947L1029.079,259.1L1030.695,290.008Z' },
+  { id: 'SY-DY', title: 'Deir ez-Zor', d: 'M883.449,526.663L860.048,491.713L790.63,391.925L791.915,380.019L781.72,358.537L767.266,347.242L820.48,269.12L813.369,266.102L836.097,163.884L845.423,181.827L850.221,187.98L952.586,289.225L961.019,293.982L978.019,298.497L990.869,299.882L1007.588,299.791L1023.204,301.898L1017.024,311.702L1016.081,326.903L1012.104,341.816L1009.13,364.779L1011.529,416.628L999.51,434.631L983.954,470.914L933.934,498.05Z' },
+  { id: 'SY-ID', title: 'Idlib', d: 'M519.356,301.898L513.31,311.702L506.48,315.624L502.331,323.81L508.047,332.261L502.98,336.897L493.972,336.222L492.406,320.506L486.213,330.01L480.913,331.106L471.979,322.008L458.272,325.807L436.18,323.465L429.816,317.412L421.971,318.794L418.569,309.702L418.397,296.571L421.053,277.745L413.869,277.202L411.593,272.769L401.679,271.08L405.583,265.559L390.481,266.525L388.62,259.341L392.892,259.054L392.635,249.071L396.527,241.545L404.629,241.046L409.316,233.59L415.582,234.996L419.181,221.526L416.598,208.555L431.126,198.682L453.094,199.471L456.901,195.54L452.372,186.582L462.212,183.711L469.078,191.351L472.86,200.927L459.226,214.573L462.212,220.329L477.817,228.702L479.151,238.838L493.324,261.832L503.825,267.868L504.608,273.192L499.676,277.157L503.971,291.017L513.726,299.551Z' },
+  { id: 'SY-RD', title: 'Rif Dimashq', d: 'M440.354,651.298L433.733,637.44L421.078,644.67L416.659,651.064L412.278,650.04L399.256,637.279L395.755,647.685L380.934,649.718L370.189,653.579L365.807,649.923L365.636,643.017L360.569,642.402L354.817,634.101L355.832,624.651L359.186,616.324L364.24,611.659L364.693,603.602L373.628,600.974L377.789,592.808L364.008,584.592L373.738,567.378L380.286,560.383L390.664,555.477L399.647,558.129L402.01,555.403L414.762,559.794L415.533,552.485L406.905,547.59L411.617,537.913L424.859,525.393L429.314,526.841L441.198,513.289L448.113,501.988L454.502,500.537L466.398,503.334L476.593,499.057L488.526,513.762L498.831,530.149L515.219,539.95L522.831,540.23L531.741,555.506L559.548,580.489L564.309,592.293L571.86,602.325L585.115,611.879L595.787,615.004L608.577,623.845L620.228,634.965L649.198,657.03L654.619,662.262L554.224,725.876L528.278,700.885L526.136,690.318L509.442,684.207L505.66,675.378L498.599,671.348L491.255,670.618L481.623,658.126L480.607,654.471L471.122,646.865ZM419.67,593.366L407.444,592.984L405.926,599.403L410.944,605.423L419.56,605.158Z' },
+  { id: 'SY-HL', title: 'Aleppo', d: 'M519.356,301.898L513.726,299.551L503.971,291.017L499.676,277.157L504.608,273.192L503.825,267.868L493.324,261.832L479.151,238.838L477.817,228.702L462.212,220.329L459.226,214.573L472.86,200.927L469.078,191.351L462.212,183.711L452.372,186.582L446.559,184.365L446.694,174.881L442.594,173.878L438.175,158.16L444.442,146.279L442.936,135.453L448.444,127.059L446.865,120.646L453.498,110.851L460.94,108.864L480.975,115.971L486.078,115.437L499.81,125.899L496.31,133.851L504.02,139.494L507.802,134.034L525.487,133.195L550.712,137.298L573.06,123.044L589.717,120.417L612.395,109.781L620.277,108.191L623.9,103.603L639.052,96.213L646.211,95.202L664.043,97.697L684.225,106.631L692.486,115.299L694.751,129.105L685.779,133.485L689.757,140.897L697.333,138.64L697.1,151.185L693.123,168.722L685.743,178.438L666.405,190.424L642.16,193.415L632.026,198.014L622.713,212.89L623.092,223.116L637.509,239.004L634.817,247.696L626.69,258.013L620.338,273.9L617.952,290.429L627.302,302.394L644.008,319.275L621.317,320.341L593.376,319.59L579.51,317.757L562.412,307.447L535.486,309.281Z' },
+  { id: 'SY-RA', title: 'Raqqa', d: 'M652.184,327.308L644.008,319.275L627.302,302.394L617.952,290.429L620.338,273.9L626.69,258.013L634.817,247.696L637.509,239.004L623.092,223.116L622.713,212.89L632.026,198.014L642.16,193.415L666.405,190.424L685.743,178.438L693.123,168.722L697.1,151.185L697.333,138.64L689.757,140.897L685.779,133.485L694.751,129.105L692.486,115.299L703.832,126.25L710.416,127.945L748.124,128.281L765.479,133.179L779.859,129.425L791.413,128.555L795.085,139.372L802.257,148.762L813.945,149.022L829.011,155.191L836.097,163.884L813.369,266.102L820.48,269.12L767.266,347.242L752.958,341.606L740.034,339.222L725.115,334.062L698.838,328.719L679.256,326.423L660.653,326.092Z' },
+  { id: 'SY-LA', title: 'Latakia', d: 'M388.62,259.341L390.481,266.525L405.583,265.559L401.679,271.08L394.532,282.642L397.958,293.651L395.046,320.296L401.055,344.139L401.422,351.138L395.988,348.201L390.53,350.719L373.199,351.887L362.282,346.013L358.708,319.65L337.768,300.438L344.132,289.526L345.833,281.753L351.512,273.041L347.461,257.107L355.82,253.256L358.207,246.125L370.678,243.147L372.783,252.184L384.741,254.54Z' },
+  { id: 'SY-HM', title: 'Hama', d: 'M401.679,271.08L411.593,272.769L413.869,277.202L421.053,277.745L418.397,296.571L418.569,309.702L421.971,318.794L429.816,317.412L436.18,323.465L458.272,325.807L471.979,322.008L480.913,331.106L486.213,330.01L492.406,320.506L493.972,336.222L502.98,336.897L508.047,332.261L502.331,323.81L506.48,315.624L513.31,311.702L519.356,301.898L535.486,309.281L562.412,307.447L579.51,317.757L593.376,319.59L621.317,320.341L644.008,319.275L652.184,327.308L651.89,347.302L645.93,358.791L645.024,371.422L626.69,379.316L621.77,383.919L617.854,396.404L612.922,399.27L606.741,390.85L597.121,382.724L592.936,371.347L583.316,366.769L563.183,371.586L554.004,379.227L554.555,388.744L542.108,386.534L528.608,389.655L525.585,396.583L517.801,393.299L505.391,395.464L490.778,405.282L482.076,389.685L467.83,392.224L460.279,392.179L449.949,397.613L436.45,398.941L430.122,392.313L421.934,407.4L408.863,399.195L401.887,388.685L388.987,388.744L391.435,383.71L401.875,378.195L403.197,372.708L401.422,351.138L401.055,344.139L395.046,320.296L397.958,293.651L394.532,282.642Z' },
+  { id: 'SY-HI', title: 'Homs', d: 'M654.619,662.262L649.198,657.03L620.228,634.965L608.577,623.845L595.787,615.004L585.115,611.879L571.86,602.325L564.309,592.293L559.548,580.489L531.741,555.506L522.831,540.23L515.219,539.95L498.831,530.149L488.526,513.762L476.593,499.057L466.398,503.334L454.502,500.537L448.113,501.988L444.882,500.434L437.025,477.96L440.097,472.665L429.216,464.533L426.793,458.683L413.808,458.876L419.23,452.756L422.351,442.901L412.816,430.895L406.538,438.915L384.275,437.904L384.679,434.75L396.135,415.182L404.053,408.056L408.863,399.195L421.934,407.4L430.122,392.313L436.45,398.941L449.949,397.613L460.279,392.179L467.83,392.224L476.324,387.863L482.076,389.685L490.778,405.282L505.391,395.464L517.801,393.299L525.585,396.583L528.608,389.655L542.108,386.534L554.555,388.744L554.004,379.227L563.183,371.586L583.316,366.769L592.936,371.347L597.121,382.724L606.741,390.85L612.922,399.27L617.854,396.404L621.77,383.919L626.69,379.316L645.024,371.422L645.93,358.791L651.89,347.302L652.184,327.308L660.653,326.092L679.256,326.423L698.838,328.719L725.115,334.062L740.034,339.222L752.958,341.606L767.266,347.242L781.72,358.537L791.915,380.019L790.63,391.925L860.048,491.713L883.449,526.663L795.427,577.224L713.684,625.443Z' },
+  { id: 'SY-TA', title: 'Tartous', d: 'M362.282,346.013L373.199,351.887L390.53,350.719L395.988,348.201L401.422,351.138L403.197,372.708L401.875,378.195L391.435,383.71L388.987,388.744L401.887,388.685L408.863,399.195L404.053,408.056L396.135,415.182L384.679,434.75L384.275,437.904L366.872,437.577L362.246,424.091L361.499,416.732L353.678,397.926L355.514,386.145L358.035,383.366L356.714,368.535L364.754,355.482Z' },
+  { id: 'SY-DI', title: 'Damascus', d: 'M419.67,593.366L419.56,605.158L410.944,605.423L405.926,599.403L407.444,592.984Z' },
+  { id: 'SY-QU', title: 'Quneitra', d: 'M354.817,634.101L360.569,642.402L365.636,643.017L365.807,649.923L364.583,656.547L368.181,660.932L363.861,675.743L368.622,683.638L362.405,685.549L363.457,692.505L359.896,695.93L356.689,676.969L357.24,668.632L362.551,659.193L356.114,652.877L357.326,643.836L353.409,639.387Z' },
+  { id: 'SY-DR', title: 'Daraa', d: 'M359.896,695.93L363.457,692.505L362.405,685.549L368.622,683.638L363.861,675.743L368.181,660.932L364.583,656.547L365.807,649.923L370.189,653.579L380.934,649.718L395.755,647.685L399.256,637.279L412.278,650.04L416.659,651.064L421.078,644.67L433.733,637.44L440.354,651.298L432.913,652.234L428.054,657.834L430.294,671.188L435.532,671.523L435.838,679.669L421.384,680.516L412.645,687.124L411.629,694.531L415.032,704.41L415.68,717.032L414.212,723.171L424.174,725.833L425.129,730.529L419.144,734.235L419.205,740.976L431.077,742.995L430.869,749.325L435.018,755.043L433.329,773.383L420.637,769.674L411.678,760.903L395.658,748.468L381.607,749.993L375.292,731.895L369.711,729.148L362.76,720.03L346.568,717.323Z' },
+  { id: 'SY-SU', title: 'As-Suwayda', d: 'M440.354,651.298L471.122,646.865L480.607,654.471L481.623,658.126L491.255,670.618L498.599,671.348L505.66,675.378L509.442,684.207L526.136,690.318L528.278,700.885L554.224,725.876L487.522,768.427L474.011,779.771L460.866,776.889L433.329,773.383L435.018,755.043L430.869,749.325L431.077,742.995L419.205,740.976L419.144,734.235L425.129,730.529L424.174,725.833L414.212,723.171L415.68,717.032L415.032,704.41L411.629,694.531L412.645,687.124L421.384,680.516L435.838,679.669L435.532,671.523L430.294,671.188L428.054,657.834L432.913,652.234Z' }
+];
+
+export default function SyriaMap({ selectedGov, activeGovernorates, onSelect }: SyriaMapProps) {
+  const [hoveredName, setHoveredName] = useState<string | null>(null);
+  const [zoom, setZoom] = useState(0.95);
+  const [panX, setPanX] = useState(0);
+  const [panY, setPanY] = useState(-20);
+  const [isDragging, setIsDragging] = useState(false);
+  const [startX, setStartX] = useState(0);
+  const [startY, setStartY] = useState(0);
+  const svgRef = useRef<SVGSVGElement>(null);
+  const gRef = useRef<SVGGElement>(null);
+
+  const isGovActive = useCallback((govTitle: string) => {
+    return activeGovernorates.some(g => g.toLowerCase().trim() === govTitle.toLowerCase().trim());
+  }, [activeGovernorates]);
+
+  const getFill = useCallback((govTitle: string) => {
+    const isActive = isGovActive(govTitle);
+    const isSelected = selectedGov && selectedGov.toLowerCase() === govTitle.toLowerCase();
+    const isHovered = hoveredName && hoveredName.toLowerCase() === govTitle.toLowerCase();
+
+    if (!isActive) return '#348b79';
+    if (isSelected) return '#b9a779';
+    if (isHovered) return '#1d4d45';
+    return '#12201d';
+  }, [isGovActive, selectedGov, hoveredName]);
+
+  const getStroke = useCallback((govTitle: string) => {
+    const isSelected = selectedGov && selectedGov.toLowerCase() === govTitle.toLowerCase();
+    const isActive = isGovActive(govTitle);
+    return isSelected ? '#ffffff' : (isActive ? '#b9a779' : '#1e332e');
+  }, [selectedGov, isGovActive]);
+
+  const getStrokeWidth = useCallback((govTitle: string) => {
+    const isSelected = selectedGov && selectedGov.toLowerCase() === govTitle.toLowerCase();
+    return isSelected ? '2.5' : '1.5';
+  }, [selectedGov]);
+
+  const getOpacity = useCallback((govTitle: string) => {
+    return isGovActive(govTitle) ? 1 : 0.4;
+  }, [isGovActive]);
+
+  const getCursor = useCallback((govTitle: string) => {
+    const isActive = isGovActive(govTitle);
+    return isActive ? (isDragging ? 'grabbing' : 'pointer') : 'default';
+  }, [isGovActive, isDragging]);
+
+  const handleWheel = useCallback((e: React.WheelEvent<HTMLDivElement>) => {
+    e.preventDefault();
+    const zoomFactor = e.deltaY < 0 ? 1.15 : 0.85;
+    setZoom(prev => Math.min(Math.max(0.6, prev * zoomFactor), 4));
+  }, []);
+
+  const startDrag = useCallback((e: React.MouseEvent<HTMLDivElement>) => {
+    if (e.target === svgRef.current) {
+      setIsDragging(true);
+      setStartX(e.clientX - panX);
+      setStartY(e.clientY - panY);
+    }
+  }, [panX, panY]);
+
+  const onDrag = useCallback((e: MouseEvent) => {
+    if (!isDragging) return;
+    setPanX(e.clientX - startX);
+    setPanY(e.clientY - startY);
+  }, [isDragging, startX, startY]);
+
+  const endDrag = useCallback(() => {
+    setIsDragging(false);
+  }, []);
+
+  useEffect(() => {
+    window.addEventListener('mousemove', onDrag);
+    window.addEventListener('mouseup', endDrag);
+    return () => {
+      window.removeEventListener('mousemove', onDrag);
+      window.removeEventListener('mouseup', endDrag);
+    };
+  }, [onDrag, endDrag]);
+
+  const resetView = useCallback(() => {
+    setZoom(0.95);
+    setPanX(0);
+    setPanY(-20);
+  }, []);
+
+  const handleSelect = useCallback((gov: Governorate) => {
+    if (!isGovActive(gov.title)) return;
+    
+    if (selectedGov && selectedGov.toLowerCase() === gov.title.toLowerCase()) {
+      onSelect(null);
+    } else {
+      onSelect(gov.title);
+    }
+  }, [isGovActive, selectedGov, onSelect]);
+
+  const handleHover = useCallback((govTitle: string) => {
+    if (isGovActive(govTitle)) {
+      setHoveredName(govTitle);
+    }
+  }, [isGovActive]);
+
+  const handleLeave = useCallback(() => {
+    setHoveredName(null);
+  }, []);
+
+  return (
+    <div 
+      className="syria-map-wrapper interactive-aaredl-map"
+      onWheel={handleWheel}
+      onMouseDown={startDrag}
+      onMouseLeave={endDrag}
+    >
+      <div className="map-overlay-info">
+        <span className="hovered-gov-name type-label-lg" style={{ fontSize: '0.95rem', fontWeight: 700 }}>
+          {hoveredName || selectedGov || 'Syria'}
+        </span>
+        {selectedGov && (
+          <button className="clear-gov-btn type-body" style={{ fontSize: '0.8rem' }} onClick={(e) => { e.stopPropagation(); onSelect(null); }}>
+            Show All
+          </button>
+        )}
+        <button className="reset-view-btn type-body" style={{ fontSize: '0.8rem' }} onClick={(e) => { e.stopPropagation(); resetView(); }}>
+          Reset View
+        </button>
+      </div>
+
+      <svg 
+        ref={svgRef}
+        xmlns="http://www.w3.org/2000/svg" 
+        viewBox="330 30 830 750"
+        preserveAspectRatio="xMidYMid meet"
+        className="aaredl-svg-canvas"
+      >
+        <g 
+          ref={gRef}
+          id="polygons"
+          style={{
+            transform: `translate(${panX}px, ${panY}px) scale(${zoom})`,
+            transformOrigin: 'center',
+            transition: isDragging ? 'none' : 'transform 0.1s ease-out'
+          }}
+        >
+          {governorates.map((gov) => (
+            <path
+              key={gov.id}
+              id={gov.id}
+              d={gov.d}
+              style={{
+                fill: getFill(gov.title),
+                stroke: getStroke(gov.title),
+                strokeWidth: getStrokeWidth(gov.title),
+                opacity: getOpacity(gov.title),
+                cursor: getCursor(gov.title),
+                transition: 'fill 0.2s ease, stroke 0.2s ease, opacity 0.2s ease'
+              }}
+              onMouseEnter={() => handleHover(gov.title)}
+              onMouseLeave={handleLeave}
+              onClick={(e) => { e.stopPropagation(); handleSelect(gov); }}
+            >
+              <title>{gov.title}</title>
+            </path>
+          ))}
+        </g>
+      </svg>
+    </div>
+  );
+}

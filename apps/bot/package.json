@@ -1,0 +1,20 @@
+{
+  "name": "bot",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "tsc --noEmit && esbuild src/index.ts --bundle --platform=node --target=node22 --format=esm --external:discord.js --external:@supabase/supabase-js --outfile=dist/index.js",
+    "start": "node --env-file-if-exists=../sdl/.env.local --env-file-if-exists=.env dist/index.js",
+    "check": "pnpm start --check"
+  },
+  "dependencies": {
+    "@arab-gd/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.118.0",
+    "discord.js": "^14.22.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22",
+    "esbuild": "^0.25.0",
+    "typescript": "^5"
+  }
+}

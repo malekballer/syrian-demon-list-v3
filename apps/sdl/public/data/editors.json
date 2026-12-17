@@ -1,0 +1,23 @@
+[
+  {
+    "name": "baller",
+    "roles": ["owner", "dev"],
+    "tag": "List Owner & Developer",
+    "pfp": "https://images-ext-1.discordapp.net/external/3OJnwJSyMqEeSAhbvGrjgvUXObqgCeStc-OzCyXThjw/%3Fsize%3D4096/https/cdn.discordapp.com/avatars/892027722027638815/f520df84d16f61580014ccebc64ec906.png?format=webp&quality=lossless",
+    "link": "https://malekballer.github.io/syrian-demon-list/#/leaderboard/baller"
+  },
+  {
+    "name": "zeinbgr",
+    "role": "helper",
+    "tag": "List Helper",
+    "pfp": "https://cdn.discordapp.com/avatars/598885671876165632/32c4a966c3ed49c8d51aa70d78eeb3e2.webp",
+    "link": "https://malekballer.github.io/syrian-demon-list/#/leaderboard/zeinbgr"
+  },
+  {
+    "name": "Slicer",
+    "role": "helper",
+    "tag": "List Helper",
+    "pfp": "https://cdn.discordapp.com/avatars/741226828487720964/0fecedbffef618ed1cb2664f07b5951f.webp",
+    "link": "https://malekballer.github.io/syrian-demon-list/#/leaderboard/Slicer"
+  }
+]

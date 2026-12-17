@@ -1,0 +1,86 @@
+import { site } from '@/lib/share';
+import type { Metadata, Viewport } from "next";
+import Footer from "@/components/Footer";
+import Navbar from "@/components/Navbar";
+import SiteMotion from "@/components/SiteMotion";
+import { LiquidGlassProvider } from "@/components/LiquidGlass";
+import { AuthProvider } from "@/lib/use-auth";
+import "@/styles/reset.css";
+import "@/styles/typography.css";
+import "@/styles/main.css";
+import "@/styles/pages/list.css";
+import "@/styles/pages/leaderboard.css";
+import "@/styles/pages/roulette.css";
+import "@/styles/pages/submit.css";
+import "@/styles/pages/admin.css";
+import "@/styles/components/nav.css";
+import "@/styles/components/btn.css";
+import "@/styles/components/tabs.css";
+import "./home-animations.css";
+import "@/styles/pages/info-pages.css";
+import "@/styles/pages/account.css";
+import "@/styles/motion.css";
+import "@/styles/liquid-glass.css";
+
+export const metadata: Metadata = {
+  metadataBase: site,
+  title: {
+    default: "Syrian Demon List",
+    template: "%s",
+  },
+  description: "The official Syrian Demon List, ranking the hardest Geometry Dash levels completed by Syrian players.",
+  twitter: { card: "summary" },
+  openGraph: {
+    siteName: "Syrian Demon List",
+    type: "website",
+    title: "Syrian Demon List",
+    description: "The official Syrian Demon List, ranking the hardest Geometry Dash levels completed by Syrian players.",
+    url: site.href,
+    images: [
+      {
+        url: new URL("/list_icon.png", site).href,
+        width: 1080,
+        height: 1080,
+        alt: "Syrian Demon List",
+      },
+    ],
+  },
+  other: {
+    "theme-color": "#b9a779",
+  },
+  icons: {
+    icon: "/list_icon.png",
+    shortcut: "/favicon.ico",
+  },
+};
+
+export const viewport: Viewport = {
+  themeColor: "#b9a779",
+};
+
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
+  return (
+    <html lang="en" suppressHydrationWarning>
+      <head>
+        <link rel="preconnect" href="https://fonts.googleapis.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+        <link href="https://fonts.googleapis.com/css2?family=Lexend+Deca:wght@500;700;800&display=swap" rel="stylesheet" />
+      </head>
+      <body id="app" className="dark" style={{ display: 'flex', flexDirection: 'column' }}>
+        <AuthProvider>
+          <SiteMotion>
+            <LiquidGlassProvider>
+              <Navbar />
+              {children}
+              <Footer />
+            </LiquidGlassProvider>
+          </SiteMotion>
+        </AuthProvider>
+      </body>
+    </html>
+  );
+}

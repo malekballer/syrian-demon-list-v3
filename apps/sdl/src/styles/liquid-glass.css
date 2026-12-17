@@ -1,0 +1,248 @@
+/* SDL Liquid Glass alpha. All material rules are scoped to the opt-in. */
+.glass-alpha-control,
+.glass-alpha-dialog button {
+  min-height: 44px;
+  padding: .5rem .8rem;
+  border: 1px solid #b9a77965;
+  border-radius: 12px;
+  background: #08221f;
+  color: #ffe0a5;
+  font-family: inherit;
+  font-size: .82rem;
+  font-weight: 700;
+  line-height: 1.3;
+  cursor: pointer;
+}
+.glass-alpha-control { display: inline-flex; align-items: center; justify-content: center; white-space: nowrap; }
+.account-toggle-row.glass-settings-row { flex-wrap: wrap; cursor: default; }
+.glass-settings-row > div { flex: 1 1 16rem; }
+.glass-settings-row p { margin-top: .25rem; font-size: .82rem; line-height: 1.5; }
+.glass-alpha-dialog {
+  margin: auto;
+  position: fixed;
+  width: min(33rem, calc(100% - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  box-sizing: border-box;
+  padding: clamp(1.25rem, 5vw, 2rem);
+  border: 1px solid #be9b59;
+  border-radius: 24px;
+  background: #06211d;
+  color: #f5f3e8;
+  box-shadow: 0 24px 75px #000a;
+}
+.glass-alpha-dialog::backdrop { background: #010907cc; }
+body#app:has(.glass-alpha-dialog[open]) { touch-action: auto !important; }
+.glass-alpha-stage { color: #ffda8e; font-size: .85rem; margin-bottom: .65rem; }
+.glass-alpha-dialog h2 { margin: 0 0 .8rem; }
+.glass-alpha-dialog p { line-height: 1.55; }
+.glass-alpha-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.25rem; }
+.glass-alpha-actions button:last-child { background: #e8c787; color: #12201a; }
+.glass-alpha-dialog :focus-visible, .glass-alpha-control:focus-visible { outline: 2px solid #ffd992; outline-offset: 3px; }
+.glass-alpha-status { padding: .5rem 1rem; }
+
+body#app.dark[data-liquid-glass] [data-lg-press] {
+  scale: var(--lg-press);
+}
+body#app.dark[data-liquid-glass] :is(.admin-queue-row,.admin-matrix,.admin-activity) {
+  background-color: #061f1de8;
+  border-color: #a7dfcb36;
+}
+body#app.dark[data-liquid-glass] :is(.admin-hero,.admin-card,.admin-workspaces,.admin-bulk-actions) {
+  box-shadow: var(--lg-bevel),var(--lg-rise)!important;
+}
+body#app.dark[data-liquid-glass] :is(.admin-queue-actions,.admin-bulk-actions,.admin-toggle,.admin-workspaces) button:focus-visible {
+  outline: 2px solid #ffe0a0;
+  outline-offset: 2px;
+}
+body#app.dark[data-liquid-glass] {
+  --lg-ior: 1.48;
+  --lg-curve: 12;
+  --lg-depth: 32;
+  --lg-dispersion: 1.7;
+  --lg-clear: rgb(0 23 23 / .57);
+  --lg-frost: rgb(1 22 22 / .76);
+  --lg-deep: rgb(0 17 17 / .94);
+  --lg-gold: #ffdfa1;
+  --lg-tinted: rgb(71 51 20 / .64);
+  --lg-highlight: #d1fff84d;
+  --lg-blur: 14px;
+  --lg-radius: 25px;
+  --lg-bevel: inset 1px 1px 1px var(--lg-highlight), inset -1px -1px 1px #a9fff333,
+              inset 0 -4px 9px #47858021;
+  --lg-rise: 0 12px 26px #0005;
+
+  background:#010b0c!important;
+  color-scheme:dark;
+  isolation:isolate;
+}
+body#app.dark[data-liquid-glass]::before,body#app.dark[data-liquid-glass]::after {
+  content:""; position:fixed; inset:0; pointer-events:none; z-index:-1;
+}
+body#app.dark[data-liquid-glass]::before {
+  background:
+    radial-gradient(ellipse 85% 115% at 3% -66%,transparent 69%,#04776b55 80%,#0c987e99 82%,#56efc798 82.5%,#00534d55 84%,transparent 91%),
+    radial-gradient(ellipse 78% 98% at 112% -62%,transparent 72%,#9a784533 81%,#f2bc5dae 83%,#73522e40 85%,transparent 91%),
+    radial-gradient(ellipse 69% 125% at 108% 145%,transparent 66%,#0f816c73 74%,#50e9c959 75%,#004b4261 77%,transparent 86%),
+    linear-gradient(135deg,#032520,#021211 52%,#010909);
+}
+body#app.dark[data-liquid-glass]::after {background:url('/assets/mosaic.png') center/215px; mix-blend-mode:screen; opacity:.14}
+
+/* Broad frost for reading surfaces. Leave dense rows and artwork unfiltered. */
+body#app.dark[data-liquid-glass] :is(.hero-level-card,.meta-container,.player-profile-card,.board-fixed-header,
+  .admin-hero,.admin-card,.admin-restricted,.account-card,.submit-card,.roulette-panel,
+  .info-hero,.info-contents,.info-document,.info-page__card,[data-home-hero],[data-spotlight]) {
+  background-color:var(--lg-frost)!important;
+  border:1px solid #acede32b!important;
+  border-radius:var(--lg-radius)!important;
+  box-shadow:var(--lg-bevel),var(--lg-rise)!important;
+}
+body#app.dark[data-liquid-glass] :is(.meta-container,.board-fixed-header,.admin-hero,.info-hero,[data-home-hero],.roulette-panel,.account-card,.submit-card) {
+  background:linear-gradient(145deg,#91ffe70c,transparent 46%),var(--lg-frost)!important;
+  -webkit-backdrop-filter:blur(var(--lg-blur));
+  backdrop-filter:blur(var(--lg-blur)) saturate(132%)!important;
+}
+body#app.dark[data-liquid-glass] .meta-container {padding:1.15rem!important;box-sizing:border-box;position:relative}
+body#app.dark[data-liquid-glass] .level-container {padding-block:0}
+body#app.dark[data-liquid-glass] :is(header.dark,.hero-level-card,.player-profile-card,.meta-container)::after {
+  content:"";position:absolute;inset:0;pointer-events:none;border-radius:inherit;z-index:3;padding:1px;
+  background:radial-gradient(200px at var(--x,18%) var(--y,0),#fff6dfdb,transparent),
+    linear-gradient(130deg,#9cffe685,transparent 21%,transparent 60%,#fff0b866 90%,transparent);
+  mask:linear-gradient(white 0 0) content-box,linear-gradient(white 0 0);mask-composite:exclude;
+}
+
+/* Clear glass and moving navigation lens. */
+body#app.dark[data-liquid-glass] :is(header.dark,.mobile-tab-switcher) {
+  --lg-depth:51; --lg-curve:19; --lg-dispersion:2.3;
+  border-radius:80px!important;
+  border:1px solid #b0e4d22e!important;
+  background:radial-gradient(ellipse 22% 35% at var(--glint,70%) 100%,#b3fff01f,transparent),
+    linear-gradient(170deg,#d6fff516,transparent 53%),var(--lg-clear)!important;
+  box-shadow:var(--lg-bevel),inset 0 6px 10px #bdfff70a,var(--lg-rise)!important;
+  -webkit-backdrop-filter:blur(16px);
+  backdrop-filter:blur(16px) saturate(155%)!important;
+}
+body#app.dark[data-liquid-glass] header.dark {position:sticky!important}
+body#app.dark[data-liquid-glass] header .nav {position:relative;gap:clamp(.25rem,1vw,1.2rem)!important}
+body#app.dark[data-liquid-glass] header .nav a.nav__tab {z-index:1;white-space:nowrap;padding:.8rem clamp(.44rem,1vw,1.1rem)!important}
+body#app.dark[data-liquid-glass] header .nav .nav__tab.active * {color:#fff3cd!important}
+body#app.dark[data-liquid-glass] header .nav:has([data-liquid-tab]) [data-tab-light]{display:none!important}
+body#app.dark[data-liquid-glass] header [data-liquid-tab] {
+  position:absolute;pointer-events:none;left:0;top:50%;height:44px;border-radius:40px;box-sizing:border-box;
+}
+body#app.dark[data-liquid-glass] :is([data-liquid-tab],.syrian-cta,.mobile-tab-switcher__track>span:first-child,.hero-content .hero-rank-badge,.admin-role-pill,.roulette-rank) {
+  color:var(--lg-gold)!important;
+  background:radial-gradient(ellipse 45% 30% at var(--shine,32%) 0,#ffebb85c,transparent),
+    linear-gradient(162deg,#ffc56a39,#23180641 60%,#ffdc8940),var(--lg-tinted)!important;
+  border:1px solid #ebbf716b!important;
+  box-shadow:inset 1px 1px 1px #fff1b88a,inset -1px -1px 2px #f8c2756b,inset 0 -3px 6px #ffda8a18,0 5px 12px #0005!important;
+}
+body#app.dark[data-liquid-glass] :is(.syrian-cta,.hero-content .hero-rank-badge){border-radius:40px!important}
+body#app.dark[data-liquid-glass] :is(.syrian-cta,.btn,[data-home-hero] button,[data-home-hero] a,.drawer-link) {
+  min-height:44px;box-sizing:border-box;transition:filter .22s,box-shadow .22s;
+}
+body#app.dark[data-liquid-glass] [data-home-hero] :is(button,a):not(.syrian-cta){
+  border-radius:30px!important;box-shadow:var(--lg-bevel)!important;
+}
+body#app.dark[data-liquid-glass] .mobile-drawer {border-radius:26px 0 0 26px!important}
+body#app.dark[data-liquid-glass] .mobile-tab-switcher {--art-blur:3.5px;--lg-clear:rgb(0 17 17 / .66)}
+body#app.dark[data-liquid-glass] .mobile-tab-switcher__track button {text-shadow:0 1px 3px black}
+body#app.dark[data-liquid-glass] .mobile-tab-switcher__track {background:transparent!important;box-shadow:none!important;backdrop-filter:none!important}
+body#app.dark[data-liquid-glass] .mobile-tab-switcher__track button {background-color:transparent!important;color:#f3f4eb!important}
+body#app.dark[data-liquid-glass] .mobile-tab-switcher__track button:has(svg[stroke="#002623"]){color:var(--lg-gold)!important}
+body#app.dark[data-liquid-glass] .mobile-tab-switcher__track button svg {stroke:currentColor!important}
+
+/* Optical stack on limited foreground surfaces. No URL filter dependency for text. */
+body#app.dark[data-liquid-glass] :is(.search-container>button[aria-expanded],.stat-pill,.editor-card,.reset-view-btn,.clear-gov-btn,.drawer-link,.list td.rank p,.players-list td.player:not(.active) button) {
+  background:radial-gradient(145px at var(--x,-150px) var(--y,0),#a9ffef24,transparent),#031b19bb!important;
+  border-radius:17px!important;border:1px solid #a2e2cc24!important;
+  box-shadow:inset 1px 1px 1px #c4f9e333,inset -1px -1px 2px #88dfc528,0 4px 9px #0003!important;
+}
+body#app.dark[data-liquid-glass] .list-search-wrap {background:transparent!important}
+body#app.dark[data-liquid-glass] .search-container input.search-bar {padding-left:2.4rem!important;color:white!important;background-color:var(--lg-frost)!important;border-radius:17px!important;box-shadow:var(--lg-bevel)!important;border-color:#a2e2cc24!important}
+body#app.dark[data-liquid-glass] .search-bar::placeholder {color:#cdded9!important;text-overflow:ellipsis}
+body#app.dark[data-liquid-glass] .search-container input.search-bar {text-overflow:ellipsis;transition:background-color .25s,backdrop-filter .25s}
+body#app.dark[data-liquid-glass] .search-container input.search-bar:focus {--art-blur:10px;background-color:var(--lg-deep)!important}
+body#app.dark[data-liquid-glass] .search-container:has([aria-expanded=true])+div>div:first-child {flex-wrap:wrap}
+body#app.dark[data-liquid-glass] .search-container>button[aria-expanded]{min-width:44px;min-height:44px;padding:.58rem!important;border-radius:26px!important;font-size:0!important}
+body#app.dark[data-liquid-glass] .search-container>button[aria-expanded=true] {border-color:var(--lg-gold)!important}
+body#app.dark[data-liquid-glass] :is(.stat-pill,.search-bar,.hero-rank-badge) {backdrop-filter:blur(9px)!important}
+@supports (backdrop-filter:url("#sdl")) {
+  body#app.dark[data-liquid-glass] :is(header.dark,.mobile-tab-switcher,.hero-rank-badge,.stat-pill,.search-container input.search-bar)[data-optic] {
+    backdrop-filter:var(--lg-map) blur(var(--art-blur,2px)) saturate(142%)!important;
+  }
+}
+body#app.dark[data-liquid-glass] .page-list .hero-bg {opacity:.95;filter:saturate(115%);mask-image:linear-gradient(#000,transparent 74%)}
+body#app.dark[data-liquid-glass] .page-list .hero-overlay {background:linear-gradient(115deg,#0016138c,transparent 76%),rgb(0 14 13 / var(--art-shade,.54));transition:background-color .32s}
+body#app.dark[data-liquid-glass] .hero-content>div:not(.hero-stats-row)>div[style*="background"] {
+  background:#001411c9!important;border-radius:14px!important;border-color:#b4f3dd26!important;
+  backdrop-filter:blur(var(--art-blur,6px));transition:backdrop-filter .35s;
+}
+body#app.dark[data-liquid-glass] .hero-content>div:nth-child(2)>button[style*="rgba(5, 25, 23"] {
+  border-color:#e7c67f66!important;background:#06130ee6!important;color:#ffe2ac!important;border-radius:9px!important;
+}
+body#app.dark[data-liquid-glass] .page-list table.list td.level button {
+  --lg-depth:39; --lg-curve:13;
+  border-radius:18px!important;border:1px solid #caffed2b!important;box-shadow:0 4px 8px #0005!important;
+}
+body#app.dark[data-liquid-glass] .page-list table.list td.level button::before {
+  background:linear-gradient(95deg,#01100fec,#010d0d99 48%,#0106051a)!important;
+}
+body#app.dark[data-liquid-glass] .page-list table.list td.level button[data-optic]::before {
+  background:linear-gradient(95deg,#01100fe6,#010d0d88 50%,transparent),var(--thumb,none) center/cover!important;
+  filter:var(--lg-map);
+}
+body#app.dark[data-liquid-glass] .page-list table.list td.level button::after {
+  content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:1;
+  background:radial-gradient(118px at var(--x,-130px) var(--y,0),#d2fff62e,transparent);
+  box-shadow:inset 0 1px 1px #c5fff64d,inset -1px -2px 3px #d5fff124;
+}
+body#app.dark[data-liquid-glass] .page-list table.list td.level.active button {border-color:#ffdc8e!important;box-shadow:0 0 0 1px #ffdb7d40!important}
+body#app.dark[data-liquid-glass] .page-list table.list td.level.active button .level-name {color:var(--lg-gold)!important;text-shadow:0 1px 5px black!important}
+body#app.dark[data-liquid-glass] .page-list .list tr:has(td.active) td.rank p {background:var(--lg-tinted)!important;color:var(--lg-gold)!important;border-color:#f5d39596!important}
+body#app.dark[data-liquid-glass] .page-list .list td.rank p {color:#ccded9!important}
+body#app.dark[data-liquid-glass] :is(.editor-group-label,.editor-tag,.changelog-date-badge) {color:#ead7ae!important;opacity:1!important}
+body#app.dark[data-liquid-glass] .changelog-day-group {background:#00121085!important;border:1px solid #8ad8c427!important;border-radius:18px!important;margin-bottom:.85rem!important}
+body#app.dark[data-liquid-glass] .changelog-item {background:transparent!important;border:0!important;box-shadow:none!important}
+body#app.dark[data-liquid-glass] .changelog-item+.changelog-item{border-top:1px solid #a5ccba24!important}
+body#app.dark[data-liquid-glass] .changelog-day-group .changelog-items {gap:.45rem!important;padding:.55rem!important}
+body#app.dark[data-liquid-glass] .changelog-timeline-container {gap:.25rem!important}
+body#app.dark[data-liquid-glass] .roulette-card__bg[data-optic]{filter:var(--lg-map)}
+
+/* Deep surfaces, dialogs and form controls. Retain SDL status colors. */
+body#app.dark[data-liquid-glass] :is(.mobile-drawer,.submit-modal,.modal-card,.submit-level-popover,.staff-tooltip,.role-tooltip,.toast,
+  .search-container:has([aria-expanded=true])+div,.admin-workspaces) {
+  background:var(--lg-deep)!important;
+  border:1px solid #abeddd42!important;
+  box-shadow:var(--lg-bevel),0 20px 50px #0008!important;
+  -webkit-backdrop-filter:blur(21px);
+  backdrop-filter:blur(21px) saturate(130%)!important;
+}
+body#app.dark[data-liquid-glass] :is(.submit-modal,.modal-card,.submit-level-popover,.search-container:has([aria-expanded=true])+div){border-radius:20px!important}
+body#app.dark[data-liquid-glass] :is(.admin-alert,.submit-success,.submit-error,.roulette-stat,.submit-button,.account-save-button,.btn,.admin-card button,.info-page__button) {
+  box-shadow:var(--lg-bevel),0 4px 10px #0003;border-radius:15px;
+}
+body#app.dark[data-liquid-glass] :is(.admin-field,.submit-field,.account-field,.search-container+div) :is(input:not([type=checkbox]),select,textarea) {
+  background-color:#021715e8!important;color:#f1f8f4!important;border-radius:12px!important;
+}
+body#app.dark[data-liquid-glass] :focus-visible {outline:2px solid #ffe0a0!important;outline-offset:2px}
+@media(hover:hover) {
+  body#app.dark[data-liquid-glass] :is(.nav__cta,.stat-pill,.editor-card,.btn,.search-container button,.list td.level button,.drawer-link):hover {filter:brightness(1.13)}
+}
+@media(max-width:1024px){body#app.dark[data-liquid-glass] .meta-container{padding:.8rem!important}body#app.dark[data-liquid-glass] [data-liquid-tab]{display:none}}
+@media(max-width:700px){
+  body#app.dark[data-liquid-glass] {--lg-radius:20px}
+  body#app.dark[data-liquid-glass] [data-search-shortcut]{display:none}
+  body#app.dark[data-liquid-glass] .mobile-tab-switcher {padding:6px!important}
+  body#app.dark[data-liquid-glass] .list-container.mobile-tab-active :is(.list-search-wrap,.search-container) {background:transparent!important}
+}
+body#app.dark[data-liquid-glass][data-economy],body#app.dark[data-liquid-glass][data-economy] :is(header.dark,.mobile-tab-switcher,.list td.level button){--lg-dispersion:0}
+body#app.dark[data-liquid-glass][data-simple] :is(.stat-pill,.hero-rank-badge,.hero-content div,.meta-container,.roulette-panel,.account-card,.submit-card){backdrop-filter:none!important}
+body#app.dark[data-liquid-glass][data-solid] :is(header.dark,.mobile-tab-switcher,.hero-content,.hero-level-card,.meta-container,.player-profile-card,.mobile-drawer,.modal-card,.submit-modal,.search-bar,.admin-card,.account-card,.submit-card) {
+  background:#001715!important;backdrop-filter:none!important;
+}
+@media(prefers-reduced-motion:reduce){
+  body#app.dark[data-liquid-glass] .search-bar,body#app.dark[data-liquid-glass] .hero-overlay,body#app.dark[data-liquid-glass] .hero-content>div>div{transition-duration:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}
+}
+
+

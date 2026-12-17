@@ -1,0 +1,31 @@
+{
+  "name": "sdl",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "eslint"
+  },
+  "dependencies": {
+    "@arab-gd/shared": "workspace:*",
+    "@fontsource/lexend-deca": "^5.3.1",
+    "@fontsource/noto-sans-arabic": "^5.3.1",
+    "@supabase/ssr": "^0.12.7",
+    "motion": "^14.14.0",
+    "next": "16.4.6",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "takumi-js": "^2.22.1"
+  },
+  "devDependencies": {
+    "@types/node": "^20",
+    "@types/react": "^19",
+    "@types/react-dom": "^19",
+    "eslint": "^9",
+    "eslint-config-next": "16.4.6",
+    "typescript": "^5"
+  },
+  "packageManager": "pnpm@12.18.0"
+}

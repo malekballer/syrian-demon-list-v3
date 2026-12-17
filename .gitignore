@@ -1,0 +1,9 @@
+node_modules/
+.sdl-data/
+.next/
+dist/
+build/
+.env
+.env.*
+*.tar.gz
+reference/
