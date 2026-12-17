@@ -29,6 +29,12 @@ export const metadata: Metadata = {
     template: "%s",
   },
   description: "The official Syrian Demon List, ranking the hardest Geometry Dash levels completed by Syrian players.",
+  manifest: "/manifest.webmanifest",
+  appleWebApp: {
+    capable: true,
+    title: "Syrian Demon List",
+    statusBarStyle: "black-translucent",
+  },
   twitter: { card: "summary" },
   openGraph: {
     siteName: "Syrian Demon List",
@@ -51,6 +57,7 @@ export const metadata: Metadata = {
   icons: {
     icon: "/list_icon.png",
     shortcut: "/favicon.ico",
+    apple: "/icons/apple-touch-icon.png",
   },
 };
 

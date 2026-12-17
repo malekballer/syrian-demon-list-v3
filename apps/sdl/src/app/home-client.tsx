@@ -287,7 +287,7 @@ export default function HomeClient({
             </div>
             <div className="home-partners-grid" style={{ display: 'grid', gridTemplateColumns: 'repeat(2, minmax(0, 1fr))', gap: '1rem', maxWidth: '720px', width: '100%', margin: '0 auto' }}>
               <PartnerCard href="https://aredl.net" image="https://aredl.net/assets/logo.webp" imageAlt="AREDL Logo" imageStyle={{ maxHeight: '50px', width: 'auto', objectFit: 'contain' }} name="All Rated Extreme Demons List" detail="Thumbnails & Level Data" />
-              <PartnerCard href="https://the-arab-aredl.onrender.com/#/" image="/assets/aaredl-logo.png" imageAlt="The Arab AREDL Logo" imageStyle={{ maxHeight: '48px', width: 'auto', objectFit: 'contain' }} name="The Arab AREDL" detail="Ideas & Features (owned by SDL)" />
+              <PartnerCard href="https://arab.clowdertech.com/" image="/assets/arab-demon.png" imageAlt="The Arab AREDL Logo" imageStyle={{ maxHeight: '56px', width: 'auto', objectFit: 'contain', filter: 'brightness(0) saturate(100%) invert(73%) sepia(18%) saturate(515%) hue-rotate(4deg) brightness(91%)' }} name="The Arab AREDL" detail="Ideas & Features (owned by SDL)" />
             </div>
           </div>
         </div>
