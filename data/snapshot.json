@@ -1,0 +1,2921 @@
+{
+  "version": 1,
+  "levels": [
+    {
+      "gdLevelId": 86084399,
+      "name": "LIMBO",
+      "rank": 1,
+      "aredlRank": 83,
+      "minimumPercent": 100,
+      "points": 350
+    },
+    {
+      "gdLevelId": 136135870,
+      "name": "Trickshot",
+      "rank": 2,
+      "aredlRank": 117,
+      "minimumPercent": 52,
+      "points": 334.807
+    },
+    {
+      "gdLevelId": 65588448,
+      "name": "Fragile",
+      "rank": 3,
+      "aredlRank": 156,
+      "minimumPercent": 60,
+      "points": 320.274
+    },
+    {
+      "gdLevelId": 88611404,
+      "name": "NEUTRA",
+      "rank": 4,
+      "aredlRank": 163,
+      "minimumPercent": 57,
+      "points": 306.371
+    },
+    {
+      "gdLevelId": 110913375,
+      "name": "Judgement Knights",
+      "rank": 5,
+      "aredlRank": 179,
+      "minimumPercent": 57,
+      "points": 293.073
+    },
+    {
+      "gdLevelId": 130183035,
+      "name": "Goober Rage Stage",
+      "rank": 6,
+      "aredlRank": 180,
+      "minimumPercent": 100,
+      "points": 280.351
+    },
+    {
+      "gdLevelId": 54953085,
+      "name": "Thinking Space",
+      "rank": 7,
+      "aredlRank": 194,
+      "minimumPercent": 68,
+      "points": 268.181
+    },
+    {
+      "gdLevelId": 57600307,
+      "name": "Cognition",
+      "rank": 8,
+      "aredlRank": 213,
+      "minimumPercent": 52,
+      "points": 256.54
+    },
+    {
+      "gdLevelId": 71912451,
+      "name": "RUST",
+      "rank": 9,
+      "aredlRank": 222,
+      "minimumPercent": 57,
+      "points": 245.404
+    },
+    {
+      "gdLevelId": 82172844,
+      "name": "Cobwebs",
+      "rank": 10,
+      "aredlRank": 228,
+      "minimumPercent": 100,
+      "points": 234.752
+    },
+    {
+      "gdLevelId": 42584142,
+      "name": "Bloodlust",
+      "rank": 11,
+      "aredlRank": 268,
+      "minimumPercent": 61,
+      "points": 224.562
+    },
+    {
+      "gdLevelId": 80966089,
+      "name": "CITRA",
+      "rank": 12,
+      "aredlRank": 276,
+      "minimumPercent": 63,
+      "points": 214.814
+    },
+    {
+      "gdLevelId": 68353244,
+      "name": "Nhelv",
+      "rank": 13,
+      "aredlRank": 280,
+      "minimumPercent": 57,
+      "points": 205.489
+    },
+    {
+      "gdLevelId": 79918576,
+      "name": "Jesse Pinkman",
+      "rank": 14,
+      "aredlRank": 286,
+      "minimumPercent": 59,
+      "points": 196.569
+    },
+    {
+      "gdLevelId": 46763581,
+      "name": "kowareta",
+      "rank": 15,
+      "aredlRank": 308,
+      "minimumPercent": 56,
+      "points": 188.037
+    },
+    {
+      "gdLevelId": 54615662,
+      "name": "The Yandere",
+      "rank": 16,
+      "aredlRank": 325,
+      "minimumPercent": 54,
+      "points": 179.874
+    },
+    {
+      "gdLevelId": 59209010,
+      "name": "Spectrum Cyclone",
+      "rank": 17,
+      "aredlRank": 334,
+      "minimumPercent": 55,
+      "points": 172.066
+    },
+    {
+      "gdLevelId": 64658786,
+      "name": "Wasureta",
+      "rank": 18,
+      "aredlRank": 379,
+      "minimumPercent": 57,
+      "points": 164.597
+    },
+    {
+      "gdLevelId": 77255632,
+      "name": "Sink (Awedsy)",
+      "rank": 19,
+      "aredlRank": 387,
+      "minimumPercent": 57,
+      "points": 157.453
+    },
+    {
+      "gdLevelId": 91071815,
+      "name": "Golden Flare",
+      "rank": 20,
+      "aredlRank": 400,
+      "minimumPercent": 59,
+      "points": 150.618
+    },
+    {
+      "gdLevelId": 26681070,
+      "name": "Sonic Wave",
+      "rank": 21,
+      "aredlRank": 402,
+      "minimumPercent": 54,
+      "points": 144.08
+    },
+    {
+      "gdLevelId": 71216292,
+      "name": "Kuzureta",
+      "rank": 22,
+      "aredlRank": 415,
+      "minimumPercent": 58,
+      "points": 137.826
+    },
+    {
+      "gdLevelId": 68414488,
+      "name": "Molten Core",
+      "rank": 23,
+      "aredlRank": 433,
+      "minimumPercent": 62,
+      "points": 131.843
+    },
+    {
+      "gdLevelId": 69871779,
+      "name": "Friday Vortex",
+      "rank": 24,
+      "aredlRank": 434,
+      "minimumPercent": 100,
+      "points": 126.12
+    },
+    {
+      "gdLevelId": 77310650,
+      "name": "Goner",
+      "rank": 25,
+      "aredlRank": 435,
+      "minimumPercent": 100,
+      "points": 120.645
+    },
+    {
+      "gdLevelId": 63858842,
+      "name": "Thunderzone",
+      "rank": 26,
+      "aredlRank": 440,
+      "minimumPercent": 100,
+      "points": 115.408
+    },
+    {
+      "gdLevelId": 44022701,
+      "name": "Titan Complex",
+      "rank": 27,
+      "aredlRank": 441,
+      "minimumPercent": 100,
+      "points": 110.399
+    },
+    {
+      "gdLevelId": 62817170,
+      "name": "Lucid Chaos",
+      "rank": 28,
+      "aredlRank": 474,
+      "minimumPercent": 100,
+      "points": 105.606
+    },
+    {
+      "gdLevelId": 89876243,
+      "name": "FIREPOWER (Sillow)",
+      "rank": 29,
+      "aredlRank": 501,
+      "minimumPercent": 100,
+      "points": 101.022
+    },
+    {
+      "gdLevelId": 134430850,
+      "name": "GREFG",
+      "rank": 30,
+      "aredlRank": 531,
+      "minimumPercent": 100,
+      "points": 96.637
+    },
+    {
+      "gdLevelId": 38754426,
+      "name": "Killbot",
+      "rank": 31,
+      "aredlRank": 542,
+      "minimumPercent": 100,
+      "points": 92.442
+    },
+    {
+      "gdLevelId": 45094581,
+      "name": "Delta Interface",
+      "rank": 32,
+      "aredlRank": 546,
+      "minimumPercent": 100,
+      "points": 88.43
+    },
+    {
+      "gdLevelId": 27122654,
+      "name": "Artificial Ascent",
+      "rank": 33,
+      "aredlRank": 551,
+      "minimumPercent": 100,
+      "points": 84.591
+    },
+    {
+      "gdLevelId": 131768174,
+      "name": "I Cry",
+      "rank": 34,
+      "aredlRank": 560,
+      "minimumPercent": 100,
+      "points": 80.919
+    },
+    {
+      "gdLevelId": 95255152,
+      "name": "Bete Noire",
+      "rank": 35,
+      "aredlRank": 566,
+      "minimumPercent": 100,
+      "points": 77.407
+    },
+    {
+      "gdLevelId": 79006927,
+      "name": "Black Flag",
+      "rank": 36,
+      "aredlRank": 582,
+      "minimumPercent": 100,
+      "points": 74.047
+    },
+    {
+      "gdLevelId": 34057654,
+      "name": "Black Blizzard",
+      "rank": 37,
+      "aredlRank": 596,
+      "minimumPercent": 100,
+      "points": 70.832
+    },
+    {
+      "gdLevelId": 30380566,
+      "name": "Bausha Vortex",
+      "rank": 38,
+      "aredlRank": 624,
+      "minimumPercent": 100,
+      "points": 67.758
+    },
+    {
+      "gdLevelId": 55385816,
+      "name": "Balengu Vortex",
+      "rank": 39,
+      "aredlRank": 626,
+      "minimumPercent": 100,
+      "points": 64.816
+    },
+    {
+      "gdLevelId": 51791710,
+      "name": "Auditory Breaker",
+      "rank": 40,
+      "aredlRank": 666,
+      "minimumPercent": 100,
+      "points": 62.003
+    },
+    {
+      "gdLevelId": 56827411,
+      "name": "Ziroikapi",
+      "rank": 41,
+      "aredlRank": 669,
+      "minimumPercent": 100,
+      "points": 59.311
+    },
+    {
+      "gdLevelId": 70187443,
+      "name": "CHROMA II",
+      "rank": 42,
+      "aredlRank": 679,
+      "minimumPercent": 100,
+      "points": 56.737
+    },
+    {
+      "gdLevelId": 94410319,
+      "name": "Ouroboros Startpos 2",
+      "rank": 43,
+      "aredlRank": 680,
+      "minimumPercent": 100,
+      "points": 54.274
+    },
+    {
+      "gdLevelId": 38765979,
+      "name": "Mujigae",
+      "rank": 44,
+      "aredlRank": 700,
+      "minimumPercent": 100,
+      "points": 51.918
+    },
+    {
+      "gdLevelId": 91509581,
+      "name": "Dusker Processing",
+      "rank": 45,
+      "aredlRank": 718,
+      "minimumPercent": 100,
+      "points": 49.664
+    },
+    {
+      "gdLevelId": 26133601,
+      "name": "Athanatos",
+      "rank": 46,
+      "aredlRank": 729,
+      "minimumPercent": 100,
+      "points": 47.509
+    },
+    {
+      "gdLevelId": 36886759,
+      "name": "Poltergeist Reborn",
+      "rank": 47,
+      "aredlRank": 784,
+      "minimumPercent": 100,
+      "points": 45.446
+    },
+    {
+      "gdLevelId": 60289382,
+      "name": "Falcon16",
+      "rank": 48,
+      "aredlRank": 785,
+      "minimumPercent": 100,
+      "points": 43.474
+    },
+    {
+      "gdLevelId": 35448603,
+      "name": "Blade of Justice",
+      "rank": 49,
+      "aredlRank": 787,
+      "minimumPercent": 100,
+      "points": 41.587
+    },
+    {
+      "gdLevelId": 74028410,
+      "name": "EXPLICIT",
+      "rank": 50,
+      "aredlRank": 806,
+      "minimumPercent": 100,
+      "points": 39.781
+    },
+    {
+      "gdLevelId": 23262780,
+      "name": "Sakupen Hell",
+      "rank": 51,
+      "aredlRank": 809,
+      "minimumPercent": 100,
+      "points": 38.054
+    },
+    {
+      "gdLevelId": 61132346,
+      "name": "Hateful Reflection",
+      "rank": 52,
+      "aredlRank": 827,
+      "minimumPercent": 100,
+      "points": 36.403
+    },
+    {
+      "gdLevelId": 62592746,
+      "name": "Tenth Circle",
+      "rank": 53,
+      "aredlRank": 830,
+      "minimumPercent": 100,
+      "points": 34.822
+    },
+    {
+      "gdLevelId": 94772024,
+      "name": "Astrophobia",
+      "rank": 54,
+      "aredlRank": 855,
+      "minimumPercent": 100,
+      "points": 33.311
+    },
+    {
+      "gdLevelId": 68848817,
+      "name": "moment",
+      "rank": 55,
+      "aredlRank": 878,
+      "minimumPercent": 100,
+      "points": 31.865
+    },
+    {
+      "gdLevelId": 59533451,
+      "name": "Azurite (royen)",
+      "rank": 56,
+      "aredlRank": 879,
+      "minimumPercent": 100,
+      "points": 30.482
+    },
+    {
+      "gdLevelId": 77008332,
+      "name": "gravity",
+      "rank": 57,
+      "aredlRank": 884,
+      "minimumPercent": 100,
+      "points": 29.159
+    },
+    {
+      "gdLevelId": 10565740,
+      "name": "Bloodbath",
+      "rank": 58,
+      "aredlRank": 885,
+      "minimumPercent": 34,
+      "points": 27.893
+    },
+    {
+      "gdLevelId": 48175126,
+      "name": "Idols",
+      "rank": 59,
+      "aredlRank": 890,
+      "minimumPercent": 100,
+      "points": 26.682
+    },
+    {
+      "gdLevelId": 8147005,
+      "name": "Down Bass",
+      "rank": 60,
+      "aredlRank": 906,
+      "minimumPercent": 100,
+      "points": 25.524
+    },
+    {
+      "gdLevelId": 144540926,
+      "name": "Putrefaction",
+      "rank": 61,
+      "aredlRank": 912,
+      "minimumPercent": 100,
+      "points": 24.416
+    },
+    {
+      "gdLevelId": 59899374,
+      "name": "Prismatic Haze",
+      "rank": 62,
+      "aredlRank": 919,
+      "minimumPercent": 100,
+      "points": 23.356
+    },
+    {
+      "gdLevelId": 91739197,
+      "name": "Heavens Door",
+      "rank": 63,
+      "aredlRank": 924,
+      "minimumPercent": 100,
+      "points": 22.342
+    },
+    {
+      "gdLevelId": 17711004,
+      "name": "Conical Depression",
+      "rank": 64,
+      "aredlRank": 936,
+      "minimumPercent": 100,
+      "points": 21.372
+    },
+    {
+      "gdLevelId": 116401475,
+      "name": "Galaxy Gas",
+      "rank": 65,
+      "aredlRank": 1045,
+      "minimumPercent": 100,
+      "points": 20.445
+    },
+    {
+      "gdLevelId": 62551239,
+      "name": "Sigma Interface",
+      "rank": 66,
+      "aredlRank": 1046,
+      "minimumPercent": 100,
+      "points": 19.557
+    },
+    {
+      "gdLevelId": 25610878,
+      "name": "aftermath",
+      "rank": 67,
+      "aredlRank": 1047,
+      "minimumPercent": 100,
+      "points": 18.708
+    },
+    {
+      "gdLevelId": 84766628,
+      "name": "Cat Planet",
+      "rank": 68,
+      "aredlRank": 1062,
+      "minimumPercent": 100,
+      "points": 17.896
+    },
+    {
+      "gdLevelId": 84829178,
+      "name": "Manic Machine",
+      "rank": 69,
+      "aredlRank": 1081,
+      "minimumPercent": 100,
+      "points": 17.119
+    },
+    {
+      "gdLevelId": 62556400,
+      "name": "Codependence (2P)",
+      "rank": 70,
+      "aredlRank": 1086,
+      "minimumPercent": 100,
+      "points": 16.376
+    },
+    {
+      "gdLevelId": 96846935,
+      "name": "Redemption Arc",
+      "rank": 71,
+      "aredlRank": 1099,
+      "minimumPercent": 100,
+      "points": 15.665
+    },
+    {
+      "gdLevelId": 65982725,
+      "name": "Torsion",
+      "rank": 72,
+      "aredlRank": 1100,
+      "minimumPercent": 100,
+      "points": 14.985
+    },
+    {
+      "gdLevelId": 20321297,
+      "name": "Heartbeat (KrmaL)",
+      "rank": 73,
+      "aredlRank": 1129,
+      "minimumPercent": 100,
+      "points": 14.335
+    },
+    {
+      "gdLevelId": 72414148,
+      "name": "Warning",
+      "rank": 74,
+      "aredlRank": 1142,
+      "minimumPercent": 100,
+      "points": 13.713
+    },
+    {
+      "gdLevelId": 91795562,
+      "name": "Out of Chaos",
+      "rank": 75,
+      "aredlRank": 1153,
+      "minimumPercent": 100,
+      "points": 13.117
+    },
+    {
+      "gdLevelId": 78374157,
+      "name": "1330X",
+      "rank": 76,
+      "aredlRank": 1184,
+      "minimumPercent": 100,
+      "points": 12.548
+    },
+    {
+      "gdLevelId": 96383314,
+      "name": "Hopping Over Puddles",
+      "rank": 77,
+      "aredlRank": 1188,
+      "minimumPercent": 100,
+      "points": 12.003
+    },
+    {
+      "gdLevelId": 110335946,
+      "name": "NEKOTINE",
+      "rank": 78,
+      "aredlRank": 1210,
+      "minimumPercent": 100,
+      "points": 11.482
+    },
+    {
+      "gdLevelId": 95757926,
+      "name": "Cupid",
+      "rank": 79,
+      "aredlRank": 1211,
+      "minimumPercent": 100,
+      "points": 10.984
+    },
+    {
+      "gdLevelId": 132904827,
+      "name": "convulsing light",
+      "rank": 80,
+      "aredlRank": 1221,
+      "minimumPercent": 100,
+      "points": 10.507
+    },
+    {
+      "gdLevelId": 89156629,
+      "name": "loop",
+      "rank": 81,
+      "aredlRank": 1227,
+      "minimumPercent": 100,
+      "points": 10.051
+    },
+    {
+      "gdLevelId": 136107495,
+      "name": "Bisharp Minor",
+      "rank": 82,
+      "aredlRank": 1235,
+      "minimumPercent": 100,
+      "points": 9.615
+    },
+    {
+      "gdLevelId": 88853479,
+      "name": "cerebral hemorrhage",
+      "rank": 83,
+      "aredlRank": 1241,
+      "minimumPercent": 100,
+      "points": 9.197
+    },
+    {
+      "gdLevelId": 92299438,
+      "name": "Tuapeka",
+      "rank": 84,
+      "aredlRank": 1252,
+      "minimumPercent": 100,
+      "points": 8.798
+    },
+    {
+      "gdLevelId": 18697406,
+      "name": "Retention",
+      "rank": 85,
+      "aredlRank": 1266,
+      "minimumPercent": 100,
+      "points": 8.416
+    },
+    {
+      "gdLevelId": 119133802,
+      "name": "In Circles",
+      "rank": 86,
+      "aredlRank": 1279,
+      "minimumPercent": 100,
+      "points": 8.051
+    },
+    {
+      "gdLevelId": 95263403,
+      "name": "SMASH",
+      "rank": 87,
+      "aredlRank": 1280,
+      "minimumPercent": 100,
+      "points": 7.701
+    },
+    {
+      "gdLevelId": 128765333,
+      "name": "EXTREME MEMORY MIX",
+      "rank": 88,
+      "aredlRank": 1284,
+      "minimumPercent": 100,
+      "points": 7.367
+    },
+    {
+      "gdLevelId": 69108628,
+      "name": "Broken Signal",
+      "rank": 89,
+      "aredlRank": 1312,
+      "minimumPercent": 100,
+      "points": 7.047
+    },
+    {
+      "gdLevelId": 63433024,
+      "name": "reverence",
+      "rank": 90,
+      "aredlRank": 1318,
+      "minimumPercent": 100,
+      "points": 6.741
+    },
+    {
+      "gdLevelId": 65561437,
+      "name": "Napalm",
+      "rank": 91,
+      "aredlRank": 1323,
+      "minimumPercent": 100,
+      "points": 6.449
+    },
+    {
+      "gdLevelId": 58023558,
+      "name": "Our Fountain",
+      "rank": 92,
+      "aredlRank": 1331,
+      "minimumPercent": 100,
+      "points": 6.169
+    },
+    {
+      "gdLevelId": 63862905,
+      "name": "Ballistic Funk",
+      "rank": 93,
+      "aredlRank": 1341,
+      "minimumPercent": 100,
+      "points": 5.901
+    },
+    {
+      "gdLevelId": 95228237,
+      "name": "ZOOOOOOOOOOOOOOOOOOM",
+      "rank": 94,
+      "aredlRank": 1347,
+      "minimumPercent": 100,
+      "points": 5.645
+    },
+    {
+      "gdLevelId": 25241513,
+      "name": "Breakout (Surv)",
+      "rank": 95,
+      "aredlRank": 1367,
+      "minimumPercent": 100,
+      "points": 5.4
+    },
+    {
+      "gdLevelId": 83658556,
+      "name": "Party Rock Anthem",
+      "rank": 96,
+      "aredlRank": 1375,
+      "minimumPercent": 100,
+      "points": 5.165
+    },
+    {
+      "gdLevelId": 77114615,
+      "name": "doradura",
+      "rank": 97,
+      "aredlRank": 1377,
+      "minimumPercent": 100,
+      "points": 4.941
+    },
+    {
+      "gdLevelId": 107641215,
+      "name": "Project alter",
+      "rank": 98,
+      "aredlRank": 1378,
+      "minimumPercent": 100,
+      "points": 4.727
+    },
+    {
+      "gdLevelId": 69491632,
+      "name": "Crowd Control",
+      "rank": 99,
+      "aredlRank": 1385,
+      "minimumPercent": 100,
+      "points": 4.522
+    },
+    {
+      "gdLevelId": 84325817,
+      "name": "TROLLMACHINE",
+      "rank": 100,
+      "aredlRank": 1403,
+      "minimumPercent": 100,
+      "points": 4.325
+    },
+    {
+      "gdLevelId": 20761188,
+      "name": "Allegiance",
+      "rank": 101,
+      "aredlRank": 1430,
+      "minimumPercent": 100,
+      "points": 4.138
+    },
+    {
+      "gdLevelId": 92782493,
+      "name": "BLACKLIGHTS",
+      "rank": 102,
+      "aredlRank": 1432,
+      "minimumPercent": 100,
+      "points": 3.958
+    },
+    {
+      "gdLevelId": 30219145,
+      "name": "HyperSonic",
+      "rank": 103,
+      "aredlRank": 1442,
+      "minimumPercent": 100,
+      "points": 3.786
+    },
+    {
+      "gdLevelId": 66851981,
+      "name": "Redemption",
+      "rank": 104,
+      "aredlRank": 1472,
+      "minimumPercent": 100,
+      "points": 3.622
+    },
+    {
+      "gdLevelId": 21280210,
+      "name": "The Flawless",
+      "rank": 105,
+      "aredlRank": 1474,
+      "minimumPercent": 100,
+      "points": 3.465
+    },
+    {
+      "gdLevelId": 71728635,
+      "name": "Helios",
+      "rank": 106,
+      "aredlRank": 1488,
+      "minimumPercent": 100,
+      "points": 3.314
+    },
+    {
+      "gdLevelId": 78687216,
+      "name": "Disruption",
+      "rank": 107,
+      "aredlRank": 1501,
+      "minimumPercent": 100,
+      "points": 3.17
+    },
+    {
+      "gdLevelId": 146066774,
+      "name": "Tung Tung Sahurcles",
+      "rank": 108,
+      "aredlRank": 1506,
+      "minimumPercent": 100,
+      "points": 3.033
+    },
+    {
+      "gdLevelId": 69010770,
+      "name": "Dark Odyssey",
+      "rank": 109,
+      "aredlRank": 1507,
+      "minimumPercent": 100,
+      "points": 2.901
+    },
+    {
+      "gdLevelId": 112515547,
+      "name": "Bangarang",
+      "rank": 110,
+      "aredlRank": 1516,
+      "minimumPercent": 100,
+      "points": 2.775
+    },
+    {
+      "gdLevelId": 79807331,
+      "name": "Cerebral Torment",
+      "rank": 111,
+      "aredlRank": 1521,
+      "minimumPercent": 100,
+      "points": 2.655
+    },
+    {
+      "gdLevelId": 63775846,
+      "name": "Forbidden Isle",
+      "rank": 112,
+      "aredlRank": 1539,
+      "minimumPercent": 100,
+      "points": 2.539
+    },
+    {
+      "gdLevelId": 96002712,
+      "name": "Nove Cerchi",
+      "rank": 113,
+      "aredlRank": 1544,
+      "minimumPercent": 100,
+      "points": 2.429
+    },
+    {
+      "gdLevelId": 133401995,
+      "name": "OVERDRIVE (smango23)",
+      "rank": 114,
+      "aredlRank": 1545,
+      "minimumPercent": 100,
+      "points": 2.324
+    },
+    {
+      "gdLevelId": 129550139,
+      "name": "CONVOLVER",
+      "rank": 115,
+      "aredlRank": 1560,
+      "minimumPercent": 100,
+      "points": 2.223
+    },
+    {
+      "gdLevelId": 3979721,
+      "name": "Cataclysm",
+      "rank": 116,
+      "aredlRank": 1563,
+      "minimumPercent": 100,
+      "points": 2.126
+    },
+    {
+      "gdLevelId": 57208977,
+      "name": "Alcatraz",
+      "rank": 117,
+      "aredlRank": 1589,
+      "minimumPercent": 100,
+      "points": 2.034
+    },
+    {
+      "gdLevelId": 62214792,
+      "name": "Azurite (Sillow)",
+      "rank": 118,
+      "aredlRank": 1600,
+      "minimumPercent": 100,
+      "points": 1.946
+    },
+    {
+      "gdLevelId": 132458573,
+      "name": "No Survivors",
+      "rank": 119,
+      "aredlRank": 1612,
+      "minimumPercent": 100,
+      "points": 1.861
+    },
+    {
+      "gdLevelId": 84354027,
+      "name": "Decay",
+      "rank": 120,
+      "aredlRank": 1614,
+      "minimumPercent": 100,
+      "points": 1.781
+    },
+    {
+      "gdLevelId": 93549959,
+      "name": "Mystic Bounds",
+      "rank": 121,
+      "aredlRank": 1620,
+      "minimumPercent": 100,
+      "points": 1.703
+    },
+    {
+      "gdLevelId": 95764848,
+      "name": "Mizureta",
+      "rank": 122,
+      "aredlRank": 1621,
+      "minimumPercent": 100,
+      "points": 1.629
+    },
+    {
+      "gdLevelId": 87425029,
+      "name": "niwa",
+      "rank": 123,
+      "aredlRank": 1626,
+      "minimumPercent": 100,
+      "points": 1.559
+    },
+    {
+      "gdLevelId": 119259720,
+      "name": "Without U",
+      "rank": 124,
+      "aredlRank": 1627,
+      "minimumPercent": 100,
+      "points": 1.491
+    },
+    {
+      "gdLevelId": 138356396,
+      "name": "BRUTAL",
+      "rank": 125,
+      "aredlRank": 1643,
+      "minimumPercent": 100,
+      "points": 1.426
+    },
+    {
+      "gdLevelId": 76196489,
+      "name": "troll level",
+      "rank": 126,
+      "aredlRank": 1646,
+      "minimumPercent": 100,
+      "points": 1.364
+    },
+    {
+      "gdLevelId": 81148582,
+      "name": "Sweater Weather",
+      "rank": 127,
+      "aredlRank": 1658,
+      "minimumPercent": 100,
+      "points": 1.305
+    },
+    {
+      "gdLevelId": 123912413,
+      "name": "Squeak",
+      "rank": 128,
+      "aredlRank": 1659,
+      "minimumPercent": 100,
+      "points": 1.248
+    },
+    {
+      "gdLevelId": 61079355,
+      "name": "Acu",
+      "rank": 129,
+      "aredlRank": 1660,
+      "minimumPercent": 100,
+      "points": 1.194
+    },
+    {
+      "gdLevelId": 114933189,
+      "name": "Through The Decay",
+      "rank": 130,
+      "aredlRank": 1662,
+      "minimumPercent": 100,
+      "points": 1.142
+    },
+    {
+      "gdLevelId": 60197839,
+      "name": "Precipitance",
+      "rank": 131,
+      "aredlRank": 1663,
+      "minimumPercent": 100,
+      "points": 1.093
+    },
+    {
+      "gdLevelId": 146399247,
+      "name": "rauchkammer",
+      "rank": 132,
+      "aredlRank": 1666,
+      "minimumPercent": 100,
+      "points": 1.045
+    },
+    {
+      "gdLevelId": 144845980,
+      "name": "DOUBLE DYNAMO (2P)",
+      "rank": 133,
+      "aredlRank": 1667,
+      "minimumPercent": 100,
+      "points": 1
+    }
+  ],
+  "records": [
+    {
+      "gdLevelId": 132904827,
+      "level": "convulsing light",
+      "rank": 80,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62214792,
+      "level": "Azurite (Sillow)",
+      "rank": 118,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 76196489,
+      "level": "troll level",
+      "rank": 126,
+      "player": "glitchinggd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 68848817,
+      "level": "moment",
+      "rank": 55,
+      "player": "HMDAS",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "glitchinggd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "habibiii130",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 59533451,
+      "level": "Azurite (royen)",
+      "rank": 56,
+      "player": "habibiii130",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62214792,
+      "level": "Azurite (Sillow)",
+      "rank": 118,
+      "player": "habibiii130",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 63858842,
+      "level": "Thunderzone",
+      "rank": 26,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "dontkemy",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "dontkemy",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 20761188,
+      "level": "Allegiance",
+      "rank": 101,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 91739197,
+      "level": "Heavens Door",
+      "rank": 63,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69010770,
+      "level": "Dark Odyssey",
+      "rank": 109,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 59533451,
+      "level": "Azurite (royen)",
+      "rank": 56,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62214792,
+      "level": "Azurite (Sillow)",
+      "rank": 118,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 82172844,
+      "level": "Cobwebs",
+      "rank": 10,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 82172844,
+      "level": "Cobwebs",
+      "rank": 10,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84325817,
+      "level": "TROLLMACHINE",
+      "rank": 100,
+      "player": "glitchinggd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "HMDAS",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "Swordy",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 51791710,
+      "level": "Auditory Breaker",
+      "rank": 40,
+      "player": "habibiii130",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "baller",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 77008332,
+      "level": "gravity",
+      "rank": 57,
+      "player": "v0lt1xx67",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 87425029,
+      "level": "niwa",
+      "rank": 123,
+      "player": "v0lt1xx67",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "v0lt1xx67",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "ermeha",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 94772024,
+      "level": "Astrophobia",
+      "rank": 54,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62551239,
+      "level": "Sigma Interface",
+      "rank": 66,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69108628,
+      "level": "Broken Signal",
+      "rank": 89,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 81148582,
+      "level": "Sweater Weather",
+      "rank": 127,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 58023558,
+      "level": "Our Fountain",
+      "rank": 92,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 8147005,
+      "level": "Down Bass",
+      "rank": 60,
+      "player": "breachgd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 78687216,
+      "level": "Disruption",
+      "rank": 107,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 144845980,
+      "level": "DOUBLE DYNAMO (2P)",
+      "rank": 133,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 20321297,
+      "level": "Heartbeat (KrmaL)",
+      "rank": 73,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 20321297,
+      "level": "Heartbeat (KrmaL)",
+      "rank": 73,
+      "player": "Lelouch vi brittania",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 133401995,
+      "level": "OVERDRIVE (smango23)",
+      "rank": 114,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 136107495,
+      "level": "Bisharp Minor",
+      "rank": 82,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": "2026-12-15T13:14:28.346+00:00"
+    },
+    {
+      "gdLevelId": 62551239,
+      "level": "Sigma Interface",
+      "rank": 66,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 87425029,
+      "level": "niwa",
+      "rank": 123,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 88853479,
+      "level": "cerebral hemorrhage",
+      "rank": 83,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 66851981,
+      "level": "Redemption",
+      "rank": 104,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 59209010,
+      "level": "Spectrum Cyclone",
+      "rank": 17,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61132346,
+      "level": "Hateful Reflection",
+      "rank": 52,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 134430850,
+      "level": "GREFG",
+      "rank": 30,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 123912413,
+      "level": "Squeak",
+      "rank": 128,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 72414148,
+      "level": "Warning",
+      "rank": 74,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 89156629,
+      "level": "loop",
+      "rank": 81,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 65561437,
+      "level": "Napalm",
+      "rank": 91,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69108628,
+      "level": "Broken Signal",
+      "rank": 89,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 35448603,
+      "level": "Blade of Justice",
+      "rank": 49,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 64658786,
+      "level": "Wasureta",
+      "rank": 18,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84766628,
+      "level": "Cat Planet",
+      "rank": 68,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 26681070,
+      "level": "Sonic Wave",
+      "rank": 21,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62556400,
+      "level": "Codependence (2P)",
+      "rank": 70,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 81148582,
+      "level": "Sweater Weather",
+      "rank": 127,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62556400,
+      "level": "Codependence (2P)",
+      "rank": 70,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "Lelouch vi brittania",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 44022701,
+      "level": "Titan Complex",
+      "rank": 27,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84354027,
+      "level": "Decay",
+      "rank": 120,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 59899374,
+      "level": "Prismatic Haze",
+      "rank": 62,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84325817,
+      "level": "TROLLMACHINE",
+      "rank": 100,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 95228237,
+      "level": "ZOOOOOOOOOOOOOOOOOOM",
+      "rank": 94,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "Swordy",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 95757926,
+      "level": "Cupid",
+      "rank": 79,
+      "player": "habibiii130",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 57600307,
+      "level": "Cognition",
+      "rank": 8,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 56827411,
+      "level": "Ziroikapi",
+      "rank": 41,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 71912451,
+      "level": "RUST",
+      "rank": 9,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69871779,
+      "level": "Friday Vortex",
+      "rank": 24,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 65588448,
+      "level": "Fragile",
+      "rank": 3,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 65982725,
+      "level": "Torsion",
+      "rank": 72,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 63433024,
+      "level": "reverence",
+      "rank": 90,
+      "player": "Atwa",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 89156629,
+      "level": "loop",
+      "rank": 81,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62817170,
+      "level": "Lucid Chaos",
+      "rank": 28,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62214792,
+      "level": "Azurite (Sillow)",
+      "rank": 118,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 17711004,
+      "level": "Conical Depression",
+      "rank": 64,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 91071815,
+      "level": "Golden Flare",
+      "rank": 20,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84829178,
+      "level": "Manic Machine",
+      "rank": 69,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 91795562,
+      "level": "Out of Chaos",
+      "rank": 75,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 70187443,
+      "level": "CHROMA II",
+      "rank": 42,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 89876243,
+      "level": "FIREPOWER (Sillow)",
+      "rank": 29,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 114933189,
+      "level": "Through The Decay",
+      "rank": 130,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69491632,
+      "level": "Crowd Control",
+      "rank": 99,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 95263403,
+      "level": "SMASH",
+      "rank": 87,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 79807331,
+      "level": "Cerebral Torment",
+      "rank": 111,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 81148582,
+      "level": "Sweater Weather",
+      "rank": 127,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 146399247,
+      "level": "rauchkammer",
+      "rank": 132,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 20761188,
+      "level": "Allegiance",
+      "rank": 101,
+      "player": "Gross cat",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 54615662,
+      "level": "The Yandere",
+      "rank": 16,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 80966089,
+      "level": "CITRA",
+      "rank": 12,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84829178,
+      "level": "Manic Machine",
+      "rank": 69,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 119259720,
+      "level": "Without U",
+      "rank": 124,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 114933189,
+      "level": "Through The Decay",
+      "rank": 130,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 63862905,
+      "level": "Ballistic Funk",
+      "rank": 93,
+      "player": "Magma",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 48175126,
+      "level": "Idols",
+      "rank": 59,
+      "player": "ahmadto12",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 51791710,
+      "level": "Auditory Breaker",
+      "rank": 40,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 119133802,
+      "level": "In Circles",
+      "rank": 86,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 116401475,
+      "level": "Galaxy Gas",
+      "rank": 65,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 57208977,
+      "level": "Alcatraz",
+      "rank": 117,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 42584142,
+      "level": "Bloodlust",
+      "rank": 11,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 96002712,
+      "level": "Nove Cerchi",
+      "rank": 113,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 144845980,
+      "level": "DOUBLE DYNAMO (2P)",
+      "rank": 133,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 79006927,
+      "level": "Black Flag",
+      "rank": 36,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 34057654,
+      "level": "Black Blizzard",
+      "rank": 37,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 25241513,
+      "level": "Breakout (Surv)",
+      "rank": 95,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 68353244,
+      "level": "Nhelv",
+      "rank": 13,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 94410319,
+      "level": "Ouroboros Startpos 2",
+      "rank": 43,
+      "player": "HMDAS",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 92782493,
+      "level": "BLACKLIGHTS",
+      "rank": 102,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 87425029,
+      "level": "niwa",
+      "rank": 123,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 25610878,
+      "level": "aftermath",
+      "rank": 67,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 21280210,
+      "level": "The Flawless",
+      "rank": 105,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 107641215,
+      "level": "Project alter",
+      "rank": 98,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 77008332,
+      "level": "gravity",
+      "rank": 57,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62214792,
+      "level": "Azurite (Sillow)",
+      "rank": 118,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 132904827,
+      "level": "convulsing light",
+      "rank": 80,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 146066774,
+      "level": "Tung Tung Sahurcles",
+      "rank": 108,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 27122654,
+      "level": "Artificial Ascent",
+      "rank": 33,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "ducc",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 38765979,
+      "level": "Mujigae",
+      "rank": 44,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 68414488,
+      "level": "Molten Core",
+      "rank": 23,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 26133601,
+      "level": "Athanatos",
+      "rank": 46,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 81148582,
+      "level": "Sweater Weather",
+      "rank": 127,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 27122654,
+      "level": "Artificial Ascent",
+      "rank": 33,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 74028410,
+      "level": "EXPLICIT",
+      "rank": 50,
+      "player": "Spazzy",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 146399247,
+      "level": "rauchkammer",
+      "rank": 132,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 95764848,
+      "level": "Mizureta",
+      "rank": 122,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 92299438,
+      "level": "Tuapeka",
+      "rank": 84,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84766628,
+      "level": "Cat Planet",
+      "rank": 68,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 82172844,
+      "level": "Cobwebs",
+      "rank": 10,
+      "player": "habibiii130",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 30219145,
+      "level": "HyperSonic",
+      "rank": 103,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 136135870,
+      "level": "Trickshot",
+      "rank": 2,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 110335946,
+      "level": "NEKOTINE",
+      "rank": 78,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 54953085,
+      "level": "Thinking Space",
+      "rank": 7,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 132458573,
+      "level": "No Survivors",
+      "rank": 119,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 46763581,
+      "level": "kowareta",
+      "rank": 15,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 144540926,
+      "level": "Putrefaction",
+      "rank": 61,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 86084399,
+      "level": "LIMBO",
+      "rank": 1,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 68353244,
+      "level": "Nhelv",
+      "rank": 13,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 26133601,
+      "level": "Athanatos",
+      "rank": 46,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 83658556,
+      "level": "Party Rock Anthem",
+      "rank": 96,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 64658786,
+      "level": "Wasureta",
+      "rank": 18,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 77114615,
+      "level": "doradura",
+      "rank": 97,
+      "player": "HMDAS",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 112515547,
+      "level": "Bangarang",
+      "rank": 110,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 88611404,
+      "level": "NEUTRA",
+      "rank": 4,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69010770,
+      "level": "Dark Odyssey",
+      "rank": 109,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 21280210,
+      "level": "The Flawless",
+      "rank": 105,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 77255632,
+      "level": "Sink (Awedsy)",
+      "rank": 19,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 8147005,
+      "level": "Down Bass",
+      "rank": 60,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 65561437,
+      "level": "Napalm",
+      "rank": 91,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 146066774,
+      "level": "Tung Tung Sahurcles",
+      "rank": 108,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 94772024,
+      "level": "Astrophobia",
+      "rank": 54,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 59899374,
+      "level": "Prismatic Haze",
+      "rank": 62,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 68848817,
+      "level": "moment",
+      "rank": 55,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 96846935,
+      "level": "Redemption Arc",
+      "rank": 71,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 74028410,
+      "level": "EXPLICIT",
+      "rank": 50,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 36886759,
+      "level": "Poltergeist Reborn",
+      "rank": 47,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 110913375,
+      "level": "Judgement Knights",
+      "rank": 5,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 20761188,
+      "level": "Allegiance",
+      "rank": 101,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 76196489,
+      "level": "troll level",
+      "rank": 126,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 60289382,
+      "level": "Falcon16",
+      "rank": 48,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 93549959,
+      "level": "Mystic Bounds",
+      "rank": 121,
+      "player": "Magma",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 91739197,
+      "level": "Heavens Door",
+      "rank": 63,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 45094581,
+      "level": "Delta Interface",
+      "rank": 32,
+      "player": "timmyidkr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 129550139,
+      "level": "CONVOLVER",
+      "rank": 115,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 57600307,
+      "level": "Cognition",
+      "rank": 8,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 91509581,
+      "level": "Dusker Processing",
+      "rank": 45,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 95255152,
+      "level": "Bete Noire",
+      "rank": 35,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 60197839,
+      "level": "Precipitance",
+      "rank": 131,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 63858842,
+      "level": "Thunderzone",
+      "rank": 26,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 130183035,
+      "level": "Goober Rage Stage",
+      "rank": 6,
+      "player": "ahmadto12",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 78374157,
+      "level": "1330X",
+      "rank": 76,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 23262780,
+      "level": "Sakupen Hell",
+      "rank": 51,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 96383314,
+      "level": "Hopping Over Puddles",
+      "rank": 77,
+      "player": "Spazzy",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 59533451,
+      "level": "Azurite (royen)",
+      "rank": 56,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 30219145,
+      "level": "HyperSonic",
+      "rank": 103,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "ZMI",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 87425029,
+      "level": "niwa",
+      "rank": 123,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 18697406,
+      "level": "Retention",
+      "rank": 85,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 20761188,
+      "level": "Allegiance",
+      "rank": 101,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 10565740,
+      "level": "Bloodbath",
+      "rank": 58,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 3979721,
+      "level": "Cataclysm",
+      "rank": 116,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 131768174,
+      "level": "I Cry",
+      "rank": 34,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 61079355,
+      "level": "Acu",
+      "rank": 129,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 128765333,
+      "level": "EXTREME MEMORY MIX",
+      "rank": 88,
+      "player": "glitchinggd",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 77310650,
+      "level": "Goner",
+      "rank": 25,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 35448603,
+      "level": "Blade of Justice",
+      "rank": 49,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 138356396,
+      "level": "BRUTAL",
+      "rank": 125,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 51791710,
+      "level": "Auditory Breaker",
+      "rank": 40,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 71728635,
+      "level": "Helios",
+      "rank": 106,
+      "player": "Gross cat",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 38754426,
+      "level": "Killbot",
+      "rank": 31,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 84766628,
+      "level": "Cat Planet",
+      "rank": 68,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 79918576,
+      "level": "Jesse Pinkman",
+      "rank": 14,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 64658786,
+      "level": "Wasureta",
+      "rank": 18,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 38754426,
+      "level": "Killbot",
+      "rank": 31,
+      "player": "Slicer",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 71216292,
+      "level": "Kuzureta",
+      "rank": 22,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 69491632,
+      "level": "Crowd Control",
+      "rank": 99,
+      "player": "zeinbgr",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 62592746,
+      "level": "Tenth Circle",
+      "rank": 53,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 55385816,
+      "level": "Balengu Vortex",
+      "rank": 39,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 63775846,
+      "level": "Forbidden Isle",
+      "rank": 112,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    },
+    {
+      "gdLevelId": 30380566,
+      "level": "Bausha Vortex",
+      "rank": 38,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": null
+    }
+  ],
+  "changes": [
+    {
+      "type": "placed",
+      "level": "Bisharp Minor",
+      "gdLevelId": 136107495,
+      "position": 82,
+      "previousPosition": null,
+      "date": "2026-12-15T13:13:35.24622+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Disruption",
+      "gdLevelId": 78687216,
+      "position": 106,
+      "previousPosition": null,
+      "date": "2026-12-03T23:26:55.152+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Our Fountain",
+      "gdLevelId": 58023558,
+      "position": 91,
+      "previousPosition": null,
+      "date": "2026-12-03T23:24:08.643+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "reverence",
+      "gdLevelId": 63433024,
+      "position": 89,
+      "previousPosition": null,
+      "date": "2026-11-22T10:25:25.287+00:00"
+    },
+    {
+      "type": "lowered",
+      "level": "Jesse Pinkman",
+      "gdLevelId": 79918576,
+      "position": 14,
+      "previousPosition": 12,
+      "date": "2026-11-05T22:40:39.096+00:00"
+    },
+    {
+      "type": "lowered",
+      "level": "CHROMA II",
+      "gdLevelId": 70187443,
+      "position": 42,
+      "previousPosition": 40,
+      "date": "2026-11-05T22:40:39.096+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Ouroboros Startpos 2",
+      "gdLevelId": 94410319,
+      "position": 43,
+      "previousPosition": null,
+      "date": "2026-11-05T22:40:39.096+00:00"
+    },
+    {
+      "type": "raised",
+      "level": "Retention",
+      "gdLevelId": 18697406,
+      "position": 84,
+      "previousPosition": 88,
+      "date": "2026-11-05T22:40:39.096+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Dark Odyssey",
+      "gdLevelId": 69010770,
+      "position": 105,
+      "previousPosition": null,
+      "date": "2026-11-05T22:40:39.096+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Conical Depression",
+      "gdLevelId": 17711004,
+      "position": 63,
+      "previousPosition": null,
+      "date": "2026-10-25T02:11:34.658+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Mystic Bounds",
+      "gdLevelId": 93549959,
+      "position": 115,
+      "previousPosition": null,
+      "date": "2026-10-17T15:43:31.08+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Cupid",
+      "gdLevelId": 95757926,
+      "position": 76,
+      "previousPosition": null,
+      "date": "2026-10-15T10:49:29.275+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Cobwebs",
+      "gdLevelId": 82172844,
+      "position": 10,
+      "previousPosition": null,
+      "date": "2026-10-12T20:16:31.052+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Idols",
+      "gdLevelId": 48175126,
+      "position": 57,
+      "previousPosition": null,
+      "date": "2026-10-09T22:27:24.492+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Goober Rage Stage",
+      "gdLevelId": 130183035,
+      "position": 6,
+      "previousPosition": null,
+      "date": "2026-10-09T22:21:48.591+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "EXTREME MEMORY MIX",
+      "gdLevelId": 128765333,
+      "position": 80,
+      "previousPosition": null,
+      "date": "2026-10-08T17:18:25.664+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "LIMBO",
+      "gdLevelId": 86084399,
+      "position": 1,
+      "previousPosition": null,
+      "date": "2026-10-04T18:50:29.3+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "I Cry",
+      "gdLevelId": 131768174,
+      "position": 31,
+      "previousPosition": null,
+      "date": "2026-10-03T22:28:54.211+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Breakout (Surv)",
+      "gdLevelId": 25241513,
+      "position": 83,
+      "previousPosition": null,
+      "date": "2026-09-20T16:13:32.48+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Astrophobia",
+      "gdLevelId": 94772024,
+      "position": 49,
+      "previousPosition": null,
+      "date": "2026-09-17T19:14:46.429+00:00"
+    }
+  ]
+}
