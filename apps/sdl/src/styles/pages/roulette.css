@@ -376,7 +376,7 @@ main.page-roulette.is-selecting {
 /* 3. Right column */
 .page-roulette:not(.is-selecting) .roulette-panel {
     position: sticky !important;
-    top: 1.5rem !important;
+    top: 7.75rem !important;
 }
 
 .page-roulette .levels-container {
@@ -829,6 +829,7 @@ main.page-roulette.is-selecting {
    ============================================================ */
 @media screen and (max-width: 1024px) {
     .page-roulette:not(.is-selecting) .roulette-panel { top: 6.75rem !important; }
+    .page-roulette .levels-container { position: relative !important; z-index: 2 !important; }
     main.page-roulette {
         display: block !important;
         height: auto !important;
