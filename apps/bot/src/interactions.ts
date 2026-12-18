@@ -10,7 +10,7 @@ import { getAredlLevels } from '../../sdl/src/lib/aredl';
 import { linked, snapshot, syncMember, wins } from './sync';
 import { closeTicket, openTicket, tickets } from './requests';
 
-const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://syrian-demon-list.vercel.app').replace(/\/$/, '');
+const site = (process.env.NEXT_PUBLIC_SITE_URL || 'https://sdl.clowdertech.com').replace(/\/$/, '');
 const clean = (value: string) => escapeMarkdown(value).slice(0, 250);
 const embed = (title: string) => new EmbedBuilder().setColor(0xb9a779).setTitle(title.slice(0, 256));
 const privateReply = { flags: MessageFlags.Ephemeral } as const;
@@ -132,9 +132,20 @@ async function submit(i: ChatInputCommandInteraction, player: Player) {
 
 async function command(i: ChatInputCommandInteraction) {
   const name = i.commandName;
-  await i.deferReply(['records','account'].includes(name) ? {} : privateReply);
+  await i.deferReply(['records','account','level'].includes(name) ? {} : privateReply);
   if (name === 'queue') return queue(i);
-  if (name === 'sdl') return i.editReply('**Syrian Demon List**\n/account · /records · /link · /sync\n/submit · /request · /status\nStaff: /queue\n' + site);
+  if (name === 'sdl') return i.editReply('**Syrian Demon List**\n/level · /account · /records · /link · /sync\n/submit · /request · /status\nStaff: /queue\n' + site);
+  if (name === 'level') {
+    const data = await snapshot();
+    const key = i.options.getString('level', true).trim().toLowerCase();
+    const level = data.ranked.find(l => String(l.gd_level_id ?? l.id) === key || l.name.toLowerCase() === key);
+    if (!level) return i.editReply('Level not found on the SDL list.');
+    const records = data.approved.filter(r => r.demon_id === level.id && r.is_private === false);
+    const details = [level.creator && `Creator: ${clean(level.creator)}`, level.verifier && `Verifier: ${clean(level.verifier)}`, level.publisher && `Publisher: ${clean(level.publisher)}`, `GD ID: ${level.gd_level_id ?? 'Unknown'}`, `Points: ${level.points_100}`, `AREDL: ${level.aredl_rank ? '#' + level.aredl_rank : 'Unranked'}`].filter(Boolean).join('\n');
+    const card = embed(`#${level.rank} — ${level.name}`).setURL(`${site}/list/${level.gd_level_id ?? level.id}`)
+      .setDescription(details).addFields({ name: `Public records (${records.length})`, value: records.slice(0, 10).map(r => `${clean(r.players.username)} · ${r.progress}%`).join('\n') || 'No public records.' });
+    return i.editReply({ embeds: [card] });
+  }
   if (name === 'request') {
     const ok = openTicket(i.user.id, i.id, i.options.getString('type', true), i.options.getString('details', true));
     return i.editReply(ok ? 'Request opened. Check /status for the response.' : 'You have an open request of that type.');

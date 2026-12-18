@@ -12,6 +12,8 @@ export const commands = [
     .addStringOption(o => o.setName('player').setDescription('SDL username').setAutocomplete(true)),
   command('records', 'Show approved SDL records for a level')
     .addStringOption(o => o.setName('level').setDescription('Level name or Geometry Dash ID').setRequired(true).setAutocomplete(true)),
+  command('level', 'Show SDL level details and public records')
+    .addStringOption(o => o.setName('level').setDescription('Level name or Geometry Dash ID').setRequired(true).setAutocomplete(true)),
   command('submit', 'Submit a completion or progress video for SDL review')
     .addStringOption(o => o.setName('level').setDescription('Pick a level or enter an unlisted GD ID').setRequired(true).setAutocomplete(true))
     .addStringOption(o => o.setName('video').setDescription('Completion video URL').setRequired(true).setMaxLength(500))

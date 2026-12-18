@@ -660,6 +660,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   exit={{ opacity: 0, y: -18 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 26 }}
                 >
+                  <p className="roulette-note">Remaining levels</p>
                   {levels
                     .slice(progression.length + (phase === 'lost' ? 1 : 0))
                     .map((level, i) => (
