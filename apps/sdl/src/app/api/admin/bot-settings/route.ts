@@ -26,10 +26,11 @@ export async function GET() {
   const { data, error } = await getSupabaseAdmin().from('guild_configs').select('guild_id').eq('list_id', 'syrian').limit(2);
   if (error) return Response.json({ error: 'Could not load bot settings.' }, { status: 500 });
   if (data.length > 1) return Response.json({ error: 'More than one server is linked; select one in the database first.' }, { status: 409 });
-  const guildId = data[0]?.guild_id || process.env.GD_SYRIA_GUILD_ID || '';
+  const guildId = data[0]?.guild_id || process.env.GD_SYRIA_GUILD_ID || '1505524489897902120';
   try {
-    const defaults = { ...emptyBotConfig(), queue: '1582465474598412389', slayerRole: '1582464672957731078', championRole: '1582464675000623124' };
-    return Response.json({ guildId, settings: (guildId ? await loadBotConfig(guildId) : null) || defaults });
+    const defaults = { ...emptyBotConfig(), queue: '1582465474598412389', slayerRole: '1582464672957731078', championRole: '1582464675000623124', xUrl: 'https://x.com/SyrianDemonList' };
+    const settings = (guildId ? await loadBotConfig(guildId) : null) || defaults;
+    return Response.json({ guildId, settings: { ...settings, xUrl: settings.xUrl || defaults.xUrl } });
   }
   catch { return Response.json({ error: 'Could not load bot settings.' }, { status: 500 }); }
 }

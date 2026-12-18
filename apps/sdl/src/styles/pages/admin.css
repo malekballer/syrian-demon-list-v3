@@ -95,7 +95,7 @@
     border-radius: 14px;
     background: #051d1a;
 }
-.admin-workspaces button {
+.admin-workspaces button, .admin-workspaces a {
     display: inline-flex;
     align-items: center;
     gap: .6rem;
@@ -108,8 +108,9 @@
     font-size: .83rem;
     font-weight: 700;
     cursor: pointer;
+    text-decoration: none;
 }
-.admin-workspaces button:hover { background: rgba(185,167,121,.08); }
+.admin-workspaces button:hover, .admin-workspaces a:hover { background: rgba(185,167,121,.08); }
 .admin-workspaces button[aria-pressed="true"] {
     color: #e0cfa2;
     background: rgba(185,167,121,.14);
@@ -193,12 +194,21 @@
     outline: 2px solid #e0cfa2;
     outline-offset: 3px;
 }
+.admin-bot-back { color: #b9a779; font-size: .82rem; font-weight: 700; text-decoration: none; }
+.admin-bot-back:hover { color: #e0cfa2; }
+.admin-bot-intro { display: grid; gap: .75rem; }
+.admin-bot-intro p { color: rgba(237,235,224,.72); line-height: 1.55; }
+.admin-bot-card { display: grid; gap: 1.15rem; }
+.admin-bot-card h3 { margin: 0; }
+.admin-bot-card p, .admin-bot-help { margin: 0; color: rgba(237,235,224,.68); line-height: 1.55; font-size: .85rem; }
+.admin-bot-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 1rem; }
+.admin-bot-actions p { margin: 0; }
 @media (max-width: 1150px) {
     .admin-action-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
 @media (max-width: 640px) {
     .admin-action-grid, .admin-queue-toolbar { grid-template-columns: minmax(0, 1fr); }
-    .admin-workspaces button { flex: 1 1 auto; justify-content: center; }
+    .admin-workspaces button, .admin-workspaces a { flex: 1 1 auto; justify-content: center; }
     .admin-queue-actions { flex-wrap: wrap; }
     .admin-queue-actions button { min-width: 0; }
 }

@@ -34,13 +34,13 @@ export default function BotSettings() {
     } catch (error) { setMessage(error instanceof Error ? error.message : 'Could not save settings.'); }
     finally { setBusy(false); }
   }
-  return <main className="admin-panel-page"><div className="admin-panel-shell"><div className="admin-card admin-card--wide">
-    <Link href="/queue">← Admin panel</Link><h1>Bot settings</h1>
-    <p>Configure where the bot posts and which Discord roles correspond to SDL roles. Leave a field blank to disable it.</p>
-    {message && <p role="status">{message}</p>}
-    {ready && <><label className="admin-field"><span>Discord server ID</span><input value={guildId} onChange={event => setGuildId(event.target.value)} inputMode="numeric" /></label>
-      {groups.map(group => <section className="admin-section" key={group.title}><h2>{group.title}</h2><div className="admin-card-fields">{group.fields.map(([field, label]) => <label className="admin-field" key={field}><span>{label}</span><input value={settings[field]} onChange={event => setSettings({ ...settings, [field]: event.target.value })} placeholder={field === 'xUrl' ? 'https://x.com/username' : 'Discord ID'} /></label>)}</div></section>)}
-      <p>Role counterparts are managed by the bot. Only editable roles with no Discord permissions can be synced. X account credentials remain in server secrets.</p>
-      <button disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save bot settings'}</button></>}
-  </div></div></main>;
+  return <main className="admin-panel-page"><div className="admin-panel-shell">
+    <div className="admin-hero"><div><p className="admin-eyebrow">SYRIAN DEMON LIST</p><h1>Bot settings</h1><p>Manage Discord channels, roles and links in one place.</p></div><Link className="admin-bot-back" href="/queue">← Admin workspace</Link></div>
+    {message && <p className="admin-bot-help" role="status">{message}</p>}
+    {ready && <>
+      <section className="admin-card admin-bot-card"><div className="admin-bot-intro"><h3>Discord server</h3><p>Choose where the bot works. Leave a channel or role blank to disable it.</p></div><label className="admin-field"><span>Server ID</span><input value={guildId} onChange={event => setGuildId(event.target.value)} inputMode="numeric" /></label></section>
+      {groups.map(group => <section className="admin-card admin-bot-card" key={group.title}><h3>{group.title}</h3><div className="admin-card-fields">{group.fields.map(([field, label]) => <label className="admin-field" key={field}><span>{label}</span><input value={settings[field]} onChange={event => setSettings({ ...settings, [field]: event.target.value })} placeholder={field === 'xUrl' ? 'https://x.com/username' : 'Discord ID'} /></label>)}</div></section>)}
+      <div className="admin-card admin-bot-card"><p>Role counterparts are managed by the bot. Only editable roles with no Discord permissions can be synced. X account credentials remain in server secrets.</p><div className="admin-bot-actions"><button disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save bot settings'}</button></div></div>
+    </>}
+  </div></main>;
 }

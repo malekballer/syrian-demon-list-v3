@@ -41,7 +41,7 @@ export default function HomeClient({
   function canRotateSpotlights() {
     return !document.hidden
       && !window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      && !document.activeElement?.closest('[data-spotlight]');
+      && !(document.activeElement?.matches(':focus-visible') && document.activeElement.closest('[data-spotlight]'));
   }
 
   const currentDemon = initialLevels[demonRankIndex] || null;
@@ -209,7 +209,7 @@ export default function HomeClient({
             </div>
 
             {currentDemon && (
-              <div data-spotlight="" onMouseEnter={stopDemonAutoPlay} onMouseLeave={startDemonAutoPlay} style={{ position: 'relative', borderRadius: '18px', overflow: 'hidden', border: '1px solid rgba(185,167,121,0.3)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '1.75rem 2rem', minHeight: '270px', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
+              <div data-spotlight="" onPointerEnter={(event) => { if (event.pointerType === 'mouse') stopDemonAutoPlay(); }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') startDemonAutoPlay(); }} style={{ position: 'relative', borderRadius: '18px', overflow: 'hidden', border: '1px solid rgba(185,167,121,0.3)', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', padding: '1.75rem 2rem', minHeight: '270px', boxShadow: '0 8px 24px rgba(0,0,0,0.5)' }}>
                 <div key={currentDemon.id} data-feature="level" style={{ position: 'absolute', inset: 0, backgroundImage: getThumbnailStyle(currentDemon.id, currentDemon.gd_level_id), backgroundSize: 'cover', backgroundPosition: 'center', filter: 'brightness(0.4) contrast(1.1)', zIndex: 1, transition: 'background-image 0.35s ease' }} />
                 <div style={{ position: 'absolute', inset: 0, background: 'linear-gradient(180deg, rgba(0,38,35,0.2) 0%, rgba(0,26,24,0.95) 100%)', zIndex: 2 }} />
                 <div style={{ position: 'relative', zIndex: 3, display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
@@ -240,7 +240,7 @@ export default function HomeClient({
             )}
 
             {currentPlayer && (
-              <div data-spotlight="" onMouseEnter={stopPlayerAutoPlay} onMouseLeave={startPlayerAutoPlay} style={{ background: 'rgba(0,20,18,0.85)', border: '1px solid rgba(185,167,121,0.25)', borderRadius: '18px', padding: '1.75rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem', boxShadow: '0 8px 24px rgba(0,0,0,0.4)', minHeight: '270px' }}>
+              <div data-spotlight="" onPointerEnter={(event) => { if (event.pointerType === 'mouse') stopPlayerAutoPlay(); }} onPointerLeave={(event) => { if (event.pointerType === 'mouse') startPlayerAutoPlay(); }} style={{ background: 'rgba(0,20,18,0.85)', border: '1px solid rgba(185,167,121,0.25)', borderRadius: '18px', padding: '1.75rem 2rem', display: 'flex', flexDirection: 'column', justifyContent: 'space-between', gap: '1rem', boxShadow: '0 8px 24px rgba(0,0,0,0.4)', minHeight: '270px' }}>
                 <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', width: '100%' }}>
                   <span style={{ fontFamily: "'Lexend Deca', sans-serif", color: '#b9a779', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.72rem', letterSpacing: '1px' }}>Player Spotlight</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(0,0,0,0.55)', padding: '3px 8px', borderRadius: '20px', border: '1px solid rgba(185,167,121,0.25)' }}>
