@@ -828,9 +828,8 @@ main.page-roulette.is-selecting {
    MOBILE RESPONSIVE (<= 1024px)
    ============================================================ */
 @media screen and (max-width: 1024px) {
-    .page-roulette.is-ended .roulette-panel { position: relative !important; top: auto !important; }
     .page-roulette.is-ended .roulette-results { display: none !important; }
-    .page-roulette:not(.is-selecting):not(.is-ended) .roulette-panel { top: 5.5rem !important; }
+    .page-roulette:not(.is-selecting) .roulette-panel { top: 6.75rem !important; }
     main.page-roulette {
         display: block !important;
         height: auto !important;
