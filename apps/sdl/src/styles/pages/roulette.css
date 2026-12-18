@@ -829,7 +829,13 @@ main.page-roulette.is-selecting {
    ============================================================ */
 @media screen and (max-width: 1024px) {
     .page-roulette:not(.is-selecting) .roulette-panel { top: 6.75rem !important; }
+    /* Keep results and remaining levels on the same plane as completed cards. */
+    .page-roulette .roulette-panel { z-index: 0 !important; }
     .page-roulette .levels-container { position: relative !important; z-index: 2 !important; }
+    .page-roulette .roulette-results {
+        position: relative !important;
+        background: rgb(0, 25, 23) !important;
+    }
     main.page-roulette {
         display: block !important;
         height: auto !important;

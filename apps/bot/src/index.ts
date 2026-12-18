@@ -1,3 +1,4 @@
+import { runChannelTest } from './channel-test';
 import { publishQueue } from './queue';
 import { Client, Events, GatewayIntentBits, MessageFlags } from 'discord.js';
 import { commands } from './commands';
@@ -45,7 +46,8 @@ client.once(Events.ClientReady, async ready => {
       repeat('Queue', 0.5, () => publishQueue(guild));
       repeat('AREDL', 15, () => syncRanks());
       repeat('Discord profiles', 30, () => syncGuild(guild));
-      repeat('Public announcements', 5, () => publishAnnouncements(guild));
+      repeat('Channel test', 0.25, () => runChannelTest(guild));
+      repeat('Public announcements', 1, () => publishAnnouncements(guild));
       repeat('X draft', 30, () => publishXDraft(guild));
       if (process.env.SDL_X_ENABLED === 'true') repeat('X daily digest', 30, publishDigest);
     }

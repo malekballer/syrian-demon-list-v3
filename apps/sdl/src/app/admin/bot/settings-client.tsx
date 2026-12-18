@@ -17,6 +17,28 @@ export default function BotSettings() {
   const [message, setMessage] = useState('Loading settings…');
   const [ready, setReady] = useState(false);
   const [busy, setBusy] = useState(false);
+  const [testing, setTesting] = useState(false);
+  const [report, setReport] = useState('');
+  async function testChannels() {
+    if (!window.confirm('Send a test to every saved Discord channel, including public channels? Messages will be deleted after 30 seconds.')) return;
+    setTesting(true);
+    setReport('Requesting test…');
+    try {
+      for (let attempt = 0; attempt < 25; attempt++) {
+        if (attempt) await new Promise(resolve => setTimeout(resolve, 4000));
+        const response = await fetch('/api/admin/bot-settings', {
+          method: 'PATCH', headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ guildId, poll: attempt > 0 }),
+        });
+        const result = await response.json();
+        if (!response.ok || !result) throw new Error(result?.error || 'Test unavailable.');
+        setReport(result.status);
+        if (result.done) return;
+      }
+      setReport('Test timed out. Check the bot and saved server ID.');
+    } catch (error) { setReport(error instanceof Error ? error.message : 'Test unavailable.'); }
+    finally { setTesting(false); }
+  }
   useEffect(() => {
     fetch('/api/admin/bot-settings').then(async response => {
       const data = await response.json();
@@ -40,7 +62,7 @@ export default function BotSettings() {
     {ready && <>
       <section className="admin-card admin-bot-card"><div className="admin-bot-intro"><h3>Discord server</h3><p>Choose where the bot works. Leave a channel or role blank to disable it.</p></div><label className="admin-field"><span>Server ID</span><input value={guildId} onChange={event => setGuildId(event.target.value)} inputMode="numeric" /></label></section>
       {groups.map(group => <section className="admin-card admin-bot-card" key={group.title}><h3>{group.title}</h3><div className="admin-card-fields">{group.fields.map(([field, label]) => <label className="admin-field" key={field}><span>{label}</span><input value={settings[field]} onChange={event => setSettings({ ...settings, [field]: event.target.value })} placeholder={field === 'xUrl' ? 'https://x.com/username' : 'Discord ID'} /></label>)}</div></section>)}
-      <div className="admin-card admin-bot-card"><p>Role counterparts are managed by the bot. Only editable roles with no Discord permissions can be synced. X account credentials remain in server secrets.</p><div className="admin-bot-actions"><button disabled={busy} onClick={save}>{busy ? 'Saving…' : 'Save bot settings'}</button></div></div>
+      <div className="admin-card admin-bot-card"><p>Role counterparts are managed by the bot. Only editable roles with no Discord permissions can be synced. X account credentials remain in server secrets.</p><div className="admin-bot-actions"><button disabled={busy || testing} onClick={testChannels}>{testing ? 'Testing…' : 'Test all saved channels'}</button><button disabled={busy || testing} onClick={save}>{busy ? 'Saving…' : 'Save bot settings'}</button></div>{report && <p role="status">{report}</p>}</div>
     </>}
   </div></main>;
 }

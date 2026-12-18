@@ -1,8 +1,8 @@
 import { getSupabaseAdmin } from '@arab-gd/shared';
 import { requirePermission } from '@/lib/admin-auth';
 import { logAdminAction } from '@/lib/admin-audit';
-import { BOT_FIELDS, emptyBotConfig } from '@/lib/bot-config-fields';
-import { loadBotConfig } from '@/lib/bot-config';
+import { TEST_CHANNELS, BOT_FIELDS, emptyBotConfig } from '@/lib/bot-config-fields';
+import { testState, loadBotConfig } from '@/lib/bot-config';
 
 async function authorize() {
   const auth = await requirePermission('manage_bot_settings');
@@ -65,4 +65,20 @@ export async function POST(request: Request) {
     console.error('Bot settings save failed', error);
     return Response.json({ error: 'Could not save bot settings.' }, { status: 500 });
   }
+}
+
+export async function PATCH(request: Request) {
+  const auth = await authorize();
+  if ('response' in auth) return auth.response;
+  const { guildId, poll } = await request.json();
+  if (typeof guildId !== 'string' || !/^\d{16,22}$/.test(guildId)) return Response.json({ error: 'Invalid server.' }, { status: 400 });
+  const state = await testState(guildId);
+  if (poll) return Response.json(state.test ?? null);
+  if (!TEST_CHANNELS.some(key => state.settings?.[key])) return Response.json({ error: 'Save at least one channel first.' }, { status: 400 });
+  const test = { started: Date.now(), done: false, status: 'Queued' };
+  if ((state.test && test.started - state.test.started < 90000) || !await state.update(test)) {
+    return Response.json({ error: 'Wait 90 seconds between tests, then try again.' }, { status: 409 });
+  }
+  await logAdminAction(auth.player, 'Bot channel test requested', guildId);
+  return Response.json(test);
 }

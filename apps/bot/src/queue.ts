@@ -1,3 +1,4 @@
+import { getSupabaseAdmin } from '@arab-gd/shared';
 import { ActionRowBuilder, ButtonBuilder, ButtonStyle, ChannelType, PermissionFlagsBits, type Guild } from 'discord.js';
 import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -33,7 +34,18 @@ export async function publishQueue(guild: Guild) {
   for (const [key, messageId] of Object.entries(sent)) {
     if (current.has(key)) continue;
     try {
-      await channel.messages.edit(messageId, { content: 'SDL review closed', components: [] });
+      let content = 'SDL review closed';
+      if (key.startsWith('record:')) {
+        const [, id, created] = key.split(':');
+        const { data, error } = await getSupabaseAdmin().from('gd_records')
+          .select('status, created_at').eq('list_id', 'syrian').eq('id', id).maybeSingle();
+        if (error) throw error;
+        if (data && Date.parse(data.created_at) === Number(created)) {
+          if (data.status === 'approved') content = '✅ SDL record approved';
+          if (data.status === 'rejected') content = '❌ SDL record rejected';
+        }
+      }
+      await channel.messages.edit(messageId, { content, components: [] });
     } catch (error) {
       if ((error as {code?: number}).code !== 10008) throw error;
     }
