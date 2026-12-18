@@ -221,10 +221,11 @@ async function addLevelById(gdLevelId: number) {
 
 export async function reviewRecord(
   resolved: { id: string; username: string },
-  body: { id: string; status: 'approved' | 'rejected'; reject_reason?: string; gdLevelId?: number },
+  body: { id: string; status: 'approved' | 'rejected'; reject_reason?: string; review_note?: string; gdLevelId?: number },
 ) {
   const admin = getSupabaseAdmin();
-  const { id, status, reject_reason, gdLevelId } = body;
+  const { id, status, reject_reason, review_note, gdLevelId } = body;
+  if (review_note !== undefined && (typeof review_note !== 'string' || review_note.length > 500)) return Response.json({ error: 'Review note must be at most 500 characters.' }, { status: 400 });
 
   if (!id || !['approved', 'rejected'].includes(status)) {
     return Response.json({ error: 'Invalid parameters' }, { status: 400 });
@@ -263,7 +264,7 @@ export async function reviewRecord(
       ...history,
       {
         status,
-        note: reject_reason || (status === 'approved' ? 'GG!' : 'No reason provided'),
+        note: (status === 'approved' ? review_note : reject_reason) || (status === 'approved' ? 'GG!' : 'No reason provided'),
         author: 'reviewer',
         reviewerName: resolved.username,
         date: now,

@@ -43,13 +43,14 @@ export async function POST(request: Request) {
       const ids: unknown[] = [...new Set(body.ids)];
       if (!ids.length || ids.length > 25 || ids.some(id => typeof id !== 'string' || !id)
         || !['approved', 'rejected'].includes(body.status)
-        || (body.reject_reason !== undefined && (typeof body.reject_reason !== 'string' || body.reject_reason.length > 500))) {
+        || (body.reject_reason !== undefined && (typeof body.reject_reason !== 'string' || body.reject_reason.length > 500))
+        || (body.review_note !== undefined && (typeof body.review_note !== 'string' || body.review_note.length > 500))) {
         return NextResponse.json({ error: 'Select 1–25 submissions and a valid review decision.' }, { status: 400 });
       }
       const results = [];
       for (const id of ids as string[]) {
         try {
-          const result = await reviewRecord(resolved, { id, status: body.status, reject_reason: body.reject_reason });
+          const result = await reviewRecord(resolved, { id, status: body.status, reject_reason: body.reject_reason, review_note: body.review_note });
           const data = await result.json();
           results.push({ id, success: result.ok, error: data.error, auditLogged: data.auditLogged });
         } catch {

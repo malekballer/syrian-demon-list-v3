@@ -11,6 +11,8 @@ export async function GET() {
     const player = record.players?.username?.trim();
     if (!level?.gd_level_id || !player || record.is_private !== false || bannedUsernames.has(player.toLowerCase())) return [];
     return [{
+      id: record.id,
+      videoUrl: record.video_url,
       gdLevelId: level.gd_level_id,
       level: level.name,
       rank: level.rank,

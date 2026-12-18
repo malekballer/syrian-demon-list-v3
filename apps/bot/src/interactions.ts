@@ -67,12 +67,12 @@ async function queue(i: ChatInputCommandInteraction | ButtonInteraction) {
 
 async function decision(i: ButtonInteraction | ModalSubmitInteraction) {
   const [action, id, stamp] = i.customId.split(':');
-  if (i.isButton() && action !== 'approve') {
+  if (i.isButton()) {
     const place = action === 'place';
-    const input = new TextInputBuilder().setCustomId('reason').setLabel(place ? 'Verified Geometry Dash level ID' : 'Response to requester')
-      .setStyle(place ? TextInputStyle.Short : TextInputStyle.Paragraph).setMinLength(2).setMaxLength(place ? 12 : 400);
+    const input = new TextInputBuilder().setCustomId('reason').setLabel(place ? 'Verified Geometry Dash level ID' : action === 'approve' ? 'Approval note (optional)' : 'Response to requester')
+      .setStyle(place ? TextInputStyle.Short : TextInputStyle.Paragraph).setRequired(action !== 'approve').setMaxLength(place ? 12 : 400);
     return i.showModal(new ModalBuilder().setCustomId(i.customId)
-      .setTitle(place ? 'Add level and approve' : action === 'resolve' ? 'Resolve request' : 'Reject record')
+      .setTitle(place ? 'Add level and approve' : action === 'resolve' ? 'Resolve request' : action === 'approve' ? 'Approve record' : 'Reject record')
       .addComponents(new ActionRowBuilder<TextInputBuilder>().addComponents(input)));
   }
   await i.deferReply(privateReply);
@@ -92,7 +92,7 @@ async function decision(i: ButtonInteraction | ModalSubmitInteraction) {
     if (!gdLevelId || !Number.isSafeInteger(gdLevelId) || gdLevelId < 1 || item.demon_id) return i.editReply('Invalid level ID.');
     if (item.unlisted_gd_id && Number(item.unlisted_gd_id) !== gdLevelId) return i.editReply('ID differs from the submission. Check the website queue.');
   }
-  const result = await reviewRecord(staff, { id, status, gdLevelId, reject_reason: status === 'rejected' ? reason : undefined });
+  const result = await reviewRecord(staff, { id, status, gdLevelId, reject_reason: status === 'rejected' ? reason : undefined, review_note: action === 'approve' ? reason : undefined });
   if (!result.ok) return i.editReply('Could not review. Refresh /queue.');
   if (i.isButton() || i.isFromMessage()) await i.webhook.editMessage(i.message.id, { components: [] }).catch(() => {});
   if (status === 'approved' && item.players?.discord_id) {

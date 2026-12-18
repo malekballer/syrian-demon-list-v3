@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { folder } from './requests';
 import { loadBotConfig } from '../../sdl/src/lib/bot-config';
 
-type RecordItem = { gdLevelId: number; level: string; rank: number; player: string; percent: number; approvedAt: string | null };
+type RecordItem = { id?: string; videoUrl?: string | null; gdLevelId: number; level: string; rank: number; player: string; percent: number; approvedAt: string | null };
 type Change = { type: string; level: string; gdLevelId: number | null; position: number | null; previousPosition: number | null; easier?: string | null; harder?: string | null; date: string };
 type Snapshot = { version: number; levels: unknown[]; records: RecordItem[]; changes: Change[] };
 type State = { records?: string[]; changes?: string[]; commits?: string[]; linksMessage?: string; statsMessage?: string };
@@ -78,7 +78,13 @@ export async function publishAnnouncements(guild: Guild) {
     if (snapshot && channels[0] && state.records) for (const item of snapshot.records) {
       const key = recordKey(item);
       if (state.records.includes(key)) continue;
-      await channels[0].send({ content: `**${item.player}** achieved **${item.percent}%** on **#${item.rank} ${item.level}**\n${new URL(`/list/${item.gdLevelId}`, origin)}`, allowedMentions: { parse: [] } });
+      const { data, error } = item.id ? await getSupabaseAdmin().from('gd_records').select('players:players!player_id(discord_id)').eq('id', item.id).eq('list_id', 'syrian').eq('status', 'approved').eq('is_private', false).maybeSingle() : { data: null, error: null };
+      if (error) throw error;
+      const player = data?.players as unknown as { discord_id?: string } | null;
+      const discordId = player?.discord_id && /^\d{16,22}$/.test(player.discord_id) ? player.discord_id : null;
+      let video = '';
+      try { if (item.videoUrl && new URL(item.videoUrl).protocol === 'https:') video = item.videoUrl; } catch { /* Ignore invalid links. */ }
+      await channels[0].send({ content: `${discordId ? `<@${discordId}>` : `**${item.player}**`} achieved **${item.percent}%** on **#${item.rank} ${item.level}**\n${video || new URL(`/list/${item.gdLevelId}`, origin)}${video ? `\n${new URL(`/list/${item.gdLevelId}`, origin)}` : ''}`, allowedMentions: { parse: [], users: discordId ? [discordId] : [] } });
       state.records.push(key); await save();
     }
   } catch (error) {
