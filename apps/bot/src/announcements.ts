@@ -6,7 +6,7 @@ import { folder } from './requests';
 import { loadBotConfig } from '../../sdl/src/lib/bot-config';
 
 type RecordItem = { gdLevelId: number; level: string; rank: number; player: string; percent: number; approvedAt: string | null };
-type Change = { type: string; level: string; gdLevelId: number | null; position: number | null; previousPosition: number | null; date: string };
+type Change = { type: string; level: string; gdLevelId: number | null; position: number | null; previousPosition: number | null; easier?: string | null; harder?: string | null; date: string };
 type Snapshot = { version: number; levels: unknown[]; records: RecordItem[]; changes: Change[] };
 type State = { records?: string[]; changes?: string[]; commits?: string[]; linksMessage?: string; statsMessage?: string };
 
@@ -90,10 +90,11 @@ export async function publishAnnouncements(guild: Guild) {
       if (state.changes.includes(key)) continue;
       const previous = item.previousPosition == null ? '' : ` from #${item.previousPosition}`;
       const current = item.position == null ? '' : ` to #${item.position}`;
+      const neighbors = [item.easier ? `above **${item.easier}**` : '', item.harder ? `below **${item.harder}**` : ''].filter(Boolean).join(' and ');
       const description = item.type === 'removed'
-        ? `removed from the list${item.position == null ? '' : ` (previously #${item.position})`}`
-        : `${item.type.replaceAll('_', ' ').toLowerCase()}${previous}${current}`;
-      await channels[1].send({ content: `**${item.level}**: ${description}`, allowedMentions: { parse: [] } });
+        ? `has been removed from the list${item.position == null ? '' : ` (previously #${item.position})`}`
+        : `has been ${item.type.replaceAll('_', ' ').toLowerCase()}${previous}${current}${neighbors ? `, ${neighbors}` : ''}`;
+      await channels[1].send({ content: `• **${item.level}** ${description}.`, allowedMentions: { parse: [] } });
       state.changes.push(key); await save();
     }
   } catch (error) {

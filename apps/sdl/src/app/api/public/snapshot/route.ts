@@ -37,6 +37,8 @@ export async function GET() {
       gdLevelId: change.gdLevelId ?? null,
       position: change.position,
       previousPosition: change.oldPosition ?? null,
+      easier: change.easier ?? null,
+      harder: change.harder ?? null,
       date: change.date,
     })),
   }, { headers: { 'Cache-Control': 'public, s-maxage=60, stale-while-revalidate=120' } });

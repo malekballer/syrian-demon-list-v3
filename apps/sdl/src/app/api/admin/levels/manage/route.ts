@@ -146,7 +146,7 @@ export async function POST(request: Request) {
           await logActivity(direction, {
             level_id: entry.demon_id,
             level_name: nameByDemonId.get(entry.demon_id) || `Level ${entry.demon_id}`,
-            message: `${nameByDemonId.get(entry.demon_id) || `Level ${entry.demon_id}`} has been ${direction === 'level_raised' ? 'raised' : 'lowered'} from #${oldPosition} to #${position} after AREDL sync`,
+            message: `${nameByDemonId.get(entry.demon_id) || `Level ${entry.demon_id}`} has been ${direction === 'level_raised' ? 'raised' : 'lowered'} from #${oldPosition} to #${position}${ordered[position] ? `, above ${nameByDemonId.get(ordered[position].demon_id) || 'unknown'}` : ''}${ordered[position - 2] ? `${ordered[position] ? ' and' : ','} below ${nameByDemonId.get(ordered[position - 2].demon_id) || 'unknown'}` : ''}`,
             position,
             old_position: oldPosition,
             aredl_rank: entry.aredl_rank,
