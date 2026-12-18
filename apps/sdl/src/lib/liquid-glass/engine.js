@@ -8,21 +8,19 @@ export function startLiquidGlass() {
   const optics = createOptics();
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
   const contrast = matchMedia('(prefers-contrast: more), (forced-colors: active)');
-  const opaque = matchMedia('(prefers-reduced-transparency: reduce)');
   const cores = navigator.hardwareConcurrency;
   const memory = navigator.deviceMemory;
   const limited = cores <= 2 || memory <= 2 || navigator.connection?.saveData;
   let slow = false;
 
   function quality() {
-    const solid = contrast.matches || opaque.matches;
+    const solid = contrast.matches;
     body.toggleAttribute('data-solid', solid);
     body.toggleAttribute('data-simple', solid || limited || slow || !CSS.supports('filter', 'url("#x")'));
     body.toggleAttribute('data-economy', cores <= 4 || memory <= 4);
     optics.schedule();
   }
   contrast.addEventListener('change', quality, { signal });
-  opaque.addEventListener('change', quality, { signal });
   quality();
 
   const nav = document.querySelector('header .desktop-nav');

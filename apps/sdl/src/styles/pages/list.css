@@ -862,7 +862,7 @@ body.dark .search-bar::placeholder {
     .page-list .list-container.mobile-tab-active .list-search-wrap {
         flex-shrink: 0 !important;
         width: 100% !important;
-        background: #002623 !important;
+        background: transparent !important;
         padding: 0.15rem 0 0.45rem 0 !important;
         margin: 0 !important;
     }
