@@ -320,7 +320,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
 
   return (
     <>
-      <motion.main className={`page-roulette${isSelecting ? ' is-selecting' : ''}`}>
+      <motion.main className={`page-roulette${isSelecting ? ' is-selecting' : ''}${!isActive && !isSelecting ? ' is-ended' : ''}`}>
         <input
           type="file"
           ref={fileInputRef}
@@ -440,6 +440,8 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                 <div className={`roulette-verdict roulette-verdict--${phase}`}>
                   {phase === 'won' ? 'Conquered' : phase === 'lost' ? 'Gave Up' : 'Run Complete'}
                 </div>
+                {phase === 'lost' && currentLevel && <p className="roulette-note">Gave up on <Link href={`/list/${currentLevel.gd_level_id ?? currentLevel.id}`}>#{currentLevel.rank} {currentLevel.name}</Link></p>}
+                {currentPercentage < 100 && <button type="button" className="btn roulette-primary" onClick={() => setShowRemaining(prev => !prev)}>{showRemaining ? 'Hide remaining levels' : 'Show remaining levels'}</button>}
                 <div className="roulette-stats">
                   <div className="roulette-stat">
                     <span className="roulette-stat__value">{progression.length}</span>
@@ -645,17 +647,6 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   </h2>
                   <p className="roulette-results__line">Number of levels: {progression.length}</p>
                   <p className="roulette-results__line">Highest percent: {currentPercentage}%</p>
-                  {currentPercentage < 100 && (
-                    <motion.button
-                      type="button"
-                      className="btn roulette-primary"
-                      onClick={() => setShowRemaining((prev) => !prev)}
-                      whileHover={{ scale: 1.03 }}
-                      whileTap={{ scale: 0.96 }}
-                    >
-                      {showRemaining ? 'Hide remaining levels' : 'Show remaining levels'}
-                    </motion.button>
-                  )}
                 </motion.article>
               )}
             </AnimatePresence>
@@ -670,7 +661,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   transition={{ type: 'spring', stiffness: 220, damping: 26 }}
                 >
                   {levels
-                    .slice(progression.length + 1, levels.length - currentPercentage + progression.length)
+                    .slice(progression.length + (phase === 'lost' ? 1 : 0))
                     .map((level, i) => (
                        <motion.article
                          key={`remaining-${level.id}`}

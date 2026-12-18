@@ -5,7 +5,7 @@ import { useEffect, useState } from 'react';
 import { emptyBotConfig, type BotConfig, type BotField } from '@/lib/bot-config-fields';
 
 const groups: { title: string; fields: [BotField, string][] }[] = [
-  { title: 'Discord channels', fields: [['queue', 'Review queue'], ['records', 'Approved records'], ['changelog', 'List changelog'], ['statistics', 'Statistics'], ['links', 'List links'], ['websiteUpdates', 'Website updates']] },
+  { title: 'Discord channels', fields: [['queue', 'Review queue'], ['records', 'Approved records'], ['changelog', 'List changelog'], ['statistics', 'Statistics'], ['links', 'List links'], ['websiteUpdates', 'Website updates'], ['xDrafts', 'X post drafts']] },
   { title: 'Completion roles', fields: [['slayerRole', 'Slayer · 1 completion'], ['championRole', 'Champion · 15 completions']] },
   { title: 'Staff role counterparts', fields: [['ownerRole', 'Owner'], ['adminRole', 'Admin'], ['helperRole', 'Helper'], ['trialRole', 'Trial'], ['devRole', 'Developer']] },
   { title: 'Links', fields: [['xUrl', 'X profile URL']] },

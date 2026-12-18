@@ -5,6 +5,7 @@ import { handle } from './interactions';
 import { syncGuild, syncRanks } from './sync';
 import { publishDigest } from './digest';
 import { publishAnnouncements } from './announcements';
+import { publishXDraft } from './x-drafts';
 
 const token = process.env.DISCORD_BOT_TOKEN?.replace(/^Bot\s+/i, '');
 const guildId = process.env.GD_SYRIA_GUILD_ID;
@@ -45,6 +46,7 @@ client.once(Events.ClientReady, async ready => {
       repeat('AREDL', 15, () => syncRanks());
       repeat('Discord profiles', 30, () => syncGuild(guild));
       repeat('Public announcements', 5, () => publishAnnouncements(guild));
+      repeat('X draft', 30, () => publishXDraft(guild));
       if (process.env.SDL_X_ENABLED === 'true') repeat('X daily digest', 30, publishDigest);
     }
   } catch (error) {
