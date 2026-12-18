@@ -52,6 +52,7 @@ export default async function LeaderboardUsernamePage({ params, searchParams }: 
         initialUnranked={leaderboardData.unrankedPlayers}
         initialEditors={editors}
         initialSelected={initialSelected}
+        initialProfile
         initialQuery={resolvedSearchParams.q || ''}
         initialGovFilter={resolvedSearchParams.gov || null}
         initialSortBy={(resolvedSearchParams.sort as 'score' | 'completions') || 'score'}

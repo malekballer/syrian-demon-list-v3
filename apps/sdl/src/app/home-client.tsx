@@ -18,7 +18,7 @@ interface HomeClientProps {
 }
 
 function localize(num: number): string {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 3 });
+  return num.toLocaleString('en-US', { minimumFractionDigits: 3 });
 }
 
 export default function HomeClient({
@@ -58,7 +58,7 @@ export default function HomeClient({
       if (act.date) {
         const date = new Date(act.date);
         if (!Number.isNaN(date.getTime())) {
-          dateKey = date.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+          dateKey = date.toLocaleDateString('en-US', { timeZone: 'Asia/Damascus', year: 'numeric', month: 'long', day: 'numeric' });
         }
       }
       (groups[dateKey] ||= []).push(act);
@@ -306,7 +306,7 @@ function ActivityMessage({ item }: { item: ActivityItem }) {
         <div className="cl-header-line">
           <span className={`cl-badge badge-${item.type}`}>{item.badge}</span>
           <time className="cl-time" dateTime={item.date}>
-            {new Date(item.date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
+            {new Date(item.date).toLocaleTimeString('en-US', { timeZone: 'Asia/Damascus', hour: 'numeric', minute: '2-digit', hour12: true })}
           </time>
         </div>
         <div className="cl-message">

@@ -77,9 +77,10 @@ interface ListClientProps {
   initialSelectedIndex: number;
   initialEditors: Editor[];
   initialActivity: ActivityItem[];
+  initialDetail?: boolean;
 }
 
-export default function ListClient({ initialLevels, initialSelectedIndex, initialEditors, initialActivity }: ListClientProps) {
+export default function ListClient({ initialLevels, initialSelectedIndex, initialEditors, initialActivity, initialDetail = false }: ListClientProps) {
   const [levels] = useState<LevelWithRecords[]>(initialLevels);
   const [selectedIndex, setSelectedIndex] = useState(initialSelectedIndex);
   const [query, setQuery] = useState('');
@@ -89,16 +90,26 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [copied, setCopied] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
-  const [mobileTab, setMobileTab] = useState<'list' | 'level' | 'meta'>('list');
+  const [mobileTab, setMobileTab] = useState<'list' | 'level' | 'meta'>(initialDetail ? 'level' : 'list');
+  const [dragLeft, setDragLeft] = useState<number | null>(null);
   const [contentTouchStartX, setContentTouchStartX] = useState<number | null>(null);
   const [contentTouchStartY, setContentTouchStartY] = useState<number | null>(null);
   const switcherRef = useRef<HTMLDivElement | null>(null);
   const switcherTouchStartX = useRef<number | null>(null);
+  const switcherStartIndex = useRef(0);
+  const dragPosition = useRef<number | null>(null);
   const [editors] = useState<Editor[]>(initialEditors);
   const [activity] = useState<ActivityItem[]>(initialActivity);
 
   const hasInteracted = useRef(false);
   const searchInput = useSearchShortcut();
+
+  useEffect(() => {
+    if (initialDetail) {
+      setSelectedIndex(initialSelectedIndex);
+      setMobileTab('level');
+    }
+  }, [initialDetail, initialSelectedIndex]);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -153,6 +164,8 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
     e.stopPropagation();
     if (!e.touches || !e.touches[0]) return;
     switcherTouchStartX.current = e.touches[0].clientX;
+    switcherStartIndex.current = mobileTabs.indexOf(mobileTab);
+    dragPosition.current = switcherStartIndex.current * (100 / 3);
   };
 
   const handleSwitcherTouchMove = (e: React.TouchEvent) => {
@@ -160,16 +173,19 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
     if (!isMobile || switcherTouchStartX.current === null || !e.touches || !e.touches[0]) return;
     const rect = switcherRef.current?.getBoundingClientRect();
     if (!rect || rect.width <= 0) return;
-    const segment = rect.width / mobileTabs.length;
-    const offset = e.touches[0].clientX - rect.left;
-    const nextIndex = Math.min(mobileTabs.length - 1, Math.max(0, Math.floor(offset / segment)));
-    if (nextIndex !== mobileTabs.indexOf(mobileTab)) {
-      setMobileTab(mobileTabs[nextIndex]);
-    }
+    const delta = (e.touches[0].clientX - switcherTouchStartX.current) / rect.width * 100;
+    const position = Math.max(0, Math.min(200 / 3, switcherStartIndex.current * (100 / 3) + delta));
+    dragPosition.current = position;
+    setDragLeft(position);
   };
 
   const handleSwitcherTouchEnd = (e: React.TouchEvent) => {
     e.stopPropagation();
+    if (dragPosition.current !== null) {
+      setMobileTab(mobileTabs[Math.max(0, Math.min(2, Math.round(dragPosition.current / (100 / 3))))]);
+    }
+    dragPosition.current = null;
+    setDragLeft(null);
     switcherTouchStartX.current = null;
   };
 
@@ -612,7 +628,7 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
                           id="videoframe"
                           src={videoUrl}
                           frameBorder="0"
-                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                           allowFullScreen
                           style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'block' }}
                         ></iframe>
@@ -786,7 +802,7 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
                   <>
                     {Object.entries(
                       activity.reduce((acc, item) => {
-                        const date = new Date(item.date).toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+                        const date = new Date(item.date).toLocaleDateString('en-US', { timeZone: 'Asia/Damascus', year: 'numeric', month: 'long', day: 'numeric' });
                         if (!acc[date]) acc[date] = [];
                         acc[date].push(item);
                         return acc;
@@ -810,7 +826,7 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
                                 <div className="cl-header-line">
                                   <span className={`cl-badge badge-${item.type}`}>{item.badge}</span>
                                   <time className="cl-time" dateTime={item.date}>
-                                    {new Date(item.date).toLocaleTimeString('en-US', { hour: 'numeric', minute: '2-digit', hour12: true })}
+                                    {new Date(item.date).toLocaleTimeString('en-US', { timeZone: 'Asia/Damascus', hour: 'numeric', minute: '2-digit', hour12: true })}
                                   </time>
                                 </div>
                                 <p className="cl-message">
@@ -852,15 +868,16 @@ export default function ListClient({ initialLevels, initialSelectedIndex, initia
             onTouchStart={handleSwitcherTouchStart}
             onTouchMove={handleSwitcherTouchMove}
             onTouchEnd={handleSwitcherTouchEnd}
+            onTouchCancel={() => { switcherTouchStartX.current = null; dragPosition.current = null; setDragLeft(null); }}
             style={{ position: 'fixed', bottom: 14, left: '50%', transform: 'translateX(-50%)', width: '92%', maxWidth: 380, height: 'auto', maxHeight: 54, background: 'rgba(0, 24, 21, 0.96)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1.5px solid rgba(185, 167, 121, 0.4)', borderRadius: 9999, padding: '6px 10px', boxShadow: '0 12px 36px rgba(0, 0, 0, 0.85)', zIndex: 9999, boxSizing: 'border-box', touchAction: 'none' }}
           >
             <div className="mobile-tab-switcher__track" ref={switcherRef} style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-around', width: '100%' }}>
               <motion.span
                 animate={{
-                  left: `calc(${(mobileTabs.indexOf(mobileTab) * 100) / 3}%)`,
+                  left: `${dragLeft ?? (mobileTabs.indexOf(mobileTab) * 100) / 3}%`,
                   width: 'calc(100% / 3)',
                 }}
-                transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                transition={dragLeft === null ? { type: 'spring', stiffness: 450, damping: 35 } : { duration: 0 }}
                 style={{ position: 'absolute', top: 0, bottom: 0, background: '#b9a779', borderRadius: 9999 }}
               />
             <motion.button

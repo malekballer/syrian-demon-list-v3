@@ -35,7 +35,7 @@ export default async function ListPage({ params }: Props) {
   
   return (
     <Suspense fallback={null}>
-      <ListClient initialLevels={levels} initialSelectedIndex={selectedIndex} initialEditors={editors} initialActivity={activity} />
+      <ListClient initialLevels={levels} initialSelectedIndex={selectedIndex} initialEditors={editors} initialActivity={activity} initialDetail />
     </Suspense>
   );
 }

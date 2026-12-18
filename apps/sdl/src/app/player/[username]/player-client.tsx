@@ -64,7 +64,7 @@ function collectSocialLinks(
 }
 
 function localize(num: number): string {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  return num.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 }
 
 interface PlayerClientProps {

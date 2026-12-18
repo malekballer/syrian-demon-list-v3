@@ -73,7 +73,7 @@ function collectSocialLinks(
 }
 
 function localize(num: number): string {
-  return num.toLocaleString(undefined, { minimumFractionDigits: 3, maximumFractionDigits: 3 });
+  return num.toLocaleString('en-US', { minimumFractionDigits: 3, maximumFractionDigits: 3 });
 }
 
 interface LeaderboardClientProps {
@@ -81,6 +81,7 @@ interface LeaderboardClientProps {
   initialUnranked: LeaderboardEntry[];
   initialEditors: Editor[];
   initialSelected: number;
+  initialProfile?: boolean;
   initialQuery: string;
   initialGovFilter: string | null;
   initialSortBy: 'score' | 'completions';
@@ -92,6 +93,7 @@ export default function LeaderboardClient({
   initialUnranked, 
   initialEditors,
   initialSelected,
+  initialProfile = false,
   initialQuery,
   initialGovFilter,
   initialSortBy,
@@ -108,17 +110,27 @@ export default function LeaderboardClient({
   const [sortOrder, setSortOrder] = useState<'asc' | 'desc'>(initialSortOrder);
   const [showFilterMenu, setShowFilterMenu] = useState(false);
   const [editors] = useState<Editor[]>(initialEditors);
-  const [mobileTab, setMobileTab] = useState<'board' | 'profile'>('board');
+  const [mobileTab, setMobileTab] = useState<'board' | 'profile'>(initialProfile ? 'profile' : 'board');
+  const [dragLeft, setDragLeft] = useState<number | null>(null);
   const [isMobile, setIsMobile] = useState(false);
   const [touchStartX, setTouchStartX] = useState<number | null>(null);
   const [touchStartY, setTouchStartY] = useState<number | null>(null);
   const switcherRef = useRef<HTMLDivElement | null>(null);
   const switcherTouchStartX = useRef<number | null>(null);
+  const switcherStartPosition = useRef(0);
+  const dragPosition = useRef<number | null>(null);
   const initializedFromUrl = useRef(false);
   const hasInteracted = useRef(false);
   const searchInput = useSearchShortcut();
 
   const router = useRouter();
+
+  useEffect(() => {
+    if (initialProfile) {
+      setSelected(initialSelected);
+      setMobileTab('profile');
+    }
+  }, [initialProfile, initialSelected]);
 
   useEffect(() => {
     const checkMobile = () => {
@@ -444,6 +456,8 @@ export default function LeaderboardClient({
     e.stopPropagation();
     if (!e.touches || !e.touches[0]) return;
     switcherTouchStartX.current = e.touches[0].clientX;
+    switcherStartPosition.current = mobileTab === 'board' ? 0 : 50;
+    dragPosition.current = switcherStartPosition.current;
   };
 
   const handleSwitcherTouchMove = (e: React.TouchEvent) => {
@@ -451,16 +465,17 @@ export default function LeaderboardClient({
     if (!isMobile || switcherTouchStartX.current === null || !e.touches || !e.touches[0]) return;
     const rect = switcherRef.current?.getBoundingClientRect();
     if (!rect || rect.width <= 0) return;
-    const offset = e.touches[0].clientX - rect.left;
-    const nextIndex = Math.min(1, Math.max(0, Math.floor(offset / (rect.width / 2))));
-    const nextTab = nextIndex === 0 ? 'board' : 'profile';
-    if (nextTab !== mobileTab) {
-      setMobileTab(nextTab);
-    }
+    const delta = (e.touches[0].clientX - switcherTouchStartX.current) / rect.width * 100;
+    const position = Math.max(0, Math.min(50, switcherStartPosition.current + delta));
+    dragPosition.current = position;
+    setDragLeft(position);
   };
 
   const handleSwitcherTouchEnd = (e: React.TouchEvent) => {
     e.stopPropagation();
+    if (dragPosition.current !== null) setMobileTabHandler(dragPosition.current >= 25 ? 'profile' : 'board');
+    dragPosition.current = null;
+    setDragLeft(null);
     switcherTouchStartX.current = null;
   };
 
@@ -1039,15 +1054,16 @@ export default function LeaderboardClient({
               onTouchStart={handleSwitcherTouchStart}
               onTouchMove={handleSwitcherTouchMove}
               onTouchEnd={handleSwitcherTouchEnd}
+              onTouchCancel={() => { switcherTouchStartX.current = null; dragPosition.current = null; setDragLeft(null); }}
               style={{ position: 'fixed', bottom: 14, left: '50%', transform: 'translateX(-50%)', width: '88%', maxWidth: 320, background: 'rgba(0, 24, 21, 0.96)', backdropFilter: 'blur(16px)', WebkitBackdropFilter: 'blur(16px)', border: '1.5px solid rgba(185, 167, 121, 0.4)', borderRadius: 9999, padding: '6px 10px', boxShadow: '0 12px 36px rgba(0, 0, 0, 0.85)', zIndex: 9999, boxSizing: 'border-box', touchAction: 'none' }}
             >
               <div className="mobile-tab-switcher__track" ref={switcherRef} style={{ position: 'relative', display: 'flex', alignItems: 'center', justifyContent: 'space-around', width: '100%' }}>
                 <motion.span
                   animate={{
-                    left: mobileTab === 'board' ? '0%' : '50%',
+                    left: `${dragLeft ?? (mobileTab === 'board' ? 0 : 50)}%`,
                     width: '50%',
                   }}
-                  transition={{ type: 'spring', stiffness: 450, damping: 35 }}
+                  transition={dragLeft === null ? { type: 'spring', stiffness: 450, damping: 35 } : { duration: 0 }}
                   style={{ position: 'absolute', top: 0, bottom: 0, background: '#b9a779', borderRadius: '9999px' }}
                 />
                 <motion.button

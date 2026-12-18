@@ -476,7 +476,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                         id="videoframe"
                         src={videoUrl}
                         frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
                         allowFullScreen
                         style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'block' }}
                       ></iframe>
@@ -684,7 +684,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                             {item.type}
                           </span>
                           <time className="type-label-sm" style={{ opacity: 0.6, fontSize: '0.7rem' }} dateTime={item.date}>
-                            {new Date(item.date).toLocaleDateString('en-US', { year: 'numeric', month: 'short', day: 'numeric' })}
+                            {new Date(item.date).toLocaleDateString('en-US', { timeZone: 'Asia/Damascus', year: 'numeric', month: 'short', day: 'numeric' })}
                           </time>
                         </div>
                         <p style={{ margin: 0, fontSize: '0.9rem', lineHeight: 1.5, color: '#edebe0' }}>
