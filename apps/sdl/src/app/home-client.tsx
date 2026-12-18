@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { motion } from 'motion/react';
 import PageTransition from '@/components/PageTransition';
 import type { ActivityItem, LeaderboardEntry, LevelWithRecords } from '@/lib/sdl-data';
 
@@ -131,6 +132,14 @@ export default function HomeClient({
     startPlayerAutoPlay();
   }
 
+  function moveSpotlight(event: React.PointerEvent<HTMLDivElement>, count: number, current: number, select: (index: number) => void) {
+    if (!count) return;
+    const bounds = event.currentTarget.getBoundingClientRect();
+    if (!bounds.width) return;
+    const index = Math.max(0, Math.min(count - 1, Math.floor((event.clientX - bounds.left) / bounds.width * count)));
+    if (index !== current) select(index);
+  }
+
   function rollRandomDemon() {
     if (!levelIds.length) return;
     const randomLevel = levelIds[Math.floor(Math.random() * levelIds.length)];
@@ -168,7 +177,7 @@ export default function HomeClient({
               <p style={{ fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.1rem', opacity: 0.85, lineHeight: 1.6, margin: 0, color: '#edebe0' }}>
                 Explore verified Extreme Demons across Syrian governorates, track player rankings, compete on the national leaderboards, and submit your records.
               </p>
-              <div style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginTop: '0.5rem', alignItems: 'center' }}>
+              <div className="home-hero-actions" style={{ display: 'flex', gap: '0.85rem', flexWrap: 'wrap', marginTop: '0.5rem', alignItems: 'center' }}>
                 <Link href="/list" className="syrian-cta" style={{ padding: '0.75rem 1.8rem', borderRadius: '10px', textDecoration: 'none', fontSize: '0.95rem', fontWeight: 800, fontFamily: "'Lexend Deca', sans-serif", display: 'inline-flex', alignItems: 'center', justifyContent: 'center', height: '44px', boxSizing: 'border-box' }}>View Demon List</Link>
                 <Link href="/leaderboard" style={{ padding: '0.75rem 1.8rem', borderRadius: '10px', textDecoration: 'none', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(185,167,121,0.3)', color: '#edebe0', fontWeight: 800, fontSize: '0.95rem', fontFamily: "'Lexend Deca', sans-serif", display: 'inline-flex', alignItems: 'center', justifyContent: 'center', height: '44px', boxSizing: 'border-box', transition: 'background 0.2s, border-color 0.2s' }} onMouseEnter={(event) => { event.currentTarget.style.background = 'rgba(185,167,121,0.15)'; event.currentTarget.style.borderColor = '#b9a779'; }} onMouseLeave={(event) => { event.currentTarget.style.background = 'rgba(255,255,255,0.08)'; event.currentTarget.style.borderColor = 'rgba(185,167,121,0.3)'; }}>Leaderboard</Link>
                 <button onClick={rollRandomDemon} title="Roll a random demon!" style={{ padding: '0.75rem 1.8rem', borderRadius: '10px', background: 'rgba(255,255,255,0.08)', border: '1px solid rgba(185,167,121,0.3)', color: '#edebe0', fontWeight: 800, fontSize: '0.95rem', fontFamily: "'Lexend Deca', sans-serif", cursor: 'pointer', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', gap: '0.4rem', height: '44px', boxSizing: 'border-box', transition: 'background 0.2s, border-color 0.2s' }} onMouseEnter={(event) => { event.currentTarget.style.background = 'rgba(185,167,121,0.15)'; event.currentTarget.style.borderColor = '#b9a779'; }} onMouseLeave={(event) => { event.currentTarget.style.background = 'rgba(255,255,255,0.08)'; event.currentTarget.style.borderColor = 'rgba(185,167,121,0.3)'; }}>Random Demon</button>
@@ -207,7 +216,8 @@ export default function HomeClient({
                   <span style={{ fontFamily: "'Lexend Deca', sans-serif", color: '#b9a779', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.72rem', letterSpacing: '1px' }}>Demon Spotlight</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(0,0,0,0.55)', padding: '3px 8px', borderRadius: '20px', border: '1px solid rgba(185,167,121,0.25)' }}>
                     <button onClick={(event) => { event.stopPropagation(); prevDemon(); }} title="Previous demon" style={{ background: 'none', border: 'none', color: '#b9a779', cursor: 'pointer', fontSize: '0.72rem', padding: '0 2px', lineHeight: 1 }}>◀</button>
-                    <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                    <div className="spotlight-selector" onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); moveSpotlight(event, demonCount, demonRankIndex, setDemon); }} onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) moveSpotlight(event, demonCount, demonRankIndex, setDemon); }}>
+                      <motion.span className="spotlight-indicator" animate={{ left: `${demonRankIndex * 100 / demonCount}%`, width: `${100 / demonCount}%` }} transition={{ type: 'spring', stiffness: 450, damping: 35 }} aria-hidden="true" />
                       {Array.from({ length: demonCount }, (_, index) => (
                         <button key={index} type="button" data-spotlight-dot="" aria-label={`Show demon #${index + 1}`}
                           aria-pressed={demonRankIndex === index} onClick={() => setDemon(index)} />
@@ -235,7 +245,8 @@ export default function HomeClient({
                   <span style={{ fontFamily: "'Lexend Deca', sans-serif", color: '#b9a779', fontWeight: 800, textTransform: 'uppercase', fontSize: '0.72rem', letterSpacing: '1px' }}>Player Spotlight</span>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '6px', background: 'rgba(0,0,0,0.55)', padding: '3px 8px', borderRadius: '20px', border: '1px solid rgba(185,167,121,0.25)' }}>
                     <button onClick={(event) => { event.stopPropagation(); prevPlayer(); }} title="Previous player" style={{ background: 'none', border: 'none', color: '#b9a779', cursor: 'pointer', fontSize: '0.72rem', padding: '0 2px', lineHeight: 1 }}>◀</button>
-                    <div style={{ display: 'flex', gap: '4px', alignItems: 'center' }}>
+                    <div className="spotlight-selector" onPointerDown={(event) => { event.currentTarget.setPointerCapture(event.pointerId); moveSpotlight(event, playerCount, playerRankIndex, setPlayer); }} onPointerMove={(event) => { if (event.currentTarget.hasPointerCapture(event.pointerId)) moveSpotlight(event, playerCount, playerRankIndex, setPlayer); }}>
+                      <motion.span className="spotlight-indicator" animate={{ left: `${playerRankIndex * 100 / playerCount}%`, width: `${100 / playerCount}%` }} transition={{ type: 'spring', stiffness: 450, damping: 35 }} aria-hidden="true" />
                       {Array.from({ length: playerCount }, (_, index) => (
                         <button key={index} type="button" data-spotlight-dot="" aria-label={`Show player #${index + 1}`}
                           aria-pressed={playerRankIndex === index} onClick={() => setPlayer(index)} />

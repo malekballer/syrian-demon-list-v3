@@ -178,7 +178,7 @@ export default function Navbar() {
         <div className="nav__actions desktop-actions">
           <a
             className="nav__icon"
-            href="https://discord.gg/pPT7QK2cyv"
+            href="https://discord.gg/KVRCZDwcUx"
             target="_blank"
             rel="noopener noreferrer"
             title="Join Discord"
@@ -275,10 +275,13 @@ export default function Navbar() {
           ) : null}
         </div>
 
-        <button
+        <motion.button
           className="mobile-hamburger-btn"
           onClick={toggleMobileNav}
           title="Menu"
+          aria-label={showMobileNav ? "Close menu" : "Open menu"}
+          aria-expanded={showMobileNav}
+          whileTap={{ scale: 0.88 }}
           style={{
             display: "flex",
             alignItems: "center",
@@ -320,7 +323,7 @@ export default function Navbar() {
               <line x1="6" y1="6" x2="18" y2="18" />
             </svg>
           )}
-        </button>
+        </motion.button>
       </header>
 
       <AnimatePresence>
@@ -349,10 +352,10 @@ export default function Navbar() {
           />
           <motion.div
             className="mobile-drawer open"
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", stiffness: 320, damping: 32 }}
+            initial={{ x: "100%", opacity: 0.7 }}
+            animate={{ x: 0, opacity: 1 }}
+            exit={{ x: "100%", opacity: 0.7 }}
+            transition={{ type: "spring", stiffness: 400, damping: 36 }}
             style={{
               display: "flex",
               flexDirection: "column",
@@ -496,7 +499,7 @@ export default function Navbar() {
               ) : null}
 
               <a
-                href="https://discord.gg/pPT7QK2cyv"
+                href="https://discord.gg/KVRCZDwcUx"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="drawer-discord-link"

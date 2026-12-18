@@ -130,6 +130,15 @@ body#app.dark[data-liquid-glass] header .nav:has([data-liquid-tab]) [data-tab-li
 body#app.dark[data-liquid-glass] header [data-liquid-tab] {
   position:absolute;pointer-events:none;left:0;top:50%;height:44px;border-radius:40px;box-sizing:border-box;
 }
+body#app.dark[data-liquid-glass] header .nav [data-liquid-tab]::after {
+  display:block!important;
+  content:"";
+  position:absolute;
+  inset:0;
+  border-radius:inherit;
+  pointer-events:none;
+  background:radial-gradient(ellipse 50% 32% at var(--shine,35%) 0%, #fff1be70, transparent);
+}
 body#app.dark[data-liquid-glass] :is([data-liquid-tab],.syrian-cta,.mobile-tab-switcher__track>span:first-child,.hero-content .hero-rank-badge,.admin-role-pill,.roulette-rank) {
   color:var(--lg-gold)!important;
   background:radial-gradient(ellipse 45% 30% at var(--shine,32%) 0,#ffebb85c,transparent),

@@ -282,14 +282,11 @@ header .nav__actions .nav__cta:hover {
         box-sizing: border-box !important;
         z-index: 999999 !important;
         box-shadow: -10px 0 35px rgba(0, 0, 0, 0.8) !important;
-        visibility: hidden !important; /* <--- KILLS VIGNETTE SHADOW WHEN CLOSED */
-        transform: translateX(100%);
-        transition: transform 0.28s cubic-bezier(0.2, 0.9, 0.3, 1), visibility 0.28s !important;
+        visibility: visible !important;
     }
 
     .mobile-drawer.open {
         visibility: visible !important;
-        transform: translateX(0) !important;
     }
 
     .drawer-header {
