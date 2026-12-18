@@ -167,7 +167,7 @@ async function command(i: ChatInputCommandInteraction) {
     const target = search ? (await getAllSyrianPlayers()).find(p => p.username.toLowerCase() === search) : player;
     if (!target) return i.editReply(search ? 'No player found.' : link);
     const card = embed(target.username).setURL(site + '/leaderboard/' + encodeURIComponent(target.username))
-      .setImage(site + '/api/og/player/' + encodeURIComponent(target.username));
+      .setImage(site + '/api/og/player/' + encodeURIComponent(target.username) + '?v=' + Date.now());
     const completed = wins(await snapshot(), target.id);
     card.setDescription([target.governorate, completed.length + ' completions', ...completed.slice(0, 4).map(l => '#' + l.rank + ' ' + clean(l.name))].filter(Boolean).join('\n'));
     return i.editReply({ embeds: [card] });
