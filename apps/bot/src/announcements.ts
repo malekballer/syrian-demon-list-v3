@@ -44,7 +44,19 @@ export async function publishAnnouncements(guild: Guild) {
     await rename(path + '.tmp', path);
   }
   const recordKey = (item: RecordItem) => JSON.stringify([item.gdLevelId, item.player, item.percent, item.approvedAt]);
-  const changeKey = (item: Change) => JSON.stringify([item.type, item.gdLevelId, item.position, item.previousPosition, item.date]);
+  const normalizeChangeKey = (key: string) => {
+    try {
+      const parts = JSON.parse(key);
+      if (Array.isArray(parts) && typeof parts[4] === 'string') {
+        const timestamp = Date.parse(parts[4]);
+        if (Number.isFinite(timestamp)) parts[4] = new Date(timestamp).toISOString();
+        return JSON.stringify(parts);
+      }
+    } catch { /* Preserve unknown legacy keys. */ }
+    return key;
+  };
+  if (state.changes) state.changes = state.changes.map(normalizeChangeKey);
+  const changeKey = (item: Change) => normalizeChangeKey(JSON.stringify([item.type, item.gdLevelId, item.position, item.previousPosition, item.date]));
   let snapshot: Snapshot | undefined;
   try {
     if (channels[0] || channels[1] || channels[2]) {
@@ -78,7 +90,10 @@ export async function publishAnnouncements(guild: Guild) {
       if (state.changes.includes(key)) continue;
       const previous = item.previousPosition == null ? '' : ` from #${item.previousPosition}`;
       const current = item.position == null ? '' : ` to #${item.position}`;
-      await channels[1].send({ content: `**${item.level}**: ${item.type.replaceAll('_', ' ').toLowerCase()}${previous}${current}`, allowedMentions: { parse: [] } });
+      const description = item.type === 'removed'
+        ? `removed from the list${item.position == null ? '' : ` (previously #${item.position})`}`
+        : `${item.type.replaceAll('_', ' ').toLowerCase()}${previous}${current}`;
+      await channels[1].send({ content: `**${item.level}**: ${description}`, allowedMentions: { parse: [] } });
       state.changes.push(key); await save();
     }
   } catch (error) {
