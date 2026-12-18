@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://malekballer.github.io/syrian-demon-list/"><strong>Open the current list</strong></a>
+  <a href="https://sdl.clowdertech.com/list"><strong>Open the current list</strong></a>
   &nbsp; · &nbsp; <a href="#on-mobile">Mobile</a>
   &nbsp; · &nbsp; <a href="#submit-a-record">Submit a record</a>
   &nbsp; · &nbsp; <a href="#discord">Discord</a>
@@ -23,8 +23,10 @@
 </p>
 
 <p align="center">
-  <strong>133</strong> levels &nbsp; · &nbsp; <strong>211</strong> approved records &nbsp; · &nbsp; <strong>21</strong> ranked players<br>
-  <sub>V3 preview &nbsp; · &nbsp; 15 December 2026</sub>
+  <!-- SDL-PREVIEW-STATS-START -->
+  <strong>133</strong> levels &nbsp; · &nbsp; <strong>211</strong> public approved records &nbsp; · &nbsp; <strong>21</strong> players with public records<br>
+  <sub>Preview updated 15 December 2026</sub>
+  <!-- SDL-PREVIEW-STATS-END -->
 </p>
 
 ## From a level to its first victor

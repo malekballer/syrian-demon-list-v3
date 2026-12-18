@@ -62,4 +62,11 @@ if (previous !== snapshot || process.env.SDL_FORCE_CAPTURE === 'true') {
   await mkdir('data', { recursive: true });
   await writeFile(snapshotPath, snapshot);
   for (const [name, bytes] of captures) await writeFile(`previews-v3/${name}`, bytes);
+  const players = new Set(data.records.map(record => record.player?.trim().toLowerCase()).filter(Boolean));
+  const date = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Damascus', day: 'numeric', month: 'long', year: 'numeric' }).format(new Date());
+  const stats = `<!-- SDL-PREVIEW-STATS-START -->\n  <strong>${data.levels.length}</strong> levels &nbsp; · &nbsp; <strong>${data.records.length}</strong> public approved records &nbsp; · &nbsp; <strong>${players.size}</strong> players with public records<br>\n  <sub>Preview updated ${date}</sub>\n  <!-- SDL-PREVIEW-STATS-END -->`;
+  const readme = await readFile('README.md', 'utf8');
+  const marker = /<!-- SDL-PREVIEW-STATS-START -->[\s\S]*?<!-- SDL-PREVIEW-STATS-END -->/;
+  if (!marker.test(readme)) throw new Error('README preview statistics marker is missing.');
+  await writeFile('README.md', readme.replace(marker, stats));
 }
