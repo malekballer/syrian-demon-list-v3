@@ -15,6 +15,7 @@ export const PERMISSION_KEYS = [
   'manage_changelog',
   'manage_staff',
   'manage_permissions',
+  'manage_bot_settings',
 ] as const;
 
 export type Permission = (typeof PERMISSION_KEYS)[number];

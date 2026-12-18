@@ -14,3 +14,9 @@ The bot checks every 30 minutes and publishes the previous Damascus calendar day
 ## GitHub screenshots and data
 
 The workflow in the public SDL v3 repository uses its own GitHub token and reads the public feed over HTTPS. Set the repository Actions variable `SDL_PUBLIC_URL` to the live v3 origin and run **Refresh SDL data and previews** once. The scheduled job refreshes the snapshot and desktop and mobile list and leaderboard screenshots when the snapshot changes. A manual run captures them even if the data is unchanged.
+
+### Discord announcements
+
+The bot can publish public approved records and list changes, maintain a statistics message and a list-link message, and announce new GitHub commits. An SDL owner or someone granted `manage_bot_settings` can configure the Discord server, channels, public X profile link, completion roles, and staff role counterparts at `/admin/bot`. After the first save, these settings take precedence over environment variables. Before that, the optional `SDL_RECORDS_CHANNEL_ID`, `SDL_CHANGELOG_CHANNEL_ID`, `SDL_STATS_CHANNEL_ID`, `SDL_LINKS_CHANNEL_ID`, and `SDL_WEBSITE_UPDATES_CHANNEL_ID` environment variables can be used. Blank channels are disabled. The bot needs permission to view and send messages, embed links, and read history there. Existing records, changes and commits are seeded silently on first activation; later ones are announced. Website updates use commit subjects, excluding automated snapshot commits and commits marked `[skip ci]`. The persistent `SDL_DATA_DIR` volume stores announcement state; removing it resets the baseline. Statistics count public approved records, not private submissions or pending queue items.
+
+Role sync only manages editable Discord roles with no guild permissions. Changing or removing a mapping does not clean up its former Discord role. The X profile link is public information; X posting still requires the separate authorization and secrets described above.

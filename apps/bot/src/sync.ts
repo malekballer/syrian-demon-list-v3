@@ -5,6 +5,8 @@ import { inGroups } from '../../sdl/src/lib/admin-levels';
 import { findPlayer } from '../../sdl/src/lib/auth-player';
 import { updatePlayer, updateRank } from '../../../scripts/sync-updates.mjs';
 import { governorates } from './governorates';
+import { loadBotConfig } from '../../sdl/src/lib/bot-config';
+import type { BotConfig } from '../../sdl/src/lib/bot-config-fields';
 
 export const milestones = [
   { count: 1, name: 'Extreme Demon Slayer', id: process.env.SDL_SLAYER_ROLE_ID ?? '1582464672957731078' },
@@ -51,7 +53,7 @@ export async function syncRanks(check = false) {
   });
 }
 
-export async function syncMember(member: GuildMember, player: Player, data: Snapshot, check = false) {
+export async function syncMember(member: GuildMember, player: Player, data: Snapshot, check = false, savedConfig?: BotConfig | null, savedRoles?: string[]) {
   const roles = member.roles.cache;
   const regions = new Set(roles.map(role => governorates[role.name.trim().toLowerCase()]).filter(Boolean));
   const patch: Partial<Pick<Player, 'avatar_url' | 'governorate'>> = {};
@@ -64,18 +66,46 @@ export async function syncMember(member: GuildMember, player: Player, data: Snap
     if (error) throw error;
   }
   const count = wins(data, player.id).length;
-  for (const milestone of milestones) {
+  const config = savedConfig === undefined ? await loadBotConfig(member.guild.id) : savedConfig;
+  const configuredMilestones = config ? [
+    { count: 1, name: 'Extreme Demon Slayer', id: config.slayerRole },
+    { count: 15, name: 'Extreme Demon Champion', id: config.championRole },
+  ].filter(item => item.id) : milestones;
+  for (const milestone of configuredMilestones) {
     const role = member.guild.roles.cache.get(milestone.id);
     if (!role?.editable || role.permissions.bitfield !== 0n) throw new Error('Check permissions for ' + milestone.name);
     if (check || (count >= milestone.count) === roles.has(role.id)) continue;
     if (count >= milestone.count) await member.roles.add(role, 'Approved SDL completions');
     else await member.roles.remove(role, 'SDL milestone no longer met');
   }
+  if (config) {
+    let staffRoles = savedRoles;
+    if (!staffRoles) {
+      const { data: membership, error } = await getSupabaseAdmin().from('player_lists').select('staff_roles').eq('list_id', 'syrian').eq('player_id', player.id).maybeSingle();
+      if (error) throw error;
+      staffRoles = membership?.staff_roles || [];
+    }
+    const mappings = [['owner', config.ownerRole], ['admin', config.adminRole], ['helper', config.helperRole], ['trial', config.trialRole], ['dev', config.devRole]];
+    for (const [staffRole, roleId] of mappings) {
+      if (!roleId) continue;
+      const role = member.guild.roles.cache.get(roleId);
+      if (!role?.editable || role.permissions.bitfield !== 0n) throw new Error('Check permissions for mapped staff role ' + staffRole);
+      const shouldHave = (staffRoles || []).includes(staffRole);
+      if (check || shouldHave === roles.has(roleId)) continue;
+      if (shouldHave) await member.roles.add(role, 'SDL staff role sync');
+      else await member.roles.remove(role, 'SDL staff role sync');
+    }
+  }
   return count;
 }
 
 export async function syncGuild(guild: Guild, check = false) {
-  const [players, data] = await Promise.all([getAllSyrianPlayers(), snapshot(), guild.roles.fetch()]);
+  const [players, data, , config, memberships] = await Promise.all([
+    getAllSyrianPlayers(), snapshot(), guild.roles.fetch(), loadBotConfig(guild.id),
+    getSupabaseAdmin().from('player_lists').select('player_id, staff_roles').eq('list_id', 'syrian'),
+  ]);
+  if (memberships.error) throw memberships.error;
+  const staff = new Map((memberships.data || []).map(row => [row.player_id, row.staff_roles as string[]]));
   if (!data.ranked.length) throw new Error('Empty SDL ranking');
   const linkedPlayers = players.filter(player => /^\d{16,22}$/.test(player.discord_id ?? ''));
   let members = 0;
@@ -83,7 +113,7 @@ export async function syncGuild(guild: Guild, check = false) {
   for (const player of linkedPlayers) {
     try {
       const member = await guild.members.fetch({ user: player.discord_id!, force: true });
-      await syncMember(member, player, data, check);
+      await syncMember(member, player, data, check, config, staff.get(player.id) || []);
       members++;
     } catch (error) {
       if ((error as {code?:number}).code !== 10007) failures++;

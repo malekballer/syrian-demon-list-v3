@@ -69,7 +69,7 @@ interface QueueClientProps {
 }
 
 const GOVERNORATES = ["Aleppo", "Damascus", "Daraa", "Deir ez-Zor", "Hama", "Homs", "Idlib", "Latakia", "Quneitra", "Raqqa", "Rif Dimashq", "Suqouriyah", "Tartus", "Hasakah"];
-const PERMISSION_KEYS: Permission[] = ["review_queue", "add_record", "remove_record", "add_level", "edit_level", "move_remove_level", "sync_aredl", "set_governorate", "ban_user", "merge_players", "manage_changelog", "manage_staff", "manage_permissions"];
+const PERMISSION_KEYS: Permission[] = ["review_queue", "add_record", "remove_record", "add_level", "edit_level", "move_remove_level", "sync_aredl", "set_governorate", "ban_user", "merge_players", "manage_changelog", "manage_staff", "manage_permissions", "manage_bot_settings"];
 const MATRIX_ROLES = ["admin", "helper", "trial"] as const;
 
 function has(permissions: string[], permission: Permission) {
@@ -238,6 +238,7 @@ export default function QueueClient(props: QueueClientProps) {
             <div className="admin-role-pill">{staffRoles.length ? staffRoles.join(" · ").toUpperCase() : "STAFF"}</div>
           </div>
           <nav className="admin-workspaces" aria-label="Admin workspaces">
+            {has(permissions, "manage_bot_settings") && <a href="/admin/bot">Bot settings</a>}
             {workspaces.map(item => (
               <button key={item.id} type="button" aria-pressed={activeWorkspace === item.id} onClick={() => setWorkspace(item.id)}>
                 {item.label}

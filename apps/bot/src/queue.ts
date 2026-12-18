@@ -3,11 +3,13 @@ import { existsSync, mkdirSync, readFileSync, renameSync, writeFileSync } from '
 import { join } from 'node:path';
 import { pendingRecords } from '../../sdl/src/lib/records';
 import { tickets, folder } from './requests';
-
-const channelId = process.env.SDL_QUEUE_CHANNEL_ID || '1582465474598412389';
-const file = join(folder, 'queue-' + channelId + '.json');
+import { loadBotConfig } from '../../sdl/src/lib/bot-config';
 
 export async function publishQueue(guild: Guild) {
+  const config = await loadBotConfig(guild.id);
+  const channelId = config ? config.queue : (process.env.SDL_QUEUE_CHANNEL_ID || '1582465474598412389');
+  if (!channelId) return;
+  const file = join(folder, 'queue-' + channelId + '.json');
   const channel = await guild.channels.fetch(channelId, { force: true });
   if (!channel || channel.type !== ChannelType.GuildText || channel.guildId !== guild.id) throw new Error('Queue must be a GD Syria text channel');
   const permissions = channel.permissionsFor(guild.members.me!);

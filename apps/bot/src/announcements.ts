@@ -1,0 +1,102 @@
+import { ChannelType, EmbedBuilder, type Guild, type TextChannel } from 'discord.js';
+import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
+import { join } from 'node:path';
+import { folder } from './requests';
+import { loadBotConfig } from '../../sdl/src/lib/bot-config';
+
+type RecordItem = { gdLevelId: number; level: string; rank: number; player: string; percent: number; approvedAt: string | null };
+type Change = { type: string; level: string; gdLevelId: number | null; position: number | null; previousPosition: number | null; date: string };
+type Snapshot = { version: number; levels: unknown[]; records: RecordItem[]; changes: Change[] };
+type State = { records?: string[]; changes?: string[]; commits?: string[]; linksMessage?: string; statsMessage?: string };
+
+async function destination(guild: Guild, id: string | undefined): Promise<TextChannel | null> {
+  if (!id) return null;
+  const channel = await guild.channels.fetch(id);
+  if (!channel || channel.guildId !== guild.id || channel.type !== ChannelType.GuildText) throw new Error(`Configured announcement channel ${id} is not a server text channel`);
+  return channel;
+}
+
+export async function publishAnnouncements(guild: Guild) {
+  const config = await loadBotConfig(guild.id);
+  const channels = await Promise.all([
+    destination(guild, config ? config.records : process.env.SDL_RECORDS_CHANNEL_ID),
+    destination(guild, config ? config.changelog : process.env.SDL_CHANGELOG_CHANNEL_ID),
+    destination(guild, config ? config.statistics : process.env.SDL_STATS_CHANNEL_ID),
+    destination(guild, config ? config.links : process.env.SDL_LINKS_CHANNEL_ID),
+    destination(guild, config ? config.websiteUpdates : process.env.SDL_WEBSITE_UPDATES_CHANNEL_ID),
+  ]);
+  if (channels.every(channel => !channel)) return;
+  const origin = new URL(process.env.SDL_PUBLIC_URL || 'https://sdl.clowdertech.com');
+  if (origin.protocol !== 'https:' || origin.username || origin.password) throw new Error('SDL_PUBLIC_URL must be an HTTPS origin');
+  const response = await fetch(new URL('/api/public/snapshot', origin), { signal: AbortSignal.timeout(20000) });
+  if (!response.ok) throw new Error(`Snapshot returned HTTP ${response.status}`);
+  const snapshot = await response.json() as Snapshot;
+  if (snapshot.version !== 1 || !Array.isArray(snapshot.records) || !Array.isArray(snapshot.changes) || !Array.isArray(snapshot.levels)) throw new Error('Invalid SDL snapshot');
+  const path = join(folder, 'announcements.json');
+  await mkdir(folder, { recursive: true, mode: 0o700 });
+  let state: State = {};
+  try { state = JSON.parse(await readFile(path, 'utf8')) as State; }
+  catch (error) { if ((error as NodeJS.ErrnoException).code !== 'ENOENT') throw error; }
+  async function save() {
+    await writeFile(path + '.tmp', JSON.stringify(state), { mode: 0o600 });
+    await rename(path + '.tmp', path);
+  }
+  const recordKey = (item: RecordItem) => JSON.stringify([item.gdLevelId, item.player, item.percent, item.approvedAt]);
+  const changeKey = (item: Change) => JSON.stringify([item.type, item.gdLevelId, item.position, item.previousPosition, item.date]);
+  // Seed each feed on first activation; old records must not flood the server.
+  if (channels[0] && !state.records) { state.records = snapshot.records.map(recordKey); await save(); }
+  if (channels[1] && !state.changes) { state.changes = snapshot.changes.map(changeKey); await save(); }
+  if (channels[0] && state.records) for (const item of snapshot.records) {
+    const key = recordKey(item);
+    if (state.records.includes(key)) continue;
+    await channels[0].send({ content: `**${item.player}** achieved **${item.percent}%** on **#${item.rank} ${item.level}**\n${new URL(`/list/${item.gdLevelId}`, origin)}`, allowedMentions: { parse: [] } });
+    state.records.push(key); await save();
+  }
+  if (channels[1] && state.changes) for (const item of [...snapshot.changes].reverse()) {
+    const key = changeKey(item);
+    if (state.changes.includes(key)) continue;
+    const previous = item.previousPosition == null ? '' : ` from #${item.previousPosition}`;
+    const current = item.position == null ? '' : ` to #${item.position}`;
+    await channels[1].send({ content: `**${item.level}**: ${item.type.replaceAll('_', ' ').toLowerCase()}${previous}${current}`, allowedMentions: { parse: [] } });
+    state.changes.push(key); await save();
+  }
+  if (channels[2]) {
+    const embed = new EmbedBuilder().setColor(0xb4a475).setTitle('Syrian Demon List statistics')
+      .addFields({ name: 'Ranked demons', value: String(snapshot.levels.length), inline: true }, { name: 'Public approved records', value: String(snapshot.records.length), inline: true })
+      .setURL(new URL('/list', origin).toString()).setTimestamp();
+    const old = state.statsMessage ? await channels[2].messages.fetch(state.statsMessage).catch(error => {
+      if ((error as { code?: number }).code === 10008) return null;
+      throw error;
+    }) : null;
+    if (old) await old.edit({ embeds: [embed] });
+    else { state.statsMessage = (await channels[2].send({ embeds: [embed] })).id; await save(); }
+  }
+  if (channels[3]) {
+    const xLink = config?.xUrl ? `\n[X profile](${config.xUrl})` : '';
+    const embed = new EmbedBuilder().setColor(0xb4a475).setTitle('Syrian Demon List').setDescription(`[Visit the list](${new URL('/list', origin)})\n[Join the Discord server](https://discord.gg/KVRCZDwcUx)${xLink}`);
+    const old = state.linksMessage ? await channels[3].messages.fetch(state.linksMessage).catch(error => {
+      if ((error as { code?: number }).code === 10008) return null;
+      throw error;
+    }) : null;
+    if (old) await old.edit({ embeds: [embed] });
+    else { state.linksMessage = (await channels[3].send({ embeds: [embed] })).id; await save(); }
+  }
+  if (channels[4]) {
+    const releasesResponse = await fetch('https://api.github.com/repos/malekballer/syrian-demon-list-v3/commits?per_page=30', {
+      headers: { 'User-Agent': 'SDL-Discord-Bot', Accept: 'application/vnd.github+json' }, signal: AbortSignal.timeout(20000),
+    });
+    if (!releasesResponse.ok) throw new Error(`GitHub commits returned HTTP ${releasesResponse.status}`);
+    const releases = await releasesResponse.json() as { sha: string; html_url: string; commit: { message: string } }[];
+    if (!Array.isArray(releases)) throw new Error('Invalid GitHub commits response');
+    if (!state.commits) { state.commits = releases.map(release => release.sha); await save(); }
+    for (const release of [...releases].reverse()) {
+      if (state.commits.includes(release.sha)) continue;
+      const subject = release.commit.message.split('\n')[0];
+      if (/refresh sdl data and previews|\[skip ci\]/i.test(subject)) { state.commits.push(release.sha); await save(); continue; }
+      const embed = new EmbedBuilder().setColor(0xb4a475).setTitle('Website update')
+        .setURL(release.html_url).setDescription(subject.slice(0, 1000));
+      await channels[4].send({ embeds: [embed], allowedMentions: { parse: [] } });
+      state.commits.push(release.sha); await save();
+    }
+  }
+}
