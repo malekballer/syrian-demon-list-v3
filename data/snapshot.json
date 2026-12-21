@@ -15,7 +15,7 @@
       "rank": 2,
       "aredlRank": 118,
       "minimumPercent": 52,
-      "points": 335.029
+      "points": 335.245
     },
     {
       "gdLevelId": 65588448,
@@ -23,7 +23,7 @@
       "rank": 3,
       "aredlRank": 157,
       "minimumPercent": 60,
-      "points": 320.698
+      "points": 321.111
     },
     {
       "gdLevelId": 88611404,
@@ -31,7 +31,7 @@
       "rank": 4,
       "aredlRank": 164,
       "minimumPercent": 57,
-      "points": 306.981
+      "points": 307.573
     },
     {
       "gdLevelId": 110913375,
@@ -39,7 +39,7 @@
       "rank": 5,
       "aredlRank": 180,
       "minimumPercent": 57,
-      "points": 293.85
+      "points": 294.607
     },
     {
       "gdLevelId": 130183035,
@@ -47,7 +47,7 @@
       "rank": 6,
       "aredlRank": 181,
       "minimumPercent": 100,
-      "points": 281.281
+      "points": 282.186
     },
     {
       "gdLevelId": 54953085,
@@ -55,7 +55,7 @@
       "rank": 7,
       "aredlRank": 195,
       "minimumPercent": 68,
-      "points": 269.249
+      "points": 270.29
     },
     {
       "gdLevelId": 57600307,
@@ -63,7 +63,7 @@
       "rank": 8,
       "aredlRank": 214,
       "minimumPercent": 52,
-      "points": 257.732
+      "points": 258.895
     },
     {
       "gdLevelId": 71912451,
@@ -71,7 +71,7 @@
       "rank": 9,
       "aredlRank": 223,
       "minimumPercent": 57,
-      "points": 246.708
+      "points": 247.98
     },
     {
       "gdLevelId": 82172844,
@@ -79,7 +79,7 @@
       "rank": 10,
       "aredlRank": 229,
       "minimumPercent": 100,
-      "points": 236.155
+      "points": 237.526
     },
     {
       "gdLevelId": 42584142,
@@ -87,7 +87,7 @@
       "rank": 11,
       "aredlRank": 269,
       "minimumPercent": 61,
-      "points": 226.054
+      "points": 227.512
     },
     {
       "gdLevelId": 80966089,
@@ -95,7 +95,7 @@
       "rank": 12,
       "aredlRank": 277,
       "minimumPercent": 63,
-      "points": 216.385
+      "points": 217.92
     },
     {
       "gdLevelId": 68353244,
@@ -103,7 +103,7 @@
       "rank": 13,
       "aredlRank": 281,
       "minimumPercent": 57,
-      "points": 207.129
+      "points": 208.733
     },
     {
       "gdLevelId": 79918576,
@@ -111,7 +111,7 @@
       "rank": 14,
       "aredlRank": 286,
       "minimumPercent": 59,
-      "points": 198.269
+      "points": 199.933
     },
     {
       "gdLevelId": 46763581,
@@ -119,428 +119,436 @@
       "rank": 15,
       "aredlRank": 309,
       "minimumPercent": 56,
-      "points": 189.788
+      "points": 191.504
+    },
+    {
+      "gdLevelId": 122636906,
+      "name": "End of the Universe",
+      "rank": 16,
+      "aredlRank": 311,
+      "minimumPercent": 100,
+      "points": 183.431
     },
     {
       "gdLevelId": 54615662,
       "name": "The Yandere",
-      "rank": 16,
+      "rank": 17,
       "aredlRank": 326,
       "minimumPercent": 54,
-      "points": 181.67
+      "points": 175.698
     },
     {
       "gdLevelId": 59209010,
       "name": "Spectrum Cyclone",
-      "rank": 17,
+      "rank": 18,
       "aredlRank": 335,
       "minimumPercent": 55,
-      "points": 173.9
+      "points": 168.29
     },
     {
       "gdLevelId": 64658786,
       "name": "Wasureta",
-      "rank": 18,
+      "rank": 19,
       "aredlRank": 380,
       "minimumPercent": 57,
-      "points": 166.461
+      "points": 161.196
     },
     {
       "gdLevelId": 77255632,
       "name": "Sink (Awedsy)",
-      "rank": 19,
+      "rank": 20,
       "aredlRank": 388,
       "minimumPercent": 57,
-      "points": 159.341
+      "points": 154.4
     },
     {
       "gdLevelId": 91071815,
       "name": "Golden Flare",
-      "rank": 20,
+      "rank": 21,
       "aredlRank": 401,
       "minimumPercent": 59,
-      "points": 152.525
+      "points": 147.891
     },
     {
       "gdLevelId": 26681070,
       "name": "Sonic Wave",
-      "rank": 21,
+      "rank": 22,
       "aredlRank": 403,
       "minimumPercent": 54,
-      "points": 146.001
+      "points": 141.656
     },
     {
       "gdLevelId": 71216292,
       "name": "Kuzureta",
-      "rank": 22,
+      "rank": 23,
       "aredlRank": 416,
       "minimumPercent": 58,
-      "points": 139.756
+      "points": 135.684
     },
     {
       "gdLevelId": 68414488,
       "name": "Molten Core",
-      "rank": 23,
+      "rank": 24,
       "aredlRank": 434,
       "minimumPercent": 62,
-      "points": 133.778
+      "points": 129.963
     },
     {
       "gdLevelId": 69871779,
       "name": "Friday Vortex",
-      "rank": 24,
+      "rank": 25,
       "aredlRank": 435,
       "minimumPercent": 100,
-      "points": 128.056
+      "points": 124.484
     },
     {
       "gdLevelId": 77310650,
       "name": "Goner",
-      "rank": 25,
+      "rank": 26,
       "aredlRank": 436,
       "minimumPercent": 100,
-      "points": 122.578
+      "points": 119.236
     },
     {
       "gdLevelId": 63858842,
       "name": "Thunderzone",
-      "rank": 26,
+      "rank": 27,
       "aredlRank": 441,
       "minimumPercent": 100,
-      "points": 117.335
+      "points": 114.209
     },
     {
       "gdLevelId": 44022701,
       "name": "Titan Complex",
-      "rank": 27,
+      "rank": 28,
       "aredlRank": 442,
       "minimumPercent": 100,
-      "points": 112.316
+      "points": 109.395
     },
     {
       "gdLevelId": 62817170,
       "name": "Lucid Chaos",
-      "rank": 28,
+      "rank": 29,
       "aredlRank": 475,
       "minimumPercent": 100,
-      "points": 107.512
+      "points": 104.783
     },
     {
       "gdLevelId": 89876243,
       "name": "FIREPOWER (Sillow)",
-      "rank": 29,
+      "rank": 30,
       "aredlRank": 502,
       "minimumPercent": 100,
-      "points": 102.913
+      "points": 100.365
     },
     {
       "gdLevelId": 134430850,
       "name": "GREFG",
-      "rank": 30,
+      "rank": 31,
       "aredlRank": 532,
       "minimumPercent": 100,
-      "points": 98.511
+      "points": 96.134
     },
     {
       "gdLevelId": 38754426,
       "name": "Killbot",
-      "rank": 31,
+      "rank": 32,
       "aredlRank": 543,
       "minimumPercent": 100,
-      "points": 94.298
+      "points": 92.081
     },
     {
       "gdLevelId": 45094581,
       "name": "Delta Interface",
-      "rank": 32,
+      "rank": 33,
       "aredlRank": 547,
       "minimumPercent": 100,
-      "points": 90.264
+      "points": 88.199
     },
     {
       "gdLevelId": 27122654,
       "name": "Artificial Ascent",
-      "rank": 33,
+      "rank": 34,
       "aredlRank": 553,
       "minimumPercent": 100,
-      "points": 86.403
+      "points": 84.481
     },
     {
       "gdLevelId": 131768174,
       "name": "I Cry",
-      "rank": 34,
+      "rank": 35,
       "aredlRank": 562,
       "minimumPercent": 100,
-      "points": 82.707
+      "points": 80.919
     },
     {
       "gdLevelId": 95255152,
       "name": "Bete Noire",
-      "rank": 35,
+      "rank": 36,
       "aredlRank": 568,
       "minimumPercent": 100,
-      "points": 79.17
+      "points": 77.508
     },
     {
       "gdLevelId": 79006927,
       "name": "Black Flag",
-      "rank": 36,
+      "rank": 37,
       "aredlRank": 584,
       "minimumPercent": 100,
-      "points": 75.783
+      "points": 74.24
     },
     {
       "gdLevelId": 34057654,
       "name": "Black Blizzard",
-      "rank": 37,
+      "rank": 38,
       "aredlRank": 598,
       "minimumPercent": 100,
-      "points": 72.542
+      "points": 71.11
     },
     {
       "gdLevelId": 30380566,
       "name": "Bausha Vortex",
-      "rank": 38,
+      "rank": 39,
       "aredlRank": 626,
       "minimumPercent": 100,
-      "points": 69.439
+      "points": 68.112
     },
     {
       "gdLevelId": 55385816,
       "name": "Balengu Vortex",
-      "rank": 39,
+      "rank": 40,
       "aredlRank": 628,
       "minimumPercent": 100,
-      "points": 66.469
+      "points": 65.241
     },
     {
       "gdLevelId": 51791710,
       "name": "Auditory Breaker",
-      "rank": 40,
+      "rank": 41,
       "aredlRank": 668,
       "minimumPercent": 100,
-      "points": 63.625
+      "points": 62.49
     },
     {
       "gdLevelId": 56827411,
       "name": "Ziroikapi",
-      "rank": 41,
+      "rank": 42,
       "aredlRank": 671,
       "minimumPercent": 100,
-      "points": 60.904
+      "points": 59.856
     },
     {
       "gdLevelId": 61531210,
       "name": "Hyper Paradox",
-      "rank": 42,
+      "rank": 43,
       "aredlRank": 679,
       "minimumPercent": 100,
-      "points": 58.299
+      "points": 57.332
     },
     {
       "gdLevelId": 70187443,
       "name": "CHROMA II",
-      "rank": 43,
+      "rank": 44,
       "aredlRank": 681,
       "minimumPercent": 100,
-      "points": 55.805
+      "points": 54.915
     },
     {
       "gdLevelId": 94410319,
       "name": "Ouroboros Startpos 2",
-      "rank": 44,
+      "rank": 45,
       "aredlRank": 682,
       "minimumPercent": 100,
-      "points": 53.418
+      "points": 52.6
     },
     {
       "gdLevelId": 38765979,
       "name": "Mujigae",
-      "rank": 45,
+      "rank": 46,
       "aredlRank": 702,
       "minimumPercent": 100,
-      "points": 51.133
+      "points": 50.383
     },
     {
       "gdLevelId": 91509581,
       "name": "Dusker Processing",
-      "rank": 46,
+      "rank": 47,
       "aredlRank": 720,
       "minimumPercent": 100,
-      "points": 48.946
+      "points": 48.259
     },
     {
       "gdLevelId": 26133601,
       "name": "Athanatos",
-      "rank": 47,
+      "rank": 48,
       "aredlRank": 731,
       "minimumPercent": 100,
-      "points": 46.852
+      "points": 46.224
     },
     {
       "gdLevelId": 36886759,
       "name": "Poltergeist Reborn",
-      "rank": 48,
+      "rank": 49,
       "aredlRank": 787,
       "minimumPercent": 100,
-      "points": 44.848
+      "points": 44.275
     },
     {
       "gdLevelId": 60289382,
       "name": "Falcon16",
-      "rank": 49,
+      "rank": 50,
       "aredlRank": 788,
       "minimumPercent": 100,
-      "points": 42.93
+      "points": 42.409
     },
     {
       "gdLevelId": 35448603,
       "name": "Blade of Justice",
-      "rank": 50,
+      "rank": 51,
       "aredlRank": 790,
       "minimumPercent": 100,
-      "points": 41.094
+      "points": 40.621
     },
     {
       "gdLevelId": 74028410,
       "name": "EXPLICIT",
-      "rank": 51,
+      "rank": 52,
       "aredlRank": 809,
       "minimumPercent": 100,
-      "points": 39.336
+      "points": 38.908
     },
     {
       "gdLevelId": 23262780,
       "name": "Sakupen Hell",
-      "rank": 52,
+      "rank": 53,
       "aredlRank": 812,
       "minimumPercent": 100,
-      "points": 37.653
+      "points": 37.268
     },
     {
       "gdLevelId": 61132346,
       "name": "Hateful Reflection",
-      "rank": 53,
+      "rank": 54,
       "aredlRank": 830,
       "minimumPercent": 100,
-      "points": 36.043
+      "points": 35.697
     },
     {
       "gdLevelId": 62592746,
       "name": "Tenth Circle",
-      "rank": 54,
+      "rank": 55,
       "aredlRank": 833,
       "minimumPercent": 100,
-      "points": 34.501
+      "points": 34.192
     },
     {
       "gdLevelId": 94772024,
       "name": "Astrophobia",
-      "rank": 55,
+      "rank": 56,
       "aredlRank": 858,
       "minimumPercent": 100,
-      "points": 33.025
+      "points": 32.75
     },
     {
       "gdLevelId": 68848817,
       "name": "moment",
-      "rank": 56,
+      "rank": 57,
       "aredlRank": 880,
       "minimumPercent": 100,
-      "points": 31.613
+      "points": 31.37
     },
     {
       "gdLevelId": 59533451,
       "name": "Azurite (royen)",
-      "rank": 57,
+      "rank": 58,
       "aredlRank": 881,
       "minimumPercent": 100,
-      "points": 30.26
+      "points": 30.047
     },
     {
       "gdLevelId": 77008332,
       "name": "gravity",
-      "rank": 58,
+      "rank": 59,
       "aredlRank": 886,
       "minimumPercent": 100,
-      "points": 28.966
+      "points": 28.78
     },
     {
       "gdLevelId": 10565740,
       "name": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "aredlRank": 887,
       "minimumPercent": 34,
-      "points": 27.727
+      "points": 27.567
     },
     {
       "gdLevelId": 48175126,
       "name": "Idols",
-      "rank": 60,
+      "rank": 61,
       "aredlRank": 892,
       "minimumPercent": 100,
-      "points": 26.541
+      "points": 26.405
     },
     {
       "gdLevelId": 8147005,
       "name": "Down Bass",
-      "rank": 61,
+      "rank": 62,
       "aredlRank": 908,
       "minimumPercent": 100,
-      "points": 25.406
+      "points": 25.292
     },
     {
       "gdLevelId": 144540926,
       "name": "Putrefaction",
-      "rank": 62,
+      "rank": 63,
       "aredlRank": 914,
       "minimumPercent": 100,
-      "points": 24.319
+      "points": 24.225
     },
     {
       "gdLevelId": 59899374,
       "name": "Prismatic Haze",
-      "rank": 63,
+      "rank": 64,
       "aredlRank": 921,
       "minimumPercent": 100,
-      "points": 23.279
+      "points": 23.204
     },
     {
       "gdLevelId": 91739197,
       "name": "Heavens Door",
-      "rank": 64,
+      "rank": 65,
       "aredlRank": 926,
       "minimumPercent": 100,
-      "points": 22.283
+      "points": 22.226
     },
     {
       "gdLevelId": 17711004,
       "name": "Conical Depression",
-      "rank": 65,
+      "rank": 66,
       "aredlRank": 938,
       "minimumPercent": 100,
-      "points": 21.33
+      "points": 21.289
     },
     {
       "gdLevelId": 116401475,
       "name": "Galaxy Gas",
-      "rank": 66,
+      "rank": 67,
       "aredlRank": 1049,
       "minimumPercent": 100,
-      "points": 20.418
+      "points": 20.391
     },
     {
       "gdLevelId": 62551239,
       "name": "Sigma Interface",
-      "rank": 67,
+      "rank": 68,
       "aredlRank": 1050,
       "minimumPercent": 100,
-      "points": 19.544
+      "points": 19.532
     },
     {
       "gdLevelId": 25610878,
       "name": "aftermath",
-      "rank": 68,
+      "rank": 69,
       "aredlRank": 1051,
       "minimumPercent": 100,
       "points": 18.708
@@ -548,535 +556,543 @@
     {
       "gdLevelId": 84766628,
       "name": "Cat Planet",
-      "rank": 69,
+      "rank": 70,
       "aredlRank": 1066,
       "minimumPercent": 100,
-      "points": 17.908
+      "points": 17.92
     },
     {
       "gdLevelId": 84829178,
       "name": "Manic Machine",
-      "rank": 70,
+      "rank": 71,
       "aredlRank": 1085,
       "minimumPercent": 100,
-      "points": 17.142
+      "points": 17.164
     },
     {
       "gdLevelId": 62556400,
       "name": "Codependence (2P)",
-      "rank": 71,
+      "rank": 72,
       "aredlRank": 1090,
       "minimumPercent": 100,
-      "points": 16.409
+      "points": 16.44
     },
     {
       "gdLevelId": 96846935,
       "name": "Redemption Arc",
-      "rank": 72,
+      "rank": 73,
       "aredlRank": 1103,
       "minimumPercent": 100,
-      "points": 15.707
+      "points": 15.747
     },
     {
       "gdLevelId": 65982725,
       "name": "Torsion",
-      "rank": 73,
+      "rank": 74,
       "aredlRank": 1104,
       "minimumPercent": 100,
-      "points": 15.035
+      "points": 15.083
     },
     {
       "gdLevelId": 20321297,
       "name": "Heartbeat (KrmaL)",
-      "rank": 74,
+      "rank": 75,
       "aredlRank": 1133,
       "minimumPercent": 100,
-      "points": 14.392
+      "points": 14.448
     },
     {
       "gdLevelId": 72414148,
       "name": "Warning",
-      "rank": 75,
+      "rank": 76,
       "aredlRank": 1146,
       "minimumPercent": 100,
-      "points": 13.776
+      "points": 13.839
     },
     {
       "gdLevelId": 91795562,
       "name": "Out of Chaos",
-      "rank": 76,
+      "rank": 77,
       "aredlRank": 1157,
       "minimumPercent": 100,
-      "points": 13.187
+      "points": 13.255
     },
     {
       "gdLevelId": 78374157,
       "name": "1330X",
-      "rank": 77,
+      "rank": 78,
       "aredlRank": 1189,
       "minimumPercent": 100,
-      "points": 12.623
+      "points": 12.696
     },
     {
       "gdLevelId": 96383314,
       "name": "Hopping Over Puddles",
-      "rank": 78,
+      "rank": 79,
       "aredlRank": 1193,
       "minimumPercent": 100,
-      "points": 12.083
+      "points": 12.161
     },
     {
       "gdLevelId": 110335946,
       "name": "NEKOTINE",
-      "rank": 79,
+      "rank": 80,
       "aredlRank": 1216,
       "minimumPercent": 100,
-      "points": 11.566
+      "points": 11.648
     },
     {
       "gdLevelId": 95757926,
       "name": "Cupid",
-      "rank": 80,
+      "rank": 81,
       "aredlRank": 1217,
       "minimumPercent": 100,
-      "points": 11.072
+      "points": 11.157
     },
     {
       "gdLevelId": 132904827,
       "name": "convulsing light",
-      "rank": 81,
+      "rank": 82,
       "aredlRank": 1227,
       "minimumPercent": 100,
-      "points": 10.598
+      "points": 10.687
     },
     {
       "gdLevelId": 89156629,
       "name": "loop",
-      "rank": 82,
+      "rank": 83,
       "aredlRank": 1233,
       "minimumPercent": 100,
-      "points": 10.145
+      "points": 10.236
     },
     {
       "gdLevelId": 136107495,
       "name": "Bisharp Minor",
-      "rank": 83,
+      "rank": 84,
       "aredlRank": 1241,
       "minimumPercent": 100,
-      "points": 9.711
+      "points": 9.805
     },
     {
       "gdLevelId": 88853479,
       "name": "cerebral hemorrhage",
-      "rank": 84,
+      "rank": 85,
       "aredlRank": 1246,
       "minimumPercent": 100,
-      "points": 9.295
+      "points": 9.391
     },
     {
       "gdLevelId": 92299438,
       "name": "Tuapeka",
-      "rank": 85,
+      "rank": 86,
       "aredlRank": 1257,
       "minimumPercent": 100,
-      "points": 8.898
+      "points": 8.996
     },
     {
       "gdLevelId": 18697406,
       "name": "Retention",
-      "rank": 86,
+      "rank": 87,
       "aredlRank": 1271,
       "minimumPercent": 100,
-      "points": 8.517
+      "points": 8.616
     },
     {
       "gdLevelId": 119133802,
       "name": "In Circles",
-      "rank": 87,
+      "rank": 88,
       "aredlRank": 1284,
       "minimumPercent": 100,
-      "points": 8.153
+      "points": 8.253
     },
     {
       "gdLevelId": 95263403,
       "name": "SMASH",
-      "rank": 88,
+      "rank": 89,
       "aredlRank": 1285,
       "minimumPercent": 100,
-      "points": 7.804
+      "points": 7.905
     },
     {
       "gdLevelId": 128765333,
       "name": "EXTREME MEMORY MIX",
-      "rank": 89,
+      "rank": 90,
       "aredlRank": 1289,
       "minimumPercent": 100,
-      "points": 7.47
+      "points": 7.572
     },
     {
       "gdLevelId": 69108628,
       "name": "Broken Signal",
-      "rank": 90,
+      "rank": 91,
       "aredlRank": 1317,
       "minimumPercent": 100,
-      "points": 7.151
+      "points": 7.253
     },
     {
       "gdLevelId": 63433024,
       "name": "reverence",
-      "rank": 91,
+      "rank": 92,
       "aredlRank": 1323,
       "minimumPercent": 100,
-      "points": 6.845
+      "points": 6.947
     },
     {
       "gdLevelId": 65561437,
       "name": "Napalm",
-      "rank": 92,
+      "rank": 93,
       "aredlRank": 1328,
       "minimumPercent": 100,
-      "points": 6.552
+      "points": 6.654
     },
     {
       "gdLevelId": 58023558,
       "name": "Our Fountain",
-      "rank": 93,
+      "rank": 94,
       "aredlRank": 1336,
       "minimumPercent": 100,
-      "points": 6.272
+      "points": 6.373
     },
     {
       "gdLevelId": 63862905,
       "name": "Ballistic Funk",
-      "rank": 94,
+      "rank": 95,
       "aredlRank": 1346,
       "minimumPercent": 100,
-      "points": 6.004
+      "points": 6.105
     },
     {
       "gdLevelId": 95228237,
       "name": "ZOOOOOOOOOOOOOOOOOOM",
-      "rank": 95,
+      "rank": 96,
       "aredlRank": 1352,
       "minimumPercent": 100,
-      "points": 5.747
+      "points": 5.847
+    },
+    {
+      "gdLevelId": 20077821,
+      "name": "Red World Rebirth",
+      "rank": 97,
+      "aredlRank": 1357,
+      "minimumPercent": 100,
+      "points": 5.601
     },
     {
       "gdLevelId": 25241513,
       "name": "Breakout (Surv)",
-      "rank": 96,
+      "rank": 98,
       "aredlRank": 1372,
       "minimumPercent": 100,
-      "points": 5.501
+      "points": 5.365
     },
     {
       "gdLevelId": 83658556,
       "name": "Party Rock Anthem",
-      "rank": 97,
+      "rank": 99,
       "aredlRank": 1380,
       "minimumPercent": 100,
-      "points": 5.266
+      "points": 5.139
     },
     {
       "gdLevelId": 77114615,
       "name": "doradura",
-      "rank": 98,
+      "rank": 100,
       "aredlRank": 1382,
       "minimumPercent": 100,
-      "points": 5.04
+      "points": 4.922
     },
     {
       "gdLevelId": 107641215,
       "name": "Project alter",
-      "rank": 99,
+      "rank": 101,
       "aredlRank": 1383,
       "minimumPercent": 100,
-      "points": 4.825
+      "points": 4.714
     },
     {
       "gdLevelId": 69491632,
       "name": "Crowd Control",
-      "rank": 100,
+      "rank": 102,
       "aredlRank": 1390,
       "minimumPercent": 100,
-      "points": 4.618
+      "points": 4.516
     },
     {
       "gdLevelId": 84325817,
       "name": "TROLLMACHINE",
-      "rank": 101,
+      "rank": 103,
       "aredlRank": 1408,
       "minimumPercent": 100,
-      "points": 4.421
+      "points": 4.325
     },
     {
       "gdLevelId": 20761188,
       "name": "Allegiance",
-      "rank": 102,
+      "rank": 104,
       "aredlRank": 1435,
       "minimumPercent": 100,
-      "points": 4.232
+      "points": 4.143
     },
     {
       "gdLevelId": 92782493,
       "name": "BLACKLIGHTS",
-      "rank": 103,
+      "rank": 105,
       "aredlRank": 1437,
       "minimumPercent": 100,
-      "points": 4.051
+      "points": 3.968
     },
     {
       "gdLevelId": 30219145,
       "name": "HyperSonic",
-      "rank": 104,
+      "rank": 106,
       "aredlRank": 1447,
       "minimumPercent": 100,
-      "points": 3.878
+      "points": 3.801
     },
     {
       "gdLevelId": 66851981,
       "name": "Redemption",
-      "rank": 105,
+      "rank": 107,
       "aredlRank": 1478,
       "minimumPercent": 100,
-      "points": 3.712
+      "points": 3.641
     },
     {
       "gdLevelId": 21280210,
       "name": "The Flawless",
-      "rank": 106,
+      "rank": 108,
       "aredlRank": 1480,
       "minimumPercent": 100,
-      "points": 3.553
+      "points": 3.487
     },
     {
       "gdLevelId": 71728635,
       "name": "Helios",
-      "rank": 107,
+      "rank": 109,
       "aredlRank": 1494,
       "minimumPercent": 100,
-      "points": 3.401
+      "points": 3.34
     },
     {
       "gdLevelId": 14977845,
       "name": "Uprise",
-      "rank": 108,
+      "rank": 110,
       "aredlRank": 1505,
       "minimumPercent": 100,
-      "points": 3.255
+      "points": 3.199
     },
     {
       "gdLevelId": 78687216,
       "name": "Disruption",
-      "rank": 109,
+      "rank": 111,
       "aredlRank": 1507,
       "minimumPercent": 100,
-      "points": 3.116
+      "points": 3.065
     },
     {
       "gdLevelId": 146066774,
       "name": "Tung Tung Sahurcles",
-      "rank": 110,
+      "rank": 112,
       "aredlRank": 1512,
       "minimumPercent": 100,
-      "points": 2.983
+      "points": 2.935
     },
     {
       "gdLevelId": 69010770,
       "name": "Dark Odyssey",
-      "rank": 111,
+      "rank": 113,
       "aredlRank": 1513,
       "minimumPercent": 100,
-      "points": 2.855
+      "points": 2.812
     },
     {
       "gdLevelId": 112515547,
       "name": "Bangarang",
-      "rank": 112,
+      "rank": 114,
       "aredlRank": 1522,
       "minimumPercent": 100,
-      "points": 2.733
+      "points": 2.693
     },
     {
       "gdLevelId": 79807331,
       "name": "Cerebral Torment",
-      "rank": 113,
+      "rank": 115,
       "aredlRank": 1527,
       "minimumPercent": 100,
-      "points": 2.616
+      "points": 2.58
     },
     {
       "gdLevelId": 63775846,
       "name": "Forbidden Isle",
-      "rank": 114,
+      "rank": 116,
       "aredlRank": 1546,
       "minimumPercent": 100,
-      "points": 2.504
+      "points": 2.471
     },
     {
       "gdLevelId": 96002712,
       "name": "Nove Cerchi",
-      "rank": 115,
+      "rank": 117,
       "aredlRank": 1551,
       "minimumPercent": 100,
-      "points": 2.397
+      "points": 2.367
     },
     {
       "gdLevelId": 133401995,
       "name": "OVERDRIVE (smango23)",
-      "rank": 116,
+      "rank": 118,
       "aredlRank": 1552,
       "minimumPercent": 100,
-      "points": 2.295
+      "points": 2.267
     },
     {
       "gdLevelId": 129550139,
       "name": "CONVOLVER",
-      "rank": 117,
+      "rank": 119,
       "aredlRank": 1568,
       "minimumPercent": 100,
-      "points": 2.197
+      "points": 2.171
     },
     {
       "gdLevelId": 3979721,
       "name": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "aredlRank": 1571,
       "minimumPercent": 100,
-      "points": 2.103
+      "points": 2.08
     },
     {
       "gdLevelId": 57208977,
       "name": "Alcatraz",
-      "rank": 119,
+      "rank": 121,
       "aredlRank": 1598,
       "minimumPercent": 100,
-      "points": 2.013
+      "points": 1.992
     },
     {
       "gdLevelId": 62214792,
       "name": "Azurite (Sillow)",
-      "rank": 120,
+      "rank": 122,
       "aredlRank": 1609,
       "minimumPercent": 100,
-      "points": 1.927
+      "points": 1.908
     },
     {
       "gdLevelId": 132458573,
       "name": "No Survivors",
-      "rank": 121,
+      "rank": 123,
       "aredlRank": 1621,
       "minimumPercent": 100,
-      "points": 1.844
+      "points": 1.828
     },
     {
       "gdLevelId": 84354027,
       "name": "Decay",
-      "rank": 122,
+      "rank": 124,
       "aredlRank": 1623,
       "minimumPercent": 100,
-      "points": 1.765
+      "points": 1.751
     },
     {
       "gdLevelId": 93549959,
       "name": "Mystic Bounds",
-      "rank": 123,
+      "rank": 125,
       "aredlRank": 1629,
       "minimumPercent": 100,
-      "points": 1.69
+      "points": 1.677
     },
     {
       "gdLevelId": 95764848,
       "name": "Mizureta",
-      "rank": 124,
+      "rank": 126,
       "aredlRank": 1630,
       "minimumPercent": 100,
-      "points": 1.617
+      "points": 1.606
     },
     {
       "gdLevelId": 87425029,
       "name": "niwa",
-      "rank": 125,
+      "rank": 127,
       "aredlRank": 1635,
       "minimumPercent": 100,
-      "points": 1.548
+      "points": 1.538
     },
     {
       "gdLevelId": 119259720,
       "name": "Without U",
-      "rank": 126,
+      "rank": 128,
       "aredlRank": 1636,
       "minimumPercent": 100,
-      "points": 1.482
+      "points": 1.474
     },
     {
       "gdLevelId": 138356396,
       "name": "BRUTAL",
-      "rank": 127,
+      "rank": 129,
       "aredlRank": 1651,
       "minimumPercent": 100,
-      "points": 1.419
+      "points": 1.411
     },
     {
       "gdLevelId": 76196489,
       "name": "troll level",
-      "rank": 128,
+      "rank": 130,
       "aredlRank": 1654,
       "minimumPercent": 100,
-      "points": 1.358
+      "points": 1.352
     },
     {
       "gdLevelId": 81148582,
       "name": "Sweater Weather",
-      "rank": 129,
+      "rank": 131,
       "aredlRank": 1667,
       "minimumPercent": 100,
-      "points": 1.3
+      "points": 1.295
     },
     {
       "gdLevelId": 123912413,
       "name": "Squeak",
-      "rank": 130,
+      "rank": 132,
       "aredlRank": 1668,
       "minimumPercent": 100,
-      "points": 1.244
+      "points": 1.24
     },
     {
       "gdLevelId": 61079355,
       "name": "Acu",
-      "rank": 131,
+      "rank": 133,
       "aredlRank": 1669,
       "minimumPercent": 100,
-      "points": 1.191
+      "points": 1.188
     },
     {
       "gdLevelId": 114933189,
       "name": "Through The Decay",
-      "rank": 132,
+      "rank": 134,
       "aredlRank": 1671,
       "minimumPercent": 100,
-      "points": 1.14
+      "points": 1.138
     },
     {
       "gdLevelId": 60197839,
       "name": "Precipitance",
-      "rank": 133,
+      "rank": 135,
       "aredlRank": 1672,
       "minimumPercent": 100,
-      "points": 1.091
+      "points": 1.09
     },
     {
       "gdLevelId": 146399247,
       "name": "rauchkammer",
-      "rank": 134,
+      "rank": 136,
       "aredlRank": 1674,
       "minimumPercent": 100,
-      "points": 1.045
+      "points": 1.044
     },
     {
       "gdLevelId": 144845980,
       "name": "DOUBLE DYNAMO (2P)",
-      "rank": 135,
+      "rank": 137,
       "aredlRank": 1676,
       "minimumPercent": 100,
       "points": 1
@@ -1088,7 +1104,7 @@
       "videoUrl": "https://youtu.be/pJVWzXwOw88?si=PNTBvy5TR6YRJGXG",
       "gdLevelId": 132904827,
       "level": "convulsing light",
-      "rank": 81,
+      "rank": 82,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1098,7 +1114,7 @@
       "videoUrl": "https://youtu.be/_y1THDxqSWg",
       "gdLevelId": 62214792,
       "level": "Azurite (Sillow)",
-      "rank": 120,
+      "rank": 122,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1108,7 +1124,7 @@
       "videoUrl": "https://youtu.be/triCSF4G5Lg?is=cPNtj-QdOK-M4PpT",
       "gdLevelId": 76196489,
       "level": "troll level",
-      "rank": 128,
+      "rank": 130,
       "player": "glitchinggd",
       "percent": 100,
       "approvedAt": null
@@ -1118,7 +1134,7 @@
       "videoUrl": "https://youtu.be/tNIHx9uAOBo?si=7NNN2Y2ZbKLEMys3",
       "gdLevelId": 68848817,
       "level": "moment",
-      "rank": 56,
+      "rank": 57,
       "player": "HMDAS",
       "percent": 100,
       "approvedAt": null
@@ -1128,7 +1144,7 @@
       "videoUrl": "https://youtu.be/VBlJcOx-PUU?si=DEc6_9b1qAVPYOTF",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "glitchinggd",
       "percent": 100,
       "approvedAt": null
@@ -1138,7 +1154,7 @@
       "videoUrl": "https://youtu.be/ibEF9kGxyvE?si=0qypdJgusXl9EihD",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "habibiii130",
       "percent": 100,
       "approvedAt": null
@@ -1148,7 +1164,7 @@
       "videoUrl": "https://youtu.be/QfcFqkj3wnI?si=zTdD0dabQCp7cTn0",
       "gdLevelId": 59533451,
       "level": "Azurite (royen)",
-      "rank": 57,
+      "rank": 58,
       "player": "habibiii130",
       "percent": 100,
       "approvedAt": null
@@ -1158,7 +1174,7 @@
       "videoUrl": "https://youtu.be/QfcFqkj3wnI?si=zTdD0dabQCp7cTn0",
       "gdLevelId": 62214792,
       "level": "Azurite (Sillow)",
-      "rank": 120,
+      "rank": 122,
       "player": "habibiii130",
       "percent": 100,
       "approvedAt": null
@@ -1168,7 +1184,7 @@
       "videoUrl": "https://youtu.be/Sc-alTKzfy8?si=8rm0zFf1Fu3lNRVx",
       "gdLevelId": 63858842,
       "level": "Thunderzone",
-      "rank": 26,
+      "rank": 27,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1178,7 +1194,7 @@
       "videoUrl": "https://youtu.be/mAioKvqPkfc?si=FphnNWYb50CLz8pM",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "dontkemy",
       "percent": 100,
       "approvedAt": null
@@ -1188,7 +1204,7 @@
       "videoUrl": "https://youtu.be/eRsTP5fGAto?si=KjOPustUvz6xhm_4",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "dontkemy",
       "percent": 100,
       "approvedAt": null
@@ -1198,7 +1214,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=M6yQMGHIbZ4",
       "gdLevelId": 20761188,
       "level": "Allegiance",
-      "rank": 102,
+      "rank": 104,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1208,7 +1224,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=MyykN8uQyh0",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1218,7 +1234,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=NZ-vUkTJswQ",
       "gdLevelId": 91739197,
       "level": "Heavens Door",
-      "rank": 64,
+      "rank": 65,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1228,7 +1244,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=gxsuRVgLK0M&t=13s",
       "gdLevelId": 69010770,
       "level": "Dark Odyssey",
-      "rank": 111,
+      "rank": 113,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1238,7 +1254,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=2RZpSqHJPro",
       "gdLevelId": 62214792,
       "level": "Azurite (Sillow)",
-      "rank": 120,
+      "rank": 122,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1268,7 +1284,7 @@
       "videoUrl": "https://youtu.be/FfufFdnOXPg?si=sRp58B_r7YyO2ehg",
       "gdLevelId": 84325817,
       "level": "TROLLMACHINE",
-      "rank": 101,
+      "rank": 103,
       "player": "glitchinggd",
       "percent": 100,
       "approvedAt": null
@@ -1278,7 +1294,7 @@
       "videoUrl": "https://youtu.be/k9GdvX7zMpI?si=B7nbnIEcRssGWPRZ",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "HMDAS",
       "percent": 100,
       "approvedAt": null
@@ -1288,7 +1304,7 @@
       "videoUrl": "https://youtu.be/QSwtLfNQsaY",
       "gdLevelId": 51791710,
       "level": "Auditory Breaker",
-      "rank": 40,
+      "rank": 41,
       "player": "habibiii130",
       "percent": 100,
       "approvedAt": null
@@ -1298,7 +1314,7 @@
       "videoUrl": "https://youtu.be/wuSrW7aKBtA",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "baller",
       "percent": 100,
       "approvedAt": null
@@ -1308,7 +1324,7 @@
       "videoUrl": "https://youtu.be/S4Q1z1C36Ys?si=qy6gQ87W9uik5Ve3",
       "gdLevelId": 77008332,
       "level": "gravity",
-      "rank": 58,
+      "rank": 59,
       "player": "v0lt1xx67",
       "percent": 100,
       "approvedAt": null
@@ -1318,7 +1334,7 @@
       "videoUrl": "https://youtu.be/rB__0R10wlA?si=dAtvs8Tc1MPknous",
       "gdLevelId": 87425029,
       "level": "niwa",
-      "rank": 125,
+      "rank": 127,
       "player": "v0lt1xx67",
       "percent": 100,
       "approvedAt": null
@@ -1328,7 +1344,7 @@
       "videoUrl": "https://youtu.be/A7C-T2jZ1yc?si=BKYijAbb_we2lfGM",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "v0lt1xx67",
       "percent": 100,
       "approvedAt": null
@@ -1338,7 +1354,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=g7LRLTklNWU",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "ermeha",
       "percent": 100,
       "approvedAt": null
@@ -1348,7 +1364,7 @@
       "videoUrl": "https://medal.tv/clips/nLR5aSwXD6P7osUny",
       "gdLevelId": 94772024,
       "level": "Astrophobia",
-      "rank": 55,
+      "rank": 56,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1358,7 +1374,7 @@
       "videoUrl": "https://medal.tv/clips/nA5tJJTtpRVA7vzz8",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1368,7 +1384,7 @@
       "videoUrl": "https://medal.tv/clips/nTTErT92Y-Eh4xUed",
       "gdLevelId": 62551239,
       "level": "Sigma Interface",
-      "rank": 67,
+      "rank": 68,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1378,7 +1394,7 @@
       "videoUrl": "https://medal.tv/clips/nBCvRrY7SVeNqxQO9",
       "gdLevelId": 69108628,
       "level": "Broken Signal",
-      "rank": 90,
+      "rank": 91,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1388,7 +1404,7 @@
       "videoUrl": "https://medal.tv/clips/nBCAmLfMXc0h34a4X",
       "gdLevelId": 81148582,
       "level": "Sweater Weather",
-      "rank": 129,
+      "rank": 131,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1398,7 +1414,7 @@
       "videoUrl": "https://www.tiktok.com/t/ZPNaXVsmD/",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1408,7 +1424,7 @@
       "videoUrl": "https://youtu.be/zGjJN35uJBg",
       "gdLevelId": 58023558,
       "level": "Our Fountain",
-      "rank": 93,
+      "rank": 94,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1418,7 +1434,7 @@
       "videoUrl": "https://medal.tv/games/geometry-dash/clips/o29giHL5ejCI_sVPa",
       "gdLevelId": 8147005,
       "level": "Down Bass",
-      "rank": 61,
+      "rank": 62,
       "player": "breachgd",
       "percent": 100,
       "approvedAt": null
@@ -1428,7 +1444,7 @@
       "videoUrl": "https://youtu.be/xn0tt5Rx6q0?si=Yw_BzsoA_kILiaKR",
       "gdLevelId": 78687216,
       "level": "Disruption",
-      "rank": 109,
+      "rank": 111,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1438,7 +1454,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=_dFCM3vIP0g",
       "gdLevelId": 144845980,
       "level": "DOUBLE DYNAMO (2P)",
-      "rank": 135,
+      "rank": 137,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1448,7 +1464,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=sDu1sbldZ7I",
       "gdLevelId": 20321297,
       "level": "Heartbeat (KrmaL)",
-      "rank": 74,
+      "rank": 75,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1458,7 +1474,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=1A8bHztdv8E",
       "gdLevelId": 20321297,
       "level": "Heartbeat (KrmaL)",
-      "rank": 74,
+      "rank": 75,
       "player": "Lelouch vi brittania",
       "percent": 100,
       "approvedAt": null
@@ -1468,7 +1484,7 @@
       "videoUrl": "https://youtu.be/H5qniolHUJc?si=P40KjMGeaCmx9tTl",
       "gdLevelId": 133401995,
       "level": "OVERDRIVE (smango23)",
-      "rank": 116,
+      "rank": 118,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1478,7 +1494,7 @@
       "videoUrl": "https://youtu.be/Cq1Y8WxssDg?si=XKDdP4UIjoeaMnyO",
       "gdLevelId": 136107495,
       "level": "Bisharp Minor",
-      "rank": 83,
+      "rank": 84,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": "2026-12-15T13:14:28.346+00:00"
@@ -1488,7 +1504,7 @@
       "videoUrl": "https://youtu.be/TzrGX7JCuRM?si=lM9Jz-qOilSZyWaM",
       "gdLevelId": 14977845,
       "level": "Uprise",
-      "rank": 108,
+      "rank": 110,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": "2026-12-18T13:48:45.104+00:00"
@@ -1498,7 +1514,7 @@
       "videoUrl": "https://youtu.be/HmMhVl7g-m0?si=K5lDyYHWRgB_jNpf",
       "gdLevelId": 61531210,
       "level": "Hyper Paradox",
-      "rank": 42,
+      "rank": 43,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": "2026-12-18T13:50:52.252+00:00"
@@ -1508,7 +1524,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=T7-f-Z3nlCM",
       "gdLevelId": 114933189,
       "level": "Through The Decay",
-      "rank": 132,
+      "rank": 134,
       "player": "ducc",
       "percent": 100,
       "approvedAt": "2026-12-18T14:01:27.559+00:00"
@@ -1518,7 +1534,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=JepzI9PGweE",
       "gdLevelId": 38754426,
       "level": "Killbot",
-      "rank": 31,
+      "rank": 32,
       "player": "ducc",
       "percent": 100,
       "approvedAt": "2026-12-18T14:02:30.664+00:00"
@@ -1528,7 +1544,7 @@
       "videoUrl": "https://youtu.be/2jH8GRnhYGc?si=Nh4XWu4ByM6IhZH0",
       "gdLevelId": 26681070,
       "level": "Sonic Wave",
-      "rank": 21,
+      "rank": 22,
       "player": "habibiii130",
       "percent": 100,
       "approvedAt": "2026-12-18T17:16:40.455+00:00"
@@ -1538,7 +1554,7 @@
       "videoUrl": "https://youtu.be/yyTBBaeQjwE?si=wc2zoIIGO9h2nwJr",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "Swordy",
       "percent": 100,
       "approvedAt": "2026-12-18T21:07:11.313+00:00"
@@ -1548,17 +1564,47 @@
       "videoUrl": "https://youtu.be/T2f7l9r03gY?si=vE1hZSO7HoSi2WH8",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "Swordy",
       "percent": 100,
       "approvedAt": "2026-12-18T21:07:58.204+00:00"
+    },
+    {
+      "id": "22484994-500e-4162-9018-222a27956e38",
+      "videoUrl": "https://youtu.be/MNsc9xuNUxQ",
+      "gdLevelId": 20077821,
+      "level": "Red World Rebirth",
+      "rank": 97,
+      "player": "orqng3",
+      "percent": 100,
+      "approvedAt": "2026-12-20T13:46:28.951+00:00"
+    },
+    {
+      "id": "e49c9a90-d93d-421d-95c4-191a2c217c46",
+      "videoUrl": "https://youtu.be/UaQDWiFvTKI?si=HCtbudS5fXjfuZpz",
+      "gdLevelId": 114933189,
+      "level": "Through The Decay",
+      "rank": 134,
+      "player": "HMDAS",
+      "percent": 100,
+      "approvedAt": "2026-12-20T19:39:14.063+00:00"
+    },
+    {
+      "id": "d2bc14ed-4e69-4ca9-9acb-2939f9c7b31d",
+      "videoUrl": "https://www.youtube.com/watch?v=p_hK7s5ebuw",
+      "gdLevelId": 122636906,
+      "level": "End of the Universe",
+      "rank": 16,
+      "player": "qais07_",
+      "percent": 100,
+      "approvedAt": "2026-12-21T15:57:53.753+00:00"
     },
     {
       "id": "03290cde-5cf3-4432-a25b-559927b5c1e1",
       "videoUrl": "https://www.youtube.com/watch?v=u7ZPxjh0Zvo",
       "gdLevelId": 62551239,
       "level": "Sigma Interface",
-      "rank": 67,
+      "rank": 68,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1568,7 +1614,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=6Wth6GnB2d4",
       "gdLevelId": 87425029,
       "level": "niwa",
-      "rank": 125,
+      "rank": 127,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1578,7 +1624,7 @@
       "videoUrl": "https://youtu.be/28b_WQ4HpQg",
       "gdLevelId": 88853479,
       "level": "cerebral hemorrhage",
-      "rank": 84,
+      "rank": 85,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1588,7 +1634,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=p0H3OzY1IAQ",
       "gdLevelId": 66851981,
       "level": "Redemption",
-      "rank": 105,
+      "rank": 107,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1598,7 +1644,7 @@
       "videoUrl": "https://youtu.be/KzwuPIFaMgQ",
       "gdLevelId": 59209010,
       "level": "Spectrum Cyclone",
-      "rank": 17,
+      "rank": 18,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -1608,7 +1654,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=VuBurYfmFFQ",
       "gdLevelId": 61132346,
       "level": "Hateful Reflection",
-      "rank": 53,
+      "rank": 54,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1618,7 +1664,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=HHTvT_0L00Q",
       "gdLevelId": 134430850,
       "level": "GREFG",
-      "rank": 30,
+      "rank": 31,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1628,7 +1674,7 @@
       "videoUrl": "https://youtu.be/Q-TjSOV8T24",
       "gdLevelId": 123912413,
       "level": "Squeak",
-      "rank": 130,
+      "rank": 132,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1638,7 +1684,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=6K9ufzl3Jko",
       "gdLevelId": 72414148,
       "level": "Warning",
-      "rank": 75,
+      "rank": 76,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1648,7 +1694,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=ywKN2j02Apo",
       "gdLevelId": 89156629,
       "level": "loop",
-      "rank": 82,
+      "rank": 83,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1658,7 +1704,7 @@
       "videoUrl": "https://youtu.be/coBbBH-gx0w",
       "gdLevelId": 65561437,
       "level": "Napalm",
-      "rank": 92,
+      "rank": 93,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1668,7 +1714,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=NNAhiTyD71Y",
       "gdLevelId": 69108628,
       "level": "Broken Signal",
-      "rank": 90,
+      "rank": 91,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1678,7 +1724,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=hubbGdThCb4",
       "gdLevelId": 35448603,
       "level": "Blade of Justice",
-      "rank": 50,
+      "rank": 51,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1688,7 +1734,7 @@
       "videoUrl": "https://youtu.be/DSYS69U0k9E",
       "gdLevelId": 64658786,
       "level": "Wasureta",
-      "rank": 18,
+      "rank": 19,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1698,7 +1744,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=lHZiFvKk0r8",
       "gdLevelId": 84766628,
       "level": "Cat Planet",
-      "rank": 69,
+      "rank": 70,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1708,7 +1754,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=2Es3rMayo0w",
       "gdLevelId": 26681070,
       "level": "Sonic Wave",
-      "rank": 21,
+      "rank": 22,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1718,7 +1764,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=w0WYFKGp1Hk",
       "gdLevelId": 62556400,
       "level": "Codependence (2P)",
-      "rank": 71,
+      "rank": 72,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1728,7 +1774,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=LuzVPmj4pZw",
       "gdLevelId": 81148582,
       "level": "Sweater Weather",
-      "rank": 129,
+      "rank": 131,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1738,7 +1784,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=w0WYFKGp1Hk",
       "gdLevelId": 62556400,
       "level": "Codependence (2P)",
-      "rank": 71,
+      "rank": 72,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1748,7 +1794,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Ws3oCanpOBA",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "Lelouch vi brittania",
       "percent": 100,
       "approvedAt": null
@@ -1758,7 +1804,7 @@
       "videoUrl": "youtube.com/watch?v=hsg2X0pXaao&feature=youtu.be",
       "gdLevelId": 44022701,
       "level": "Titan Complex",
-      "rank": 27,
+      "rank": 28,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -1768,7 +1814,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Io_ZzyzvvW0",
       "gdLevelId": 84354027,
       "level": "Decay",
-      "rank": 122,
+      "rank": 124,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1778,7 +1824,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=X0HlexlxG7w",
       "gdLevelId": 59899374,
       "level": "Prismatic Haze",
-      "rank": 63,
+      "rank": 64,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1788,7 +1834,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=caQna9BEkik",
       "gdLevelId": 84325817,
       "level": "TROLLMACHINE",
-      "rank": 101,
+      "rank": 103,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1798,7 +1844,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=ut0xBV4UjoE",
       "gdLevelId": 95228237,
       "level": "ZOOOOOOOOOOOOOOOOOOM",
-      "rank": 95,
+      "rank": 96,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1808,7 +1854,7 @@
       "videoUrl": "https://youtu.be/DQtHi3No-tU?si=6IqVpcyFPZJof--e",
       "gdLevelId": 95757926,
       "level": "Cupid",
-      "rank": 80,
+      "rank": 81,
       "player": "habibiii130",
       "percent": 100,
       "approvedAt": null
@@ -1828,7 +1874,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=plp4MRCW3Ts",
       "gdLevelId": 56827411,
       "level": "Ziroikapi",
-      "rank": 41,
+      "rank": 42,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -1848,7 +1894,7 @@
       "videoUrl": "https://youtu.be/O42c0f8n4BM?si=rDVea7hVMHGBquTa",
       "gdLevelId": 69871779,
       "level": "Friday Vortex",
-      "rank": 24,
+      "rank": 25,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1868,7 +1914,7 @@
       "videoUrl": "https://youtu.be/vUauUY1Kgk4",
       "gdLevelId": 65982725,
       "level": "Torsion",
-      "rank": 73,
+      "rank": 74,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1878,7 +1924,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=rD-zcPxw3oo",
       "gdLevelId": 63433024,
       "level": "reverence",
-      "rank": 91,
+      "rank": 92,
       "player": "Atwa",
       "percent": 100,
       "approvedAt": null
@@ -1888,7 +1934,7 @@
       "videoUrl": "https://youtu.be/V6gCxxYyDdQ",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1898,7 +1944,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=LSNAtPeogDI",
       "gdLevelId": 89156629,
       "level": "loop",
-      "rank": 82,
+      "rank": 83,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -1908,7 +1954,7 @@
       "videoUrl": "youtube.com/watch?v=0uqd_AYxcWo&feature=youtu.be",
       "gdLevelId": 62817170,
       "level": "Lucid Chaos",
-      "rank": 28,
+      "rank": 29,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -1918,7 +1964,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=yHltEKL5dno",
       "gdLevelId": 62214792,
       "level": "Azurite (Sillow)",
-      "rank": 120,
+      "rank": 122,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1928,7 +1974,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=53wzEMygsYY",
       "gdLevelId": 17711004,
       "level": "Conical Depression",
-      "rank": 65,
+      "rank": 66,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1938,7 +1984,7 @@
       "videoUrl": "https://youtu.be/cMOrN176MBk",
       "gdLevelId": 91071815,
       "level": "Golden Flare",
-      "rank": 20,
+      "rank": 21,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1948,7 +1994,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=6LFQBwnwo70",
       "gdLevelId": 84829178,
       "level": "Manic Machine",
-      "rank": 70,
+      "rank": 71,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1958,7 +2004,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=TTybC7PNdu4",
       "gdLevelId": 91795562,
       "level": "Out of Chaos",
-      "rank": 76,
+      "rank": 77,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -1968,7 +2014,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=dJAQ_6bFTAA",
       "gdLevelId": 70187443,
       "level": "CHROMA II",
-      "rank": 43,
+      "rank": 44,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1978,7 +2024,7 @@
       "videoUrl": "https://youtu.be/1ahrbkMhtmM?si=IdpD1I9dmpv31hNW",
       "gdLevelId": 89876243,
       "level": "FIREPOWER (Sillow)",
-      "rank": 29,
+      "rank": 30,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -1988,7 +2034,7 @@
       "videoUrl": "https://youtu.be/R-1S07-9OOI",
       "gdLevelId": 114933189,
       "level": "Through The Decay",
-      "rank": 132,
+      "rank": 134,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -1998,7 +2044,7 @@
       "videoUrl": "https://youtu.be/Cf2i8l3sFy0",
       "gdLevelId": 69491632,
       "level": "Crowd Control",
-      "rank": 100,
+      "rank": 102,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2008,7 +2054,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=nH-R0JKj3To",
       "gdLevelId": 95263403,
       "level": "SMASH",
-      "rank": 88,
+      "rank": 89,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2018,7 +2064,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=VyFC9ij9Gnk",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -2028,7 +2074,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=I3WD69xuOZo",
       "gdLevelId": 79807331,
       "level": "Cerebral Torment",
-      "rank": 113,
+      "rank": 115,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2038,7 +2084,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=atpQs_6NuHY",
       "gdLevelId": 81148582,
       "level": "Sweater Weather",
-      "rank": 129,
+      "rank": 131,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2048,7 +2094,7 @@
       "videoUrl": "https://youtu.be/P7vVZSv8U68",
       "gdLevelId": 146399247,
       "level": "rauchkammer",
-      "rank": 134,
+      "rank": 136,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2058,7 +2104,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=UkXSx_IuDBA",
       "gdLevelId": 20761188,
       "level": "Allegiance",
-      "rank": 102,
+      "rank": 104,
       "player": "Gross cat",
       "percent": 100,
       "approvedAt": null
@@ -2068,7 +2114,7 @@
       "videoUrl": "https://youtu.be/DbrM0BkZ4Vw",
       "gdLevelId": 54615662,
       "level": "The Yandere",
-      "rank": 16,
+      "rank": 17,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2088,7 +2134,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=S4FDOOygUyg",
       "gdLevelId": 84829178,
       "level": "Manic Machine",
-      "rank": 70,
+      "rank": 71,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -2098,7 +2144,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=pBWBR17YFRE",
       "gdLevelId": 119259720,
       "level": "Without U",
-      "rank": 126,
+      "rank": 128,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -2108,7 +2154,7 @@
       "videoUrl": "http://youtube.com/watch?v=0GhjD08v-jo&t=2s",
       "gdLevelId": 114933189,
       "level": "Through The Decay",
-      "rank": 132,
+      "rank": 134,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2118,7 +2164,7 @@
       "videoUrl": "https://youtu.be/Z3ujyfJ-I_E",
       "gdLevelId": 63862905,
       "level": "Ballistic Funk",
-      "rank": 94,
+      "rank": 95,
       "player": "Magma",
       "percent": 100,
       "approvedAt": null
@@ -2128,7 +2174,7 @@
       "videoUrl": "https://youtu.be/vLK6GIgnZ-M?si=MlVEe3r8G4UhzZWh",
       "gdLevelId": 48175126,
       "level": "Idols",
-      "rank": 60,
+      "rank": 61,
       "player": "ahmadto12",
       "percent": 100,
       "approvedAt": null
@@ -2138,7 +2184,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=_qen_BsEeeQ",
       "gdLevelId": 51791710,
       "level": "Auditory Breaker",
-      "rank": 40,
+      "rank": 41,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2148,7 +2194,7 @@
       "videoUrl": "https://youtu.be/46tZe6VP2NY",
       "gdLevelId": 119133802,
       "level": "In Circles",
-      "rank": 87,
+      "rank": 88,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2158,7 +2204,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=bo4NK6c72tY",
       "gdLevelId": 116401475,
       "level": "Galaxy Gas",
-      "rank": 66,
+      "rank": 67,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2168,7 +2214,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=z3J07Nn_28E",
       "gdLevelId": 57208977,
       "level": "Alcatraz",
-      "rank": 119,
+      "rank": 121,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2188,7 +2234,7 @@
       "videoUrl": "https://youtu.be/ic6nLB6m90E?si=RQee02tzxo3k1lye",
       "gdLevelId": 96002712,
       "level": "Nove Cerchi",
-      "rank": 115,
+      "rank": 117,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2198,7 +2244,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=xsNtOkZIjG0",
       "gdLevelId": 144845980,
       "level": "DOUBLE DYNAMO (2P)",
-      "rank": 135,
+      "rank": 137,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2208,7 +2254,7 @@
       "videoUrl": "https://youtu.be/BAOA9O1t7MY",
       "gdLevelId": 79006927,
       "level": "Black Flag",
-      "rank": 36,
+      "rank": 37,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2218,7 +2264,7 @@
       "videoUrl": "https://youtu.be/DLkpWPxVMq4?si=il7NWT7Gpl01-CVh",
       "gdLevelId": 34057654,
       "level": "Black Blizzard",
-      "rank": 37,
+      "rank": 38,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2228,7 +2274,7 @@
       "videoUrl": "https://youtu.be/KvV9ADWmL_Y",
       "gdLevelId": 25241513,
       "level": "Breakout (Surv)",
-      "rank": 96,
+      "rank": 98,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2248,7 +2294,7 @@
       "videoUrl": "https://www.youtube.com/watch?feature=shared&v=7beWkdEPGhE",
       "gdLevelId": 94410319,
       "level": "Ouroboros Startpos 2",
-      "rank": 44,
+      "rank": 45,
       "player": "HMDAS",
       "percent": 100,
       "approvedAt": null
@@ -2258,7 +2304,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=eS8kKOlXgGI",
       "gdLevelId": 92782493,
       "level": "BLACKLIGHTS",
-      "rank": 103,
+      "rank": 105,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2268,7 +2314,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=o6KBTDwqVxw",
       "gdLevelId": 87425029,
       "level": "niwa",
-      "rank": 125,
+      "rank": 127,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2278,7 +2324,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=LWX7gl0bhwk",
       "gdLevelId": 25610878,
       "level": "aftermath",
-      "rank": 68,
+      "rank": 69,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2288,7 +2334,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=ukuSrm2o5aE",
       "gdLevelId": 21280210,
       "level": "The Flawless",
-      "rank": 106,
+      "rank": 108,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2298,7 +2344,7 @@
       "videoUrl": "https://youtu.be/qQNlDSy9EE4?si=rNo8qf8_zcUW0keA",
       "gdLevelId": 107641215,
       "level": "Project alter",
-      "rank": 99,
+      "rank": 101,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2308,7 +2354,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=oqn1DaA7jwY",
       "gdLevelId": 77008332,
       "level": "gravity",
-      "rank": 58,
+      "rank": 59,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2318,7 +2364,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=NY31bMHbtDA",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2328,7 +2374,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=vqdwuZN1nok",
       "gdLevelId": 62214792,
       "level": "Azurite (Sillow)",
-      "rank": 120,
+      "rank": 122,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2338,7 +2384,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=llyAJqo-YRc",
       "gdLevelId": 132904827,
       "level": "convulsing light",
-      "rank": 81,
+      "rank": 82,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2348,7 +2394,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Vx0iW_fdZf0",
       "gdLevelId": 146066774,
       "level": "Tung Tung Sahurcles",
-      "rank": 110,
+      "rank": 112,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2358,7 +2404,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=8K3ykrVQNXU",
       "gdLevelId": 27122654,
       "level": "Artificial Ascent",
-      "rank": 33,
+      "rank": 34,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -2368,7 +2414,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=ii4PBMinOQo",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "ducc",
       "percent": 100,
       "approvedAt": null
@@ -2378,7 +2424,7 @@
       "videoUrl": "https://youtu.be/wZShaxnGanw",
       "gdLevelId": 38765979,
       "level": "Mujigae",
-      "rank": 45,
+      "rank": 46,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2388,7 +2434,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=IFiEg-eO_dY",
       "gdLevelId": 68414488,
       "level": "Molten Core",
-      "rank": 23,
+      "rank": 24,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2398,7 +2444,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=6NIKIZ_RbGE",
       "gdLevelId": 26133601,
       "level": "Athanatos",
-      "rank": 47,
+      "rank": 48,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2408,7 +2454,7 @@
       "videoUrl": "https://youtu.be/LJYO1XcR-PU",
       "gdLevelId": 81148582,
       "level": "Sweater Weather",
-      "rank": 129,
+      "rank": 131,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2418,7 +2464,7 @@
       "videoUrl": "https://youtu.be/TGvUZBB30_8",
       "gdLevelId": 27122654,
       "level": "Artificial Ascent",
-      "rank": 33,
+      "rank": 34,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2428,7 +2474,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=UJTzt_UN3V8",
       "gdLevelId": 74028410,
       "level": "EXPLICIT",
-      "rank": 51,
+      "rank": 52,
       "player": "Spazzy",
       "percent": 100,
       "approvedAt": null
@@ -2438,7 +2484,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=2vA_BIZYh6g&lc=UgxrkHZeMp8CvdLtSp94AaABAg",
       "gdLevelId": 146399247,
       "level": "rauchkammer",
-      "rank": 134,
+      "rank": 136,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2448,7 +2494,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=K6bVEzKEWQE",
       "gdLevelId": 95764848,
       "level": "Mizureta",
-      "rank": 124,
+      "rank": 126,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2458,7 +2504,7 @@
       "videoUrl": "youtube.com/watch?v=0GhjD08v-jo&t=2s",
       "gdLevelId": 92299438,
       "level": "Tuapeka",
-      "rank": 85,
+      "rank": 86,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2468,7 +2514,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=vZ8UsPQ1xLA",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2478,7 +2524,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=ebg62JRnfAQ",
       "gdLevelId": 84766628,
       "level": "Cat Planet",
-      "rank": 69,
+      "rank": 70,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2498,7 +2544,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=DXSil6_GvkY",
       "gdLevelId": 30219145,
       "level": "HyperSonic",
-      "rank": 104,
+      "rank": 106,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2518,7 +2564,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=-lsJ6An-WdI",
       "gdLevelId": 110335946,
       "level": "NEKOTINE",
-      "rank": 79,
+      "rank": 80,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2528,7 +2574,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=38cihfx65Xo",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2548,7 +2594,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=exn_auAvoXk",
       "gdLevelId": 132458573,
       "level": "No Survivors",
-      "rank": 121,
+      "rank": 123,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2568,7 +2614,7 @@
       "videoUrl": "https://youtu.be/NZpnkSaKolU?si=VmbhZCG6nPe1CrzB",
       "gdLevelId": 144540926,
       "level": "Putrefaction",
-      "rank": 62,
+      "rank": 63,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2598,7 +2644,7 @@
       "videoUrl": "https://youtu.be/1OlWKpF8-tw",
       "gdLevelId": 26133601,
       "level": "Athanatos",
-      "rank": 47,
+      "rank": 48,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2608,7 +2654,7 @@
       "videoUrl": "https://youtu.be/tSAAqcKMwLg",
       "gdLevelId": 83658556,
       "level": "Party Rock Anthem",
-      "rank": 97,
+      "rank": 99,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2618,7 +2664,7 @@
       "videoUrl": "https://youtu.be/fdA7isoVKzU",
       "gdLevelId": 64658786,
       "level": "Wasureta",
-      "rank": 18,
+      "rank": 19,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -2628,7 +2674,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=eDnX7VNdpUs",
       "gdLevelId": 77114615,
       "level": "doradura",
-      "rank": 98,
+      "rank": 100,
       "player": "HMDAS",
       "percent": 100,
       "approvedAt": null
@@ -2638,7 +2684,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=nESpJBl4udE",
       "gdLevelId": 112515547,
       "level": "Bangarang",
-      "rank": 112,
+      "rank": 114,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2658,7 +2704,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=cbXusCpDkrw",
       "gdLevelId": 69010770,
       "level": "Dark Odyssey",
-      "rank": 111,
+      "rank": 113,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2668,7 +2714,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=W4nIK3OqHoc",
       "gdLevelId": 21280210,
       "level": "The Flawless",
-      "rank": 106,
+      "rank": 108,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2678,7 +2724,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=LndSb5UCE50",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2688,7 +2734,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=3B5ZoJZ07CA",
       "gdLevelId": 77255632,
       "level": "Sink (Awedsy)",
-      "rank": 19,
+      "rank": 20,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2698,7 +2744,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=665aPuBM-Qw",
       "gdLevelId": 8147005,
       "level": "Down Bass",
-      "rank": 61,
+      "rank": 62,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2708,7 +2754,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Uq29jl9-Ays",
       "gdLevelId": 65561437,
       "level": "Napalm",
-      "rank": 92,
+      "rank": 93,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2718,7 +2764,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=DhcIkoEGW5o",
       "gdLevelId": 146066774,
       "level": "Tung Tung Sahurcles",
-      "rank": 110,
+      "rank": 112,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2728,7 +2774,7 @@
       "videoUrl": "https://youtu.be/yuDGnp1cXSA?si=HeFNq2l0OvzqZTs2",
       "gdLevelId": 94772024,
       "level": "Astrophobia",
-      "rank": 55,
+      "rank": 56,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2738,7 +2784,7 @@
       "videoUrl": "https://youtu.be/9FXaqR6G9Ls",
       "gdLevelId": 59899374,
       "level": "Prismatic Haze",
-      "rank": 63,
+      "rank": 64,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2748,7 +2794,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=4mCEgx3bQW8",
       "gdLevelId": 68848817,
       "level": "moment",
-      "rank": 56,
+      "rank": 57,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2758,7 +2804,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=wLVdTjLTbe8",
       "gdLevelId": 96846935,
       "level": "Redemption Arc",
-      "rank": 72,
+      "rank": 73,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -2768,7 +2814,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=QQglVmaiADI",
       "gdLevelId": 74028410,
       "level": "EXPLICIT",
-      "rank": 51,
+      "rank": 52,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2778,7 +2824,7 @@
       "videoUrl": "https://youtu.be/hpi4M3wLlps",
       "gdLevelId": 36886759,
       "level": "Poltergeist Reborn",
-      "rank": 48,
+      "rank": 49,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2798,7 +2844,7 @@
       "videoUrl": "https://youtu.be/2HE_OGwEsyc",
       "gdLevelId": 20761188,
       "level": "Allegiance",
-      "rank": 102,
+      "rank": 104,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2808,7 +2854,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=l_J32lAol38",
       "gdLevelId": 76196489,
       "level": "troll level",
-      "rank": 128,
+      "rank": 130,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2818,7 +2864,7 @@
       "videoUrl": "https://youtu.be/JhkxBOe5Cm0",
       "gdLevelId": 60289382,
       "level": "Falcon16",
-      "rank": 49,
+      "rank": 50,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2828,7 +2874,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=oc4cgLHrPQQ",
       "gdLevelId": 93549959,
       "level": "Mystic Bounds",
-      "rank": 123,
+      "rank": 125,
       "player": "Magma",
       "percent": 100,
       "approvedAt": null
@@ -2838,7 +2884,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Jd2XNgfOmMM",
       "gdLevelId": 91739197,
       "level": "Heavens Door",
-      "rank": 64,
+      "rank": 65,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -2848,7 +2894,7 @@
       "videoUrl": "youtube.com/watch?v=MYVmFe7eB1c&feature=youtu.be",
       "gdLevelId": 45094581,
       "level": "Delta Interface",
-      "rank": 32,
+      "rank": 33,
       "player": "timmyidkr",
       "percent": 100,
       "approvedAt": null
@@ -2858,7 +2904,7 @@
       "videoUrl": "https://youtu.be/fEqHDxMIgK0?si=SC-08nrVNoRp0yAp",
       "gdLevelId": 129550139,
       "level": "CONVOLVER",
-      "rank": 117,
+      "rank": 119,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2878,7 +2924,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=UpYH9DA42X0",
       "gdLevelId": 91509581,
       "level": "Dusker Processing",
-      "rank": 46,
+      "rank": 47,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2888,7 +2934,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=1SW7hxEJgP4",
       "gdLevelId": 95255152,
       "level": "Bete Noire",
-      "rank": 35,
+      "rank": 36,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2898,7 +2944,7 @@
       "videoUrl": "https://youtu.be/uOu9A8vszkY",
       "gdLevelId": 60197839,
       "level": "Precipitance",
-      "rank": 133,
+      "rank": 135,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2908,7 +2954,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=vOogGzAq_FE",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2918,7 +2964,7 @@
       "videoUrl": "https://youtu.be/O1WYw0b8D_M",
       "gdLevelId": 63858842,
       "level": "Thunderzone",
-      "rank": 26,
+      "rank": 27,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2938,7 +2984,7 @@
       "videoUrl": "https://youtu.be/k0dVumLpjSE",
       "gdLevelId": 78374157,
       "level": "1330X",
-      "rank": 77,
+      "rank": 78,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2948,7 +2994,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=hlEs909Ar5Y",
       "gdLevelId": 23262780,
       "level": "Sakupen Hell",
-      "rank": 52,
+      "rank": 53,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2958,7 +3004,7 @@
       "videoUrl": "https://youtu.be/AuV_2xnsGVQ",
       "gdLevelId": 96383314,
       "level": "Hopping Over Puddles",
-      "rank": 78,
+      "rank": 79,
       "player": "Spazzy",
       "percent": 100,
       "approvedAt": null
@@ -2968,7 +3014,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Z1YtxkLWhos&feature=youtu.be",
       "gdLevelId": 59533451,
       "level": "Azurite (royen)",
-      "rank": 57,
+      "rank": 58,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -2978,7 +3024,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Bmdxa-DX4Ws",
       "gdLevelId": 30219145,
       "level": "HyperSonic",
-      "rank": 104,
+      "rank": 106,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -2988,7 +3034,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=wXCBLbaSWcg",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "ZMI",
       "percent": 100,
       "approvedAt": null
@@ -2998,7 +3044,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=_iNFs-8Tzdg",
       "gdLevelId": 87425029,
       "level": "niwa",
-      "rank": 125,
+      "rank": 127,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3008,7 +3054,7 @@
       "videoUrl": "https://youtu.be/fbkW1xBSU_c",
       "gdLevelId": 18697406,
       "level": "Retention",
-      "rank": 86,
+      "rank": 87,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -3018,7 +3064,7 @@
       "videoUrl": "https://youtu.be/SQ4rNzP80gU",
       "gdLevelId": 20761188,
       "level": "Allegiance",
-      "rank": 102,
+      "rank": 104,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3028,7 +3074,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=PVdWwdHeb2Q",
       "gdLevelId": 10565740,
       "level": "Bloodbath",
-      "rank": 59,
+      "rank": 60,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3038,7 +3084,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=9V_tr6PxnTE",
       "gdLevelId": 3979721,
       "level": "Cataclysm",
-      "rank": 118,
+      "rank": 120,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3048,7 +3094,7 @@
       "videoUrl": "https://youtu.be/hPgA3exJrjM",
       "gdLevelId": 131768174,
       "level": "I Cry",
-      "rank": 34,
+      "rank": 35,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -3058,7 +3104,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=jt7pwxUzWHs",
       "gdLevelId": 61079355,
       "level": "Acu",
-      "rank": 131,
+      "rank": 133,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -3068,7 +3114,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=Zr2mojmP2RU",
       "gdLevelId": 128765333,
       "level": "EXTREME MEMORY MIX",
-      "rank": 89,
+      "rank": 90,
       "player": "glitchinggd",
       "percent": 100,
       "approvedAt": null
@@ -3078,7 +3124,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=XePVUPM8lf8",
       "gdLevelId": 77310650,
       "level": "Goner",
-      "rank": 25,
+      "rank": 26,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3088,7 +3134,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=-LXodu1gfWo",
       "gdLevelId": 35448603,
       "level": "Blade of Justice",
-      "rank": 50,
+      "rank": 51,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -3098,7 +3144,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=uSLM2CNXLSY",
       "gdLevelId": 138356396,
       "level": "BRUTAL",
-      "rank": 127,
+      "rank": 129,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3108,7 +3154,7 @@
       "videoUrl": "https://youtu.be/06lSA7Z4waI?si=0j3hzSFoS-zKIL-B",
       "gdLevelId": 51791710,
       "level": "Auditory Breaker",
-      "rank": 40,
+      "rank": 41,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -3118,7 +3164,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=dleg1MKBFe0",
       "gdLevelId": 71728635,
       "level": "Helios",
-      "rank": 107,
+      "rank": 109,
       "player": "Gross cat",
       "percent": 100,
       "approvedAt": null
@@ -3128,7 +3174,7 @@
       "videoUrl": "https://youtu.be/FvFrqp4MyCA",
       "gdLevelId": 38754426,
       "level": "Killbot",
-      "rank": 31,
+      "rank": 32,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3138,7 +3184,7 @@
       "videoUrl": "https://youtu.be/gq_xIppk3Go",
       "gdLevelId": 84766628,
       "level": "Cat Planet",
-      "rank": 69,
+      "rank": 70,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -3158,7 +3204,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=HSqDd4Sqaas&lc=UgzureMtLFDr-e09o5p4AaABAg",
       "gdLevelId": 64658786,
       "level": "Wasureta",
-      "rank": 18,
+      "rank": 19,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -3168,7 +3214,7 @@
       "videoUrl": "https://youtu.be/C4Z8Xr9w1mA?si=v1FPoCUhvYsREA-Z",
       "gdLevelId": 38754426,
       "level": "Killbot",
-      "rank": 31,
+      "rank": 32,
       "player": "Slicer",
       "percent": 100,
       "approvedAt": null
@@ -3178,7 +3224,7 @@
       "videoUrl": "https://youtu.be/It3p7qtzSQ0",
       "gdLevelId": 71216292,
       "level": "Kuzureta",
-      "rank": 22,
+      "rank": 23,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3188,7 +3234,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=eeVGMELvMBU",
       "gdLevelId": 69491632,
       "level": "Crowd Control",
-      "rank": 100,
+      "rank": 102,
       "player": "zeinbgr",
       "percent": 100,
       "approvedAt": null
@@ -3198,7 +3244,7 @@
       "videoUrl": "https://youtu.be/FUDNM0I47o8",
       "gdLevelId": 62592746,
       "level": "Tenth Circle",
-      "rank": 54,
+      "rank": 55,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -3208,7 +3254,7 @@
       "videoUrl": "https://youtu.be/rhlmlyheq3k",
       "gdLevelId": 55385816,
       "level": "Balengu Vortex",
-      "rank": 39,
+      "rank": 40,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -3218,7 +3264,7 @@
       "videoUrl": "https://www.youtube.com/watch?v=aXkTdXDqGNY",
       "gdLevelId": 63775846,
       "level": "Forbidden Isle",
-      "rank": 114,
+      "rank": 116,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
@@ -3228,13 +3274,33 @@
       "videoUrl": "https://youtu.be/Z8eFrHEVxtY",
       "gdLevelId": 30380566,
       "level": "Bausha Vortex",
-      "rank": 38,
+      "rank": 39,
       "player": "orqng3",
       "percent": 100,
       "approvedAt": null
     }
   ],
   "changes": [
+    {
+      "type": "placed",
+      "level": "End of the Universe",
+      "gdLevelId": 122636906,
+      "position": 16,
+      "previousPosition": null,
+      "easier": "kowareta",
+      "harder": "The Yandere",
+      "date": "2026-12-21T16:00:13.384238+00:00"
+    },
+    {
+      "type": "placed",
+      "level": "Red World Rebirth",
+      "gdLevelId": 20077821,
+      "position": 96,
+      "previousPosition": null,
+      "easier": "ZOOOOOOOOOOOOOOOOOOM",
+      "harder": "Breakout (Surv)",
+      "date": "2026-12-21T13:58:35.985686+00:00"
+    },
     {
       "type": "placed",
       "level": "Hyper Paradox",
@@ -3414,26 +3480,6 @@
       "easier": "Broken Signal",
       "harder": "SMASH",
       "date": "2026-10-08T17:18:25.664+00:00"
-    },
-    {
-      "type": "placed",
-      "level": "LIMBO",
-      "gdLevelId": 86084399,
-      "position": 1,
-      "previousPosition": null,
-      "easier": "Trickshot",
-      "harder": null,
-      "date": "2026-10-04T18:50:29.3+00:00"
-    },
-    {
-      "type": "placed",
-      "level": "I Cry",
-      "gdLevelId": 131768174,
-      "position": 31,
-      "previousPosition": null,
-      "easier": "Bete Noire",
-      "harder": "Artificial Ascent",
-      "date": "2026-10-03T22:28:54.211+00:00"
     }
   ]
 }

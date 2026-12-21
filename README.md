@@ -24,8 +24,8 @@
 
 <p align="center">
   <!-- SDL-PREVIEW-STATS-START -->
-  <strong>135</strong> levels &nbsp; · &nbsp; <strong>215</strong> public approved records &nbsp; · &nbsp; <strong>21</strong> players with public records<br>
-  <sub>Preview updated 20 December 2026</sub>
+  <strong>137</strong> levels &nbsp; · &nbsp; <strong>218</strong> public approved records &nbsp; · &nbsp; <strong>22</strong> players with public records<br>
+  <sub>Preview updated 21 December 2026</sub>
   <!-- SDL-PREVIEW-STATS-END -->
 </p>
 
