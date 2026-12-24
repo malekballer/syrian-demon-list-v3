@@ -2,7 +2,7 @@ import Link from 'next/link';
 
 export default function Footer() {
   return (
-    <footer className="site-footer">
+    <footer className="site-footer" data-nosnippet>
       <div className="site-footer__inner">
         <div className="site-footer__grid">
           <div className="site-footer__brand">
