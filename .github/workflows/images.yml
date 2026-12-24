@@ -49,3 +49,14 @@ jobs:
             NEXT_PUBLIC_SUPABASE_URL=${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
             NEXT_PUBLIC_SUPABASE_ANON_KEY=${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
             NEXT_PUBLIC_SITE_URL=https://sdl.clowdertech.com
+      - name: Deploy sdl-web to Rancher
+        if: matrix.name == 'web' && github.ref == 'refs/heads/main'
+        env:
+          RANCHER_TOKEN: ${{ secrets.RANCHER_TOKEN }}
+          IMAGE: ghcr.io/malekballer/sdl-web:${{ github.sha }}
+        run: |
+          curl --fail-with-body -sS -X PATCH \
+            -H "Authorization: Bearer ${RANCHER_TOKEN}" \
+            -H "Content-Type: application/strategic-merge-patch+json" \
+            "https://rancher.clowdertech.com/k8s/clusters/local/apis/apps/v1/namespaces/sdl/deployments/sdl-web" \
+            -d "{\"spec\":{\"template\":{\"spec\":{\"containers\":[{\"name\":\"web\",\"image\":\"${IMAGE}\"}]}}}}"
