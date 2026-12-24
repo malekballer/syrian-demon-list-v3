@@ -30,3 +30,23 @@ export const metadata: Metadata = {
     ],
   },
 };
+
+export const revalidate = 60;
+
+export default async function LeaderboardPage() {
+  const [data, editors] = await Promise.all([getLeaderboardData(), fetchEditors()]);
+  return (
+    <Suspense fallback={null}>
+      <Client
+        initialLeaderboard={data.leaderboard}
+        initialUnranked={data.unrankedPlayers}
+        initialEditors={editors}
+        initialSelected={0}
+        initialQuery=""
+        initialGovFilter={null}
+        initialSortBy="score"
+        initialSortOrder="desc"
+      />
+    </Suspense>
+  );
+}
