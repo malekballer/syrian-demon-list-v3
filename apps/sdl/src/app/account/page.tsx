@@ -10,7 +10,12 @@ import AccountClient from './account-client';
 export const metadata: Metadata = {
   title: 'Account Settings - Syrian Demon List',
   description: 'Manage your Syrian Demon List profile settings.',
+  robots: {
+    index: false,
+    follow: false,
+  },
 };
+
 
 export const dynamic = 'force-dynamic';
 
