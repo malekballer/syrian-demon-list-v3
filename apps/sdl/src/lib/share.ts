@@ -1,8 +1,12 @@
 import type { Metadata } from 'next';
 import { fetchPlayerProfile, getSdlData, type LeaderboardEntry, type LevelWithRecords } from './sdl-data';
 
-export const site = new URL(process.env.NEXT_PUBLIC_SITE_URL ||
-  (process.env.VERCEL_PROJECT_PRODUCTION_URL ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL : 'https://syrian-demon-list.vercel.app'));
+export const site = new URL(
+  process.env.NEXT_PUBLIC_SITE_URL ||
+    (process.env.VERCEL_PROJECT_PRODUCTION_URL
+      ? 'https://' + process.env.VERCEL_PROJECT_PRODUCTION_URL
+      : 'https://sdl.clowdertech.com')
+);
 
 export function completions(player: LeaderboardEntry) {
   return [...player.verified, ...player.completed].sort((a, b) => a.rank - b.rank);
@@ -18,12 +22,18 @@ export async function findLevel(id: string) {
 }
 
 function card(title: string, description: string, path: string, image: string): Metadata {
+  const pageUrl = new URL(path, site).href;
   const url = new URL('/api/og/' + image, site).href;
   return {
-    title, description,
+    title,
+    description,
+    alternates: { canonical: pageUrl },
     openGraph: {
-      siteName: 'Syrian Demon List', type: 'website', title, description,
-      url: new URL(path, site).href,
+      siteName: 'Syrian Demon List',
+      type: 'website',
+      title,
+      description,
+      url: pageUrl,
       images: [{ url, width: 1200, height: 630, type: 'image/png', alt: title }],
     },
     twitter: { card: 'summary_large_image', title, description, images: [url] },
