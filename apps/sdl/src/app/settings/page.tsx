@@ -4,6 +4,7 @@ import { LiquidGlassSettings } from "@/components/LiquidGlass";
 export const metadata: Metadata = {
   title: "Settings - Syrian Demon List",
   description: "Manage how Syrian Demon List looks in this browser.",
+  robots: { index: false, follow: false },
 };
 
 export default function SettingsPage() {
