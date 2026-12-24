@@ -1,14 +1,36 @@
-import { levelMetadata } from '@/lib/share';
-import { Metadata } from 'next';
+import { site } from '@/lib/share';
+import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
 import Client from '@/app/list-client';
 import { getSdlData, fetchEditors, fetchActivity } from '@/lib/sdl-data';
 
-export async function generateMetadata(): Promise<Metadata> {
-  const { levels } = await getSdlData();
-  return levelMetadata(levels[0], '/list');
-}
+const listUrl = new URL('/list', site).href;
+
+export const metadata: Metadata = {
+  title: 'Demon List - Syrian Demon List',
+  description:
+    'Explore the ranked Extreme Demons on the official Syrian Demon List, complete with records, creators, and verifiers.',
+  alternates: {
+    canonical: listUrl,
+  },
+  openGraph: {
+    siteName: 'Syrian Demon List',
+    type: 'website',
+    title: 'Demon List - Syrian Demon List',
+    description:
+      'Explore the ranked Extreme Demons on the official Syrian Demon List, complete with records, creators, and verifiers.',
+    url: listUrl,
+    images: [
+      {
+        url: new URL('/list_icon.png', site).href,
+        width: 1080,
+        height: 1080,
+        alt: 'Syrian Demon List',
+      },
+    ],
+  },
+};
 
 export const revalidate = 60;
 
