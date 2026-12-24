@@ -24,6 +24,7 @@ import "@/styles/liquid-glass.css";
 
 export const metadata: Metadata = {
   metadataBase: site,
+  applicationName: "Syrian Demon List",
   title: {
     default: "Syrian Demon List",
     template: "%s",
@@ -41,7 +42,6 @@ export const metadata: Metadata = {
     type: "website",
     title: "Syrian Demon List",
     description: "The official Syrian Demon List, ranking the hardest Geometry Dash levels completed by Syrian players.",
-    url: site.href,
     images: [
       {
         url: new URL("/list_icon.png", site).href,
@@ -50,9 +50,6 @@ export const metadata: Metadata = {
         alt: "Syrian Demon List",
       },
     ],
-  },
-  other: {
-    "theme-color": "#b9a779",
   },
   icons: {
     icon: "/list_icon.png",
