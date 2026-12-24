@@ -1,8 +1,8 @@
-import { redirect } from 'next/navigation';
+import { permanentRedirect } from 'next/navigation';
 
 export const dynamic = 'force-dynamic';
 
 export default async function LevelPage({ params }: { params: Promise<{ id: string }> }) {
   const { id } = await params;
-  redirect(`/list/${id}`);
+  permanentRedirect(`/list/${id}`);
 }
