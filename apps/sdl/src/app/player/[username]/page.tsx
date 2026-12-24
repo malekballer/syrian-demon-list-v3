@@ -10,8 +10,9 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { username } = await params;
-  return profileMetadata(username, '/player/' + encodeURIComponent(username));
+  return profileMetadata(username);
 }
+
 
 export const dynamic = 'force-dynamic';
 
