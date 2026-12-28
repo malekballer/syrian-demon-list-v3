@@ -7,7 +7,7 @@
 
 <p align="center">
   <strong>The hardest Geometry Dash levels completed by Syrian players</strong><br>
-  <span dir="rtl" lang="ar">أصعب مراحل جيو متري داش التي أكملها لاعبون سوريون</span>
+  <span dir="rtl" lang="ar">أصعب مراحل جيمتري داش التي أكملها لاعبون سوريون</span>
 </p>
 
 <p align="center">
