@@ -42,9 +42,15 @@ importers:
       '@fontsource/lexend-deca':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/marcellus':
+        specifier: ^6.0.0
+        version: 6.0.0
       '@fontsource/noto-sans-arabic':
         specifier: ^5.3.1
         version: 5.3.1
+      '@fontsource/readex-pro':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@supabase/ssr':
         specifier: ^0.12.7
         version: 0.12.7(@supabase/supabase-js@2.119.2)
@@ -392,8 +398,14 @@ packages:
   '@fontsource/lexend-deca@5.3.1':
     resolution: {integrity: sha512-AYyRxMBpdrDlVR1x60OczvybZbiOReKnKAP0QMvi3PDKlUvvQx9+is43r0I7NC53W6KRTpB6O4OvrDbpa/9bfA==}
 
+  '@fontsource/marcellus@6.0.0':
+    resolution: {integrity: sha512-bD76D0llykSStWPGRt4guoIjEb8bzRhC0mSigDq0JqCtlhTANtqRURLT9+TZrLfnFcYvFkF+aa+H69bftXT1aw==}
+
   '@fontsource/noto-sans-arabic@5.3.1':
     resolution: {integrity: sha512-kQoLozJlnAR0r5FUiY/oeZ1B73CDFvETdtgG4nmmDaZli8R4jWWxoBQbeq2LB/jDmf9k35/NwgnZe4xfwBITcg==}
+
+  '@fontsource/readex-pro@6.0.1':
+    resolution: {integrity: sha512-lf5VNUndvJhixEFe6yrb2B0EH8ff2U6YyQ1dDTCRttoTVScY3bf+DYtvi/bne0zG6UBEpXk7T+LPGf68w3bOKg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2553,7 +2565,11 @@ snapshots:
 
   '@fontsource/lexend-deca@5.3.1': {}
 
+  '@fontsource/marcellus@6.0.0': {}
+
   '@fontsource/noto-sans-arabic@5.3.1': {}
+
+  '@fontsource/readex-pro@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:
