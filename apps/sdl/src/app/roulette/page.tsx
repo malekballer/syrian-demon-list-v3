@@ -16,7 +16,8 @@ export const metadata: Metadata = {
   other: { 'theme-color': '#b9a779' },
 };
 
-export const revalidate = 60;
+// Avoids failing Docker builds when SUPABASE_SERVICE_ROLE_KEY is absent; getSdlData() is cached for 60s.
+export const dynamic = 'force-dynamic';
 
 export default async function RoulettePage() {
   const data = await getSdlData();
