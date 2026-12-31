@@ -5,6 +5,7 @@ COPY package.json pnpm-lock.yaml pnpm-workspace.yaml ./
 COPY apps/sdl ./apps/sdl
 COPY apps/bot/package.json ./apps/bot/package.json
 COPY packages/shared ./packages/shared
+COPY scripts/sync-updates.mjs ./scripts/sync-updates.mjs
 RUN pnpm install --frozen-lockfile --filter sdl...
 ARG NEXT_PUBLIC_SUPABASE_URL
 ARG NEXT_PUBLIC_SUPABASE_ANON_KEY
