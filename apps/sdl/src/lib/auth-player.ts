@@ -35,12 +35,18 @@ export async function verifiedMember(user: User) {
   const guild = process.env.GD_SYRIA_GUILD_ID;
   const token = process.env.DISCORD_BOT_TOKEN?.replace(/^Bot\s+/i, '');
   if (!id || !/^\d{16,22}$/.test(id)) return null;
-  if (!guild || !token) throw new Error('Discord membership verification is unavailable.');
+  if (!guild || !token) {
+    console.error('verifiedMember: missing env', { hasGuild: Boolean(guild), hasToken: Boolean(token) });
+    throw new Error('Discord membership verification is unavailable.');
+  }
   const response = await fetch(`https://discord.com/api/v10/guilds/${guild}/members/${id}`, {
     headers: { Authorization: 'Bot ' + token }, cache: 'no-store', signal: AbortSignal.timeout(6000),
   });
   if (response.status === 404) return null;
-  if (!response.ok) throw new Error('Discord membership verification is unavailable.');
+  if (!response.ok) {
+    console.error('verifiedMember: Discord API failed', response.status, await response.text().catch(() => ''));
+    throw new Error('Discord membership verification is unavailable.');
+  }
   const member = await response.json();
   return member.user?.id === id && !member.pending ? { id, roles: member.roles as string[] } : null;
 }

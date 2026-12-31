@@ -49,7 +49,10 @@ export async function GET(request: Request) {
     const { error: sessionError } = await supabase.auth.exchangeCodeForSession(code);
     if (!sessionError) {
       const { data: { user } } = await supabase.auth.getUser();
-      const member = user && await verifiedMember(user).catch(() => undefined);
+      const member = user && await verifiedMember(user).catch((err) => {
+        console.error('auth/callback verifiedMember failed:', err);
+        return undefined;
+      });
       const discordId = member?.id;
       if (!user || !discordId || !member) {
         await supabase.auth.signOut({ scope: 'local' });
