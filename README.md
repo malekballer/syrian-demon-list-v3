@@ -6,11 +6,13 @@
 </p>
 
 <p align="center">
+  <strong>Les niveaux de Geometry Dash les plus difficiles terminés par des joueurs syriens</strong><br>
   <strong>The hardest Geometry Dash levels completed by Syrian players</strong><br>
   <span dir="rtl" lang="ar">أصعب مراحل جيمتري داش التي أكملها لاعبون سوريون</span>
 </p>
 
 <p align="center">
+  <a href="https://sdl.clowdertech.com/settings">English · Français · العربية</a> ·
   <a href="https://sdl.clowdertech.com/list"><strong>Open the current list</strong></a>
   &nbsp; · &nbsp; <a href="#on-mobile">Mobile</a>
   &nbsp; · &nbsp; <a href="#submit-a-record">Submit a record</a>
@@ -19,7 +21,7 @@
 </p>
 
 <p align="center">
-  <a href="previews-v3/list.png"><img src="previews-v3/list.png" width="100%" alt="LIMBO at number one on the Syrian Demon List, with its creators, showcase and record requirements"></a>
+  <a href="previews-v3/list.png"><img src="previews-v3/list.png" width="100%" alt="LIMBO at number one on the Syrian Demon List, with its creators, showcase and records"></a>
 </p>
 
 <p align="center">
@@ -31,7 +33,7 @@
 
 ## From a level to its first victor
 
-Open **LIMBO** and you’ll see two names with different roles. **BGram** verified the level. **Slicer** earned the first 100% record on SDL. The level page brings the showcase, qualifying percentage and player runs together.
+Open **LIMBO** and you’ll see two names with different roles. **BGram** verified the level. **Slicer** earned the first SDL record. The showcase follows the oldest dated public completion.
 
 Follow a player into the leaderboard to see how each clear contributed to their score. Select a governorate on the map to compare local players, or switch the ranking from points to completions.
 
@@ -56,7 +58,7 @@ Follow a player into the leaderboard to see how each clear contributed to their 
 
 1. Sign in with Discord and use `/link` in GD Syria to check your player name.
 2. Use `/submit` or open **Submit** on the v3 website. Pick a level and add your video, platform and mod menu.
-3. For a progress run, enter the percentage you reached. Check the minimum on the level page first. For a full clear, the bot defaults to **100%**.
+3. Submit a full clear. Check the video link before sending it.
 4. Add any raw footage or notes for the reviewers. Check `/status` privately for their decision.
 
 <details>
@@ -79,7 +81,7 @@ Paste a profile or level link into Discord. A profile card shows the player’s 
 
 <p align="center">
   <a href="previews-v3/player.png"><img src="previews-v3/player.png" width="49%" alt="Player card for zeinbgr showing Trickshot, Judgement Knights, Cognition and RUST"></a>
-  <a href="previews-v3/level.png"><img src="previews-v3/level.png" width="49%" alt="Level card for LIMBO showing Slicer's 100% record"></a>
+  <a href="previews-v3/level.png"><img src="previews-v3/level.png" width="49%" alt="Level card for LIMBO showing Slicer's completion"></a>
 </p>
 
 | Milestone | Discord role |
@@ -96,7 +98,7 @@ Each level counts once. Use `/sync` to refresh your roles after a record is appr
 | --- | --- |
 | `/account` | Show your profile or look up a player. |
 | `/records` | Find approved records by level name or GD ID. |
-| `/submit` | Send a completion or progress run for review. |
+| `/submit` | Send a completion for review. |
 | `/status` | Read recent decisions and staff replies privately. |
 | `/request` | Request a merge, appeal or correction. |
 | `/link` | Check which SDL profile is linked to your Discord account. |

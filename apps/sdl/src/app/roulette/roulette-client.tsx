@@ -1,5 +1,8 @@
 "use client";
 
+
+import {translate as uiText,useLanguage as useUiLocale} from "@/components/Language";
+import { T, LevelName } from '@/components/Language';
 import { useState, useEffect, useMemo, useRef, useSyncExternalStore } from 'react';
 import Link from 'next/link';
 import { AnimatePresence, motion } from 'motion/react';
@@ -107,6 +110,7 @@ function derivePhase(run: RouletteRun | null): RoulettePhase {
 }
 
 export default function RouletteClient({ initialLevels }: RouletteClientProps) {
+  const uiLocale=useUiLocale();
   const storedRun = useSyncExternalStore(subscribeToRouletteStore, getRunSnapshot, getServerRunSnapshot);
   const [sessionRun, setSessionRun] = useState<RouletteRun | null>(null);
   const [phaseOverride, setPhaseOverride] = useState<RoulettePhase | null>(null);
@@ -145,7 +149,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
   const progression = run?.progression ?? [];
   const currentLevel = levels[progression.length];
   const currentPercentage = progression[progression.length - 1] || 0;
-  const placeholder = `At least ${currentPercentage + 1}%`;
+  const placeholder = `${uiText('At least', uiLocale)} ${currentPercentage + 1}%`;
   const isActive = phase === 'playing';
   const totalDrawn = levels.length;
   const isSelecting = phase === 'selecting' && progression.length === 0;
@@ -245,7 +249,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
   };
 
   const onImport = () => {
-    if (isActive && !window.confirm('This will overwrite the currently running roulette. Continue?')) {
+    if (isActive && !window.confirm(uiText('This will overwrite the currently running roulette. Continue?',uiLocale))) {
       return;
     }
     fileInputRef.current?.showPicker();
@@ -335,10 +339,10 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
           transition={{ layout: { type: 'spring', stiffness: 260, damping: 26 } }}
         >
           <div className="roulette-panel__heading">
-            <span className="roulette-eyebrow">Syrian Demon List</span>
-            <h1 className="roulette-title">Roulette</h1>
+            <span className="roulette-eyebrow"><T text="Syrian Demon List"/></span>
+            <h1 className="roulette-title"><T text={"Roulette"}/></h1>
             <p className="roulette-subtitle">
-              Random Extreme Demons, one percent at a time. Reach 100% to conquer the list.
+              <T text="Random Extreme Demons, one percent at a time. Reach 100% to conquer the list."/>
             </p>
           </div>
 
@@ -352,7 +356,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                 exit={{ opacity: 0, x: 18 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               >
-                <div className="roulette-state__label">Number of demons</div>
+                <div className="roulette-state__label"><T text={"Number of demons"}/></div>
                 <div className="roulette-counts">
                   {effectiveCount.map((option) => (
                     <motion.button
@@ -380,7 +384,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                 >
-                  Start Roulette
+                  <T text={"Start Roulette"}/>
                 </motion.button>
               </motion.section>
             )}
@@ -394,18 +398,18 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                 exit={{ opacity: 0, x: 18 }}
                 transition={{ type: 'spring', stiffness: 260, damping: 26 }}
               >
-                <div className="roulette-state__label">Current run</div>
+                <div className="roulette-state__label"><T text={"Current run"}/></div>
                 <div className="roulette-stats">
                   <div className="roulette-stat">
                     <span className="roulette-stat__value">{progression.length}/{totalDrawn}</span>
-                    <span className="roulette-stat__caption">Drawn</span>
+                    <span className="roulette-stat__caption"><T text={"Drawn"}/></span>
                   </div>
                   <div className="roulette-stat">
                     <span className="roulette-stat__value">{currentPercentage}%</span>
-                    <span className="roulette-stat__caption">Highest</span>
+                    <span className="roulette-stat__caption"><T text={"Highest"}/></span>
                   </div>
                 </div>
-                <div className="roulette-progress" aria-label="Roulette progress">
+                <div className="roulette-progress" aria-label={uiText("Roulette progress",uiLocale)}>
                   <motion.span
                     className="roulette-progress__fill"
                     initial={false}
@@ -420,11 +424,9 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                 >
-                  Restart
-                </motion.button>
+                  <T text="Restart"/> </motion.button>
                 <p className="roulette-note">
-                  Restarting mid-run discards your progress. Give up first to keep it.
-                </p>
+                  <T text="Restarting mid-run discards your progress. Give up first to keep it."/> </p>
               </motion.section>
             )}
 
@@ -440,16 +442,16 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                 <div className={`roulette-verdict roulette-verdict--${phase}`}>
                   {phase === 'won' ? 'Conquered' : phase === 'lost' ? 'Gave Up' : 'Run Complete'}
                 </div>
-                {phase === 'lost' && currentLevel && <p className="roulette-note">Gave up on <Link href={`/list/${currentLevel.gd_level_id ?? currentLevel.id}`}>#{currentLevel.rank} {currentLevel.name}</Link></p>}
-                {currentPercentage < 100 && <button type="button" className="btn roulette-primary" onClick={() => setShowRemaining(prev => !prev)}>{showRemaining ? 'Hide remaining levels' : 'Show remaining levels'}</button>}
+                {phase === 'lost' && currentLevel && <p className="roulette-note"><T text={"Gave up on"}/> <Link href={`/list/${currentLevel.gd_level_id ?? currentLevel.id}`}>#{currentLevel.rank} <LevelName name={currentLevel.name}/></Link></p>}
+                {currentPercentage < 100 && <button type="button" className="btn roulette-primary" onClick={() => setShowRemaining(prev => !prev)}><T text={showRemaining ? 'Hide remaining levels' : 'Show remaining levels'}/></button>}
                 <div className="roulette-stats">
                   <div className="roulette-stat">
                     <span className="roulette-stat__value">{progression.length}</span>
-                    <span className="roulette-stat__caption">Levels</span>
+                    <span className="roulette-stat__caption"><T text={"Levels"}/></span>
                   </div>
                   <div className="roulette-stat">
                     <span className="roulette-stat__value">{currentPercentage}%</span>
-                    <span className="roulette-stat__caption">Highest</span>
+                    <span className="roulette-stat__caption"><T text={"Highest"}/></span>
                   </div>
                 </div>
                 <motion.button
@@ -459,22 +461,21 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   whileHover={{ scale: 1.02 }}
                   whileTap={{ scale: 0.97 }}
                 >
-                  New Roulette
-                </motion.button>
+                  <T text="New Roulette"/> </motion.button>
               </motion.section>
             )}
           </AnimatePresence>
 
           <div className="roulette-panel__footer">
             <p className="roulette-note">
-              The roulette saves automatically. Based on the Extreme Demon Roulette by{' '}
+              <T text="The roulette saves automatically. Based on the Extreme Demon Roulette by"/>{' '}
               <a href="https://matcool.github.io/extreme-demon-roulette/" target="_blank" rel="noopener noreferrer">
                 matcool
               </a>
               .
             </p>
             <div className="roulette-save">
-              <span className="roulette-state__label">Manual load / save</span>
+              <span className="roulette-state__label"><T text={"Manual load / save"}/></span>
               <div className="roulette-save__buttons">
                 <motion.button
                   type="button"
@@ -483,7 +484,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                 >
-                  Import
+                  <T text={"Import"}/>
                 </motion.button>
                 <motion.button
                   type="button"
@@ -493,7 +494,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   whileHover={{ scale: 1.03 }}
                   whileTap={{ scale: 0.96 }}
                 >
-                  Export
+                  <T text={"Export"}/>
                 </motion.button>
               </div>
             </div>
@@ -525,13 +526,12 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                     </div>
                     <div className="roulette-card__content">
                       <h2 className="roulette-card__name">
-                        <Link href={`/list/${currentLevel.gd_level_id ?? currentLevel.id}`}>{currentLevel.name}</Link>
+                        <Link href={`/list/${currentLevel.gd_level_id ?? currentLevel.id}`}><LevelName name={currentLevel.name}/></Link>
                       </h2>
                       <div className="roulette-card__footer">
                         {currentLevel.video && (
                           <a className="roulette-card__video" href={currentLevel.video} target="_blank" rel="noopener noreferrer">
-                            Watch attempt
-                          </a>
+                            <T text="Watch attempt"/> </a>
                         )}
                       </div>
                     </div>
@@ -541,7 +541,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                         type="button"
                         className={`roulette-card__id roulette-card__id--inline${copiedId === (currentLevel.gd_level_id ?? currentLevel.id) ? ' is-copied' : ''}`}
                         onClick={() => onCopyId(currentLevel.gd_level_id ?? currentLevel.id)}
-                        title="Click to copy the level ID"
+                        title={uiText("Click to copy the level ID",uiLocale)}
                         whileTap={{ scale: 0.95 }}
                         transition={{ type: 'spring', stiffness: 320, damping: 22 }}
                       >
@@ -569,8 +569,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.95 }}
                       >
-                        Done
-                      </motion.button>
+                        <T text="Done"/> </motion.button>
                       <motion.button
                         type="button"
                         className="btn roulette-danger"
@@ -578,7 +577,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                         whileHover={{ scale: 1.04 }}
                         whileTap={{ scale: 0.95 }}
                       >
-                        Give Up
+                        <T text={"Give Up"}/>
                       </motion.button>
                     </form>
                   </div>
@@ -609,12 +608,11 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   </div>
                   <div className="roulette-card__content">
                     <h2 className="roulette-card__name">
-                      <Link href={`/list/${level.gd_level_id ?? level.id}`}>{level.name}</Link>
+                      <Link href={`/list/${level.gd_level_id ?? level.id}`}><LevelName name={level.name}/></Link>
                     </h2>
                     {level.video && (
                       <a className="roulette-card__video" href={level.video} target="_blank" rel="noopener noreferrer">
-                        Watch attempt
-                      </a>
+                        <T text="Watch attempt"/> </a>
                     )}
                   </div>
                 </div>
@@ -622,7 +620,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                    type="button"
                    className={`roulette-card__id roulette-card__id--corner${copiedId === (level.gd_level_id ?? level.id) ? ' is-copied' : ''}`}
                    onClick={() => onCopyId(level.gd_level_id ?? level.id)}
-                   title="Click to copy the level ID"
+                   title={uiText("Click to copy the level ID",uiLocale)}
                    whileTap={{ scale: 0.94 }}
                  >
                    {copiedId === (level.gd_level_id ?? level.id)
@@ -645,8 +643,8 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   <h2 className="roulette-results__title">
                     {phase === 'won' ? 'Roulette Cleared' : phase === 'lost' ? 'Run Ended' : 'Results'}
                   </h2>
-                  <p className="roulette-results__line">Number of levels: {progression.length}</p>
-                  <p className="roulette-results__line">Highest percent: {currentPercentage}%</p>
+                  <p className="roulette-results__line"><T text="Number of levels:"/> {progression.length}</p>
+                  <p className="roulette-results__line"><T text="Highest percent:"/> {currentPercentage}%</p>
                 </motion.article>
               )}
             </AnimatePresence>
@@ -660,7 +658,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   exit={{ opacity: 0, y: -18 }}
                   transition={{ type: 'spring', stiffness: 220, damping: 26 }}
                 >
-                  <p className="roulette-note">Remaining levels</p>
+                  <p className="roulette-note"><T text={"Remaining levels"}/></p>
                   {levels
                     .slice(progression.length + (phase === 'lost' ? 1 : 0))
                     .map((level, i) => (
@@ -686,12 +684,11 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                           </div>
                           <div className="roulette-card__content">
                             <h2 className="roulette-card__name">
-                              <Link href={`/list/${level.gd_level_id ?? level.id}`}>{level.name}</Link>
+                              <Link href={`/list/${level.gd_level_id ?? level.id}`}><LevelName name={level.name}/></Link>
                             </h2>
                             {level.video && (
                               <a className="roulette-card__video" href={level.video} target="_blank" rel="noopener noreferrer">
-                                Watch attempt
-                              </a>
+                                <T text="Watch attempt"/> </a>
                             )}
                           </div>
                         </div>
@@ -699,7 +696,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                            type="button"
                            className={`roulette-card__id roulette-card__id--corner${copiedId === (level.gd_level_id ?? level.id) ? ' is-copied' : ''}`}
                            onClick={() => onCopyId(level.gd_level_id ?? level.id)}
-                           title="Click to copy the level ID"
+                           title={uiText("Click to copy the level ID",uiLocale)}
                            whileTap={{ scale: 0.94 }}
                          >
                            {copiedId === (level.gd_level_id ?? level.id)
@@ -726,7 +723,7 @@ export default function RouletteClient({ initialLevels }: RouletteClientProps) {
                   exit={{ opacity: 0, x: 30, scale: 0.9 }}
                   transition={{ type: 'spring', stiffness: 320, damping: 24 }}
                 >
-                  <p>{toast}</p>
+                  <p><T text={toast}/></p>
                 </motion.div>
               ))}
             </AnimatePresence>

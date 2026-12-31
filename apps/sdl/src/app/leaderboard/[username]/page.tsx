@@ -1,3 +1,5 @@
+import VersionCheck from '@/components/VersionCheck';
+import { publicVersion } from '@/lib/public-version';
 import { profileMetadata } from '@/lib/share';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -15,7 +17,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return profileMetadata(username);
 }
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export default async function LeaderboardUsernamePage({ params, searchParams }: Props) {
   const { username } = await params;
@@ -47,6 +49,7 @@ export default async function LeaderboardUsernamePage({ params, searchParams }: 
 
   return (
     <Suspense fallback={null}>
+      <VersionCheck scope="leaderboard" version={await publicVersion('leaderboard')} />
       <LeaderboardClient
         initialLeaderboard={leaderboardData.leaderboard}
         initialUnranked={leaderboardData.unrankedPlayers}

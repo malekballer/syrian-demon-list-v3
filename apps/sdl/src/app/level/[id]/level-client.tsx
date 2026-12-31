@@ -1,5 +1,10 @@
 "use client";
 
+
+import {translate as uiText,useLanguage as useUiLocale} from "@/components/Language";
+import { T, LevelName } from '@/components/Language';
+import { Showcase } from '@/components/Showcase';
+import UploadDate,{useDatedRecords} from '@/components/UploadDate';
 import { useState, useEffect, useMemo } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import Link from 'next/link';
@@ -28,6 +33,7 @@ interface LevelClientProps {
 }
 
 export default function LevelClient({ initialLevels, initialSelectedIndex, initialEditors, initialActivity }: LevelClientProps) {
+  const uiLocale=useUiLocale();
   const [levels] = useState<LevelWithRecords[]>(initialLevels);
   const [selectedIndex, setSelectedIndex] = useState(initialSelectedIndex);
   const [query, setQuery] = useState('');
@@ -170,11 +176,9 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
   }, [levels, query, selectedTags, sortBy, sortOrder]);
 
   const selectedLevel = levels[selectedIndex];
+  const datedRecords = useDatedRecords(selectedLevel?.records);
 
-  const showcaseVideoUrl = selectedLevel?.records?.[0]?.link || selectedLevel?.video_url || '';
-  const videoUrl = showcaseVideoUrl
-    ? `https://www.youtube.com/embed/${showcaseVideoUrl.match(/.*(?:youtu.be\/|v\/|u\/\w\/|embed\/|watch\?v=)([^#\&\?]*).*/)?.[1] ?? ''}`
-    : '';
+
 
   return (
     <>
@@ -186,7 +190,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                 <input
                   type="text"
                   className="search-bar type-label-lg"
-                  placeholder="Search levels or creators..."
+                  placeholder={uiText("Search levels or creators...",uiLocale)}
                   style={{ width: '100%', paddingRight: '2rem' }}
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
@@ -195,7 +199,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   <button
                     onClick={() => setQuery('')}
                     style={{ position: 'absolute', right: '0.6rem', background: 'none', border: 'none', color: 'inherit', opacity: 0.6, cursor: 'pointer', fontSize: '1rem', fontWeight: 'bold', padding: '0.2rem', display: 'flex', alignItems: 'center', justifyContent: 'center' }}
-                    title="Clear search"
+                    title={uiText("Clear search",uiLocale)}
                   >
                     ✕
                   </button>
@@ -217,7 +221,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   cursor: 'pointer',
                   position: 'relative',
                 }}
-                title="Toggle Filters"
+                title={uiText("Toggle Filters",uiLocale)}
               >
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
                   <line x1="4" y1="21" x2="4" y2="14"></line>
@@ -242,16 +246,16 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
               <div style={{ margin: '0.5rem 0', padding: '0.75rem', background: 'rgba(0,0,0,0.04)', borderRadius: '8px', border: '1px solid rgba(0,0,0,0.1)', maxHeight: '320px', overflowY: 'auto' }}>
                 <div style={{ display: 'flex', gap: '0.75rem', alignItems: 'center', justifyContent: 'space-between', marginBottom: '0.75rem', paddingBottom: '0.6rem', borderBottom: '1px solid rgba(0,0,0,0.1)' }}>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <span className="type-label-sm" style={{ opacity: 0.7, color: 'inherit' }}>Sort By:</span>
+                    <span className="type-label-sm" style={{ opacity: 0.7, color: 'inherit' }}><T text={"Sort By:"}/></span>
                     <select value={sortBy} onChange={(e) => setSortBy(e.target.value as 'list' | 'aredl')} className="type-label-sm" style={{ background: 'var(--color-background, #ffffff)', color: 'var(--color-on-background, inherit)', border: '1px solid var(--color-border, rgba(0,0,0,0.15))', padding: '0.25rem 0.4rem', borderRadius: '4px', cursor: 'pointer' }}>
-                      <option value="list">List Rank</option>
-                      <option value="aredl">AREDL Rank</option>
+                      <option value="list"><T text={"List Rank"}/></option>
+                      <option value="aredl"><T text={"AREDL Rank"}/></option>
                     </select>
                   </div>
                   <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    <span className="type-label-sm" style={{ opacity: 0.7, color: 'inherit' }}>Order:</span>
+                    <span className="type-label-sm" style={{ opacity: 0.7, color: 'inherit' }}><T text={"Order:"}/></span>
                     <button onClick={() => setSortOrder((prev) => prev === 'asc' ? 'desc' : 'asc')} className="type-label-sm" style={{ background: 'rgba(0,0,0,0.05)', color: 'inherit', border: '1px solid rgba(0,0,0,0.15)', padding: '0.25rem 0.5rem', borderRadius: '4px', cursor: 'pointer' }}>
-                      {sortOrder === 'asc' ? '▲ Ascending' : '▼ Descending'}
+                      <T text={sortOrder === 'asc' ? '▲ Ascending' : '▼ Descending'}/>
                     </button>
                   </div>
                 </div>
@@ -259,7 +263,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                 {Object.entries(CATEGORIZED_TAGS).map(([category, tags]) => (
                   <div key={category} style={{ marginBottom: '0.6rem' }}>
                     <div className="type-label-sm" style={{ opacity: 0.7, fontWeight: 'bold', marginBottom: '0.25rem', textTransform: 'uppercase', color: 'inherit' }}>
-                      {category}
+                      <T text={category}/>
                     </div>
                     <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.3rem' }}>
                       {tags.map((tag) => (
@@ -277,7 +281,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                             cursor: 'pointer',
                           }}
                         >
-                          {tag}
+                          {tag && <T text={tag}/>}
                         </button>
                       ))}
                     </div>
@@ -287,8 +291,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                 {selectedTags.length > 0 && (
                   <div style={{ marginTop: '0.5rem', textAlign: 'right' }}>
                     <button onClick={() => setSelectedTags([])} className="type-label-sm" style={{ background: 'none', border: 'none', color: '#ce1126', cursor: 'pointer', textDecoration: 'underline', fontWeight: 'bold' }}>
-                      Reset Tags
-                    </button>
+                      <T text="Reset Tags"/> </button>
                   </div>
                 )}
               </div>
@@ -322,7 +325,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                           color: originalIndex === selectedIndex ? '#002623' : '#edebe0',
                           textShadow: originalIndex === selectedIndex ? 'none' : '0 2px 8px rgba(0, 0, 0, 0.9)',
                         }}>
-                          {level.name}
+                          <LevelName name={level.name}/>
                         </span>
                       </button>
                     </td>
@@ -350,7 +353,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   <div className="hero-content">
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem' }}>
                       <h1 className="hero-title type-label-lg" style={{ margin: 0, fontSize: '2.2rem', fontWeight: 800, textShadow: '0 4px 12px rgba(0, 0, 0, 0.8)', color: '#ffffff', lineHeight: 1.1, fontFamily: "'Lexend Deca', sans-serif !important" }}>
-                        {selectedLevel.name}
+                        <LevelName name={selectedLevel.name}/>
                       </h1>
                       <span className="hero-rank-badge type-label-lg" style={{ fontSize: '1.6rem', fontWeight: 900, color: '#b9a779', background: 'rgba(0,38,35,0.95)', padding: '0.4rem 1.4rem', height: '52px', display: 'inline-flex', alignItems: 'center', justifyContent: 'center', borderRadius: '12px', border: '1px solid rgba(185,167,121,0.4)', flexShrink: 0, boxShadow: '0 6px 18px rgba(0,0,0,0.6)', boxSizing: 'border-box' }}>
                         #{selectedIndex + 1}
@@ -376,7 +379,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                               backdropFilter: 'blur(8px)',
                             }}
                           >
-                            {tag}
+                            {tag && <T text={tag}/>}
                           </button>
                         ))}
                       </div>
@@ -388,7 +391,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                           <path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                         </svg>
                         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-                          <span className="type-label-sm" style={{ fontSize: '0.65rem', color: 'rgba(237, 235, 224, 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, marginBottom: '3px' }}>Creators</span>
+                          <span className="type-label-sm" style={{ fontSize: '0.65rem', color: 'rgba(237, 235, 224, 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, marginBottom: '3px' }}><T text={"Creators"}/></span>
                           <span className="type-label-lg" style={{ fontSize: '0.95rem', fontWeight: 700, color: '#edebe0', lineHeight: 1.4, wordBreak: 'break-word' }}>
                             {formatCreators(selectedLevel.creators, selectedLevel.creator)}
                           </span>
@@ -400,7 +403,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                           <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                         </svg>
                         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-                          <span className="type-label-sm" style={{ fontSize: '0.65rem', color: 'rgba(237, 235, 224, 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, marginBottom: '2px' }}>Verifier</span>
+                          <span className="type-label-sm" style={{ fontSize: '0.65rem', color: 'rgba(237, 235, 224, 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, marginBottom: '2px' }}><T text={"Verifier"}/></span>
                           <span className="type-label-lg" style={{ fontSize: '0.95rem', fontWeight: 700, color: '#edebe0', wordBreak: 'break-word' }}>
                             {selectedLevel.verifier || 'Unknown'}
                           </span>
@@ -412,7 +415,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                           <rect x="2" y="3" width="20" height="14" rx="2" ry="2"></rect><line x1="8" y1="21" x2="16" y2="21"></line><line x1="12" y1="17" x2="12" y2="21"></line>
                         </svg>
                         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-                          <span className="type-label-sm" style={{ fontSize: '0.65rem', color: 'rgba(237, 235, 224, 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, marginBottom: '2px' }}>Publisher</span>
+                          <span className="type-label-sm" style={{ fontSize: '0.65rem', color: 'rgba(237, 235, 224, 0.6)', textTransform: 'uppercase', letterSpacing: '0.5px', fontWeight: 700, marginBottom: '2px' }}><T text={"Publisher"}/></span>
                           <span className="type-label-lg" style={{ fontSize: '0.95rem', fontWeight: 700, color: '#edebe0', wordBreak: 'break-word' }}>
                             {selectedLevel.publisher || selectedLevel.creator || (selectedLevel.creators.length ? selectedLevel.creators[0] : 'Unknown')}
                           </span>
@@ -426,19 +429,19 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
-                          <span className="type-label-sm" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.6)', marginBottom: '2px' }}>POINTS</span>
+                          <span className="type-label-sm" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.6)', marginBottom: '2px' }}><T text={"POINTS"}/></span>
                           <span className="type-label-lg" style={{ fontSize: '0.95rem', fontWeight: 800, color: '#ffffff' }}>
                             {selectedLevel.points_100}
                           </span>
                         </div>
                       </div>
 
-                      <div className="stat-pill copy-id-pill" onClick={() => copyId(selectedLevel.gd_level_id ?? selectedLevel.id)} style={{ cursor: 'pointer' }} title="Click to copy ID">
+                      <div className="stat-pill copy-id-pill" onClick={() => copyId(selectedLevel.gd_level_id ?? selectedLevel.id)} style={{ cursor: 'pointer' }} title={uiText("Click to copy ID",uiLocale)}>
                         <div style={{ width: 32, height: 32, borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', background: 'rgba(239, 68, 68, 0.25)', color: '#ef4444', flexShrink: 0 }}>
                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column', justifyContent: 'center', flex: 1, minWidth: 0 }}>
-                          <span className="type-label-sm" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.6)', marginBottom: '2px', display: 'block', lineHeight: 1.2 }}>LEVEL ID</span>
+                          <span className="type-label-sm" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.6)', marginBottom: '2px', display: 'block', lineHeight: 1.2 }}><T text={"LEVEL ID"}/></span>
                           <span className="type-label-lg" style={{ fontSize: '0.95rem', fontWeight: 800, color: '#ffffff', whiteSpace: 'nowrap', overflow: 'visible', display: 'block', lineHeight: 1.4 }}>
                             {copied ? 'Copied!' : (selectedLevel.gd_level_id ?? selectedLevel.id)}
                           </span>
@@ -450,13 +453,13 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                         target="_blank"
                         rel="noopener noreferrer"
                         className="stat-pill aredl-pill-link"
-                        title="View this level on AREDL"
+                        title={uiText("View this level on AREDL",uiLocale)}
                         style={{ textDecoration: 'none', cursor: 'pointer', display: 'flex', alignItems: 'center', gap: '8px' }}
                       >
                         <img src="https://avatars.githubusercontent.com/u/136633743?s=200&v=4" alt="AREDL Icon" style={{ width: 32, height: 32, borderRadius: '50%', objectFit: 'cover', flexShrink: 0 }} />
                         <div style={{ display: 'flex', flexDirection: 'column', flex: 1, minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-                            <span className="type-label-sm" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.6)', marginBottom: '2px' }}>AREDL RANK</span>
+                            <span className="type-label-sm" style={{ fontSize: '0.62rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.6)', marginBottom: '2px' }}><T text={"AREDL RANK"}/></span>
                             <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.85 }}>
                               <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
                               <polyline points="15 3 21 3 21 9"></polyline>
@@ -471,39 +474,28 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                     </div>
 
                     <div style={{ width: '100%', borderRadius: '12px', overflow: 'hidden', border: '1px solid rgba(185, 167, 121, 0.25)', position: 'relative', aspectRatio: '16 / 9', background: '#000' }}>
-                      <iframe
-                        className="video"
-                        id="videoframe"
-                        src={videoUrl}
-                        frameBorder="0"
-                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-                        allowFullScreen
-                        style={{ position: 'absolute', top: 0, left: 0, width: '100%', height: '100%', display: 'block' }}
-                      ></iframe>
+                      <Showcase link={datedRecords[0]?.link ?? selectedLevel.video_url ?? ''}/>
                     </div>
                   </div>
                 </div>
 
-                <div className="section-header" style={{ marginTop: '1.5rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
+                <div data-record-heading="" className="section-header" style={{ marginTop: '1.5rem', marginBottom: '0.4rem', display: 'flex', alignItems: 'center', gap: '0.6rem' }}>
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                     <circle cx="12" cy="8" r="7"></circle>
                     <polyline points="8.21 13.89 7 23 12 20 17 23 15.79 13.88"></polyline>
                   </svg>
-                  <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.25rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px' }}>Records</h3>
+                  <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.25rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px' }}><T text={"Records"}/></h3>
                 </div>
-                <p style={{ margin: '0 0 1rem 0', fontSize: '0.9rem', opacity: 0.8, lineHeight: 1.4 }}>
-                  <strong>{selectedLevel.percent_to_qualify}%</strong> or better to qualify
-                </p>
 
                 <div style={{ display: 'flex', flexDirection: 'column', gap: '0.65rem', marginTop: '1rem' }}>
                   {selectedLevel.records.length === 0 ? (
                     <div style={{ padding: '1.2rem', textAlign: 'center', opacity: 0.5, fontSize: '0.9rem' }} className="type-label-lg">
-                      No records submitted yet.
+                      <T text={"No records submitted yet."}/>
                     </div>
                   ) : (
-                    selectedLevel.records.map((record) => (
+                    datedRecords.map((record) => (
                       <div
-                        key={record.link}
+                        key={record.id ?? record.link}
                         style={{
                           display: 'flex',
                           alignItems: 'center',
@@ -515,11 +507,6 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                           gap: '0.75rem',
                         }}
                       >
-                        <div style={{ minWidth: '58px', padding: '0.35rem 0.5rem', background: 'rgba(185, 167, 121, 0.2)', border: '1px solid rgba(185, 167, 121, 0.35)', borderRadius: '8px', textAlign: 'center', flexShrink: 0 }}>
-                          <span className="type-label-lg" style={{ fontWeight: 800, fontSize: '0.95rem', color: '#b9a779' }}>
-                            {record.percent}%
-                          </span>
-                        </div>
 
                         <div style={{ display: 'flex', alignItems: 'center', gap: '0.75rem', flex: 1, minWidth: 0 }}>
                           <img
@@ -529,12 +516,12 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                             style={{ width: '36px', height: '36px', borderRadius: '50%', objectFit: 'cover', border: '2px solid rgba(255,255,255,0.15)', flexShrink: 0 }}
                           />
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem', minWidth: 0, flex: 1 }}>
-                            <a href={`/leaderboard/${encodeURIComponent(record.user)}`} className="type-label-lg link" style={{ fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', color: 'inherit', lineHeight: '1.4', paddingBottom: '2px' }}>
+                            <div data-record-user=""><a href={`/leaderboard/${encodeURIComponent(record.user)}`} className="type-label-lg link" style={{ fontWeight: 800, fontSize: '0.95rem', textDecoration: 'none', color: 'inherit', lineHeight: '1.4', paddingBottom: '2px' }}>
                               {record.user}
-                            </a>
+                            </a><UploadDate key={record.link} uploadedAt={record.uploadedAt}/></div>
                             {record.mobile && (
                               <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.75, flexShrink: 0 }}>
-                                <title>Mobile Player</title>
+                                <title><T text={"Mobile Player"}/></title>
                                 <rect x="5" y="2" width="14" height="20" rx="2" ry="2"></rect>
                                 <line x1="12" y1="18" x2="12.01" y2="18"></line>
                               </svg>
@@ -570,7 +557,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   <path d="M23 21v-2a4 4 0 0 0-3-3.87"></path>
                   <path d="M16 3.13a4 4 0 0 1 0 7.75"></path>
                 </svg>
-                <h3 className="section-title">List Editors</h3>
+                <h3 className="section-title"><T text={"List Editors"}/></h3>
               </div>
               {editors.length > 0 ? (
                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '0.75rem', justifyContent: 'center' }}>
@@ -624,7 +611,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   ))}
                 </div>
               ) : (
-                <p style={{ opacity: 0.5, textAlign: 'center', padding: '1rem' }}>No editors found</p>
+                <p style={{ opacity: 0.5, textAlign: 'center', padding: '1rem' }}><T text={"No editors found"}/></p>
               )}
             </div>
 
@@ -634,7 +621,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   <circle cx="12" cy="12" r="10"></circle>
                   <polyline points="12 6 12 12 16 14"></polyline>
                 </svg>
-                <h3 className="section-title">Changelog</h3>
+                <h3 className="section-title"><T text={"Changelog"}/></h3>
               </div>
               <div className="changelog-timeline-container" style={{ display: 'flex', flexDirection: 'column', gap: '1.25rem', maxHeight: '520px', overflowY: 'auto', overflowX: 'hidden', paddingRight: '6px' }}>
                 {activity.length > 0 ? (
@@ -698,7 +685,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                         </p>
                         {item.easier && (
                           <p style={{ margin: '0.5rem 0 0 0', fontSize: '0.8rem', opacity: 0.7, color: '#edebe0' }}>
-                            Easier: <strong>{item.easier}</strong>{item.harder ? ` • Harder: <strong>${item.harder}</strong>` : ''}
+                            <T text="Easier:"/> <strong>{item.easier}</strong>{item.harder ? ` • Harder: <strong>${item.harder}</strong>` : ''}
                           </p>
                         )}
                       </div>
@@ -706,8 +693,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
                   ))
                 ) : (
                   <div className="changelog-empty" style={{ padding: '1.5rem', textAlign: 'center', opacity: 0.5, fontSize: '0.9rem' }}>
-                    No changelog entries
-                  </div>
+                    <T text="No changelog entries"/> </div>
                 )}
               </div>
             </div>
@@ -727,7 +713,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
               }}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={mobileTab === 'list' ? '#002623' : '#edebe0'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><line x1="8" y1="6" x2="21" y2="6"></line><line x1="8" y1="12" x2="21" y2="12"></line><line x1="8" y1="18" x2="21" y2="18"></line><line x1="3" y1="6" x2="3.01" y2="6"></line><line x1="3" y1="12" x2="3.01" y2="12"></line><line x1="3" y1="18" x2="3.01" y2="18"></line></svg>
-              <span>List</span>
+              <span><T text={"List"}/></span>
             </button>
             <button
               onClick={() => setMobileTab('level')}
@@ -740,7 +726,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
               }}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={mobileTab === 'level' ? '#002623' : '#edebe0'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon></svg>
-              <span>Level</span>
+              <span><T text={"Level"}/></span>
             </button>
             <button
               onClick={() => setMobileTab('meta')}
@@ -753,7 +739,7 @@ export default function LevelClient({ initialLevels, initialSelectedIndex, initi
               }}
             >
               <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke={mobileTab === 'meta' ? '#002623' : '#edebe0'} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg>
-              <span>Updates</span>
+              <span><T text="Updates"/></span>
             </button>
           </div>
         )}

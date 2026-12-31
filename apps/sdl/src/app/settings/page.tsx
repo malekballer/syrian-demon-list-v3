@@ -1,3 +1,5 @@
+import { T } from '@/components/Language';
+import {LanguageSettings} from '@/components/Language';
 import type { Metadata } from "next";
 import { LiquidGlassSettings } from "@/components/LiquidGlass";
 
@@ -12,8 +14,9 @@ export default function SettingsPage() {
     <main className="page-account">
       <div className="account-container">
         <div className="account-heading">
-          <h1>Settings</h1>
+          <h1><T text={"Settings"}/></h1>
         </div>
+        <LanguageSettings />
         <LiquidGlassSettings />
       </div>
     </main>

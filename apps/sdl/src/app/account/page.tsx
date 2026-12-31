@@ -1,3 +1,4 @@
+import { mergeHistory } from '@/lib/merge-requests';
 import type { Metadata } from 'next';
 import type { ComponentType } from 'react';
 import { redirect } from 'next/navigation';
@@ -44,9 +45,10 @@ export default async function AccountPage() {
     redirect('/');
   }
 
-  const [{ leaderboard, unrankedPlayers }, sdlData] = await Promise.all([
+  const [{ leaderboard, unrankedPlayers }, sdlData, merges] = await Promise.all([
     getLeaderboardData(),
     getSdlData(),
+    mergeHistory(resolved.id),
   ]);
   const player = [...leaderboard, ...unrankedPlayers].find(
     (entry) => entry.user.toLowerCase() === resolved.username.toLowerCase()
@@ -64,6 +66,8 @@ export default async function AccountPage() {
     }));
 
   const accountClientProps = {
+    previousNames: [...leaderboard, ...unrankedPlayers].map(p => p.user).filter(name => name !== resolved.username).sort(),
+    mergeHistory: merges,
     initialProfile: {
       username: resolved.username,
       bio: resolved.bio ?? '',

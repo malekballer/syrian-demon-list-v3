@@ -1,3 +1,7 @@
+'use client';
+
+import {translate as uiText,useLanguage as useUiLocale} from "@/components/Language";
 export default function Loading() {
-  return <main data-loading="" role="status" aria-label="Loading page" />;
+  const uiLocale=useUiLocale();
+  return <main data-loading="" role="status" aria-label={uiText("Loading page",uiLocale)} />;
 }

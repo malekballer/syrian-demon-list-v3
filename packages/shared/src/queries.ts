@@ -1,6 +1,6 @@
 import { getSupabasePublic } from './supabase';
 import { scoreForList } from './score';
-import type { Demon, GdRecord, ListId, Player, RankedDemon } from './types';
+import type { Demon, GdPack, GdRecord, ListId, Player, RankedDemon } from './types';
 
 async function fetchAll<T>(queryBuilder: (from: number, to: number) => any): Promise<T[]> {
   const rows: T[] = [];
@@ -57,6 +57,13 @@ export async function getBannedUsernames(): Promise<Set<string>> {
   const { data, error } = await sb.from('banned_players').select('username');
   if (error) throw error;
   return new Set((data || []).map((r) => r.username.trim().toLowerCase()));
+}
+
+export async function getPacks(listId: ListId): Promise<GdPack[]> {
+  const sb = getSupabasePublic();
+  const { data, error } = await sb.from('gd_packs').select('*').eq('list_id', listId);
+  if (error) throw error;
+  return (data || []) as GdPack[];
 }
 
 export interface EditorFromDb {
@@ -179,39 +186,30 @@ export async function getAllSyrianPlayers(): Promise<Player[]> {
   const sb = getSupabasePublic();
   const bannedUsernames = await getBannedUsernames();
 
-  const playersWithGov = await fetchAll<Player>((from, to) =>
-    sb
-      .from('players')
-      .select('*')
-      .not('governorate', 'is', null)
-      .neq('governorate', '')
-      .range(from, to)
-  );
-
   const recordPlayerIds = await fetchAll<{ player_id: string }>((from, to) =>
     sb
       .from('gd_records')
       .select('player_id')
       .eq('list_id', 'syrian')
+      .eq('status', 'approved')
+      .or('is_private.is.null,is_private.eq.false')
+      .order('id')
       .range(from, to)
   );
 
-  const recordPlayerIdSet = new Set(recordPlayerIds.map(r => r.player_id));
-
-  let playersWithRecords: Player[] = [];
-  if (recordPlayerIdSet.size > 0) {
-    const ids = Array.from(recordPlayerIdSet);
-    playersWithRecords = await fetchAll<Player>((from, to) => {
-      const batch = ids.slice(from, to + 1);
-      return sb
-        .from('players')
-        .select('*')
-        .in('id', batch);
-    });
+  const members = await fetchAll<{ player_id: string }>((from, to) =>
+    sb.from('player_lists').select('player_id').eq('list_id', 'syrian').order('player_id').range(from, to)
+  );
+  const ids = [...new Set([...members, ...recordPlayerIds].map(r => r.player_id))];
+  const playersWithRecords: Player[] = [];
+  for (let i = 0; i < ids.length; i += 100) {
+    const { data, error } = await sb.from('players').select('*').in('id', ids.slice(i, i + 100));
+    if (error) throw error;
+    playersWithRecords.push(...(data || []));
   }
 
   const allPlayersMap = new Map<string, Player>();
-  for (const p of [...playersWithGov, ...playersWithRecords]) {
+  for (const p of playersWithRecords) {
     if (!p.username) continue;
     const key = p.username.trim().toLowerCase();
     if (bannedUsernames.has(key)) continue;
@@ -220,4 +218,3 @@ export async function getAllSyrianPlayers(): Promise<Player[]> {
 
   return Array.from(allPlayersMap.values());
 }
-

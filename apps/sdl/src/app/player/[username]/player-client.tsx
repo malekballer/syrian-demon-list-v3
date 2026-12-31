@@ -1,5 +1,7 @@
 "use client";
 
+import { T, LevelName } from '@/components/Language';
+import GovernorateIcon from '@/components/GovernorateIcon';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { motion } from 'motion/react';
@@ -152,8 +154,8 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
     <>
       <main className="page-leaderboard-container">
         <div className="page-leaderboard leaderboard-container">
-          <div className="board-and-profile-grid">
-            
+          <div className="board-and-profile-grid" data-standalone-player="">
+
             <div className="board-container mobile-tab-active" style={{ display: 'none' }}>
             </div>
 
@@ -165,10 +167,10 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                 transition={{ duration: 0.25, ease: 'easeOut' }}
               >
                 <div className="player" style={{ display: 'flex' }}>
-                  
+
                   <div className="player-profile-card" style={{ position: 'relative', display: 'flex', flexDirection: 'column', gap: '1.15rem', padding: '1.4rem', background: 'rgba(0, 26, 23, 0.95)', border: '1px solid rgba(185, 167, 121, 0.25)', borderRadius: '16px', backdropFilter: 'blur(12px)', boxSizing: 'border-box', width: '100%' }}>
                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start', gap: '1rem', flexWrap: 'wrap' }}>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flex: 1, minWidth: '240px' }}>
+                      <div style={{ display: 'flex', alignItems: 'center', gap: '1.25rem', flex: '1 1 270px', minWidth: 0 }}>
                         <img 
                             src={entry.pfp_url || FALLBACK_PFP} 
                             onError={handleImgError}
@@ -178,9 +180,9 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                         <div style={{ display: 'flex', flexDirection: 'column', gap: '0.45rem', minWidth: 0 }}>
                           <div style={{ display: 'flex', alignItems: 'center', gap: '0.65rem', flexWrap: 'wrap' }}>
                             <h1 className="type-label-lg" style={{ margin: 0, fontSize: '1.85rem', fontWeight: 800, color: '#ffffff', lineHeight: 1.2 }}>
-                              {entry.total > 0 && <span style={{ color: '#b9a779', marginRight: '0.35rem' }}>#{getOriginalRank(entry)}</span>}{entry.user}
+                              {entry.total > 0 && <span style={{ color: '#b9a779', marginInlineEnd: '0.35rem' }}>#{getOriginalRank(entry)}</span>}<bdi>{entry.user}</bdi>
                             </h1>
-                            
+
                             {getEditorInfo(entry) && (
                               <div className="staff-badge-wrap staff-badge-container">
                                 <div style={{ display: 'flex', alignItems: 'center', gap: '5px' }}>
@@ -202,11 +204,8 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
 
 <div style={{ display: 'flex', alignItems: 'center', gap: '0.6rem', flexWrap: 'wrap', marginTop: '0.15rem' }}>
                             <div style={{ display: 'inline-flex', alignItems: 'center', gap: '7px', background: 'rgba(0, 30, 26, 0.85)', border: '1.5px solid rgba(185, 167, 121, 0.45)', padding: '0.35rem 0.85rem', borderRadius: '9px' }}>
-                              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" style={{ flexShrink: 0 }}>
-                                <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path>
-                                <circle cx="12" cy="10" r="3"></circle>
-                              </svg>
-                              <span style={{ fontSize: '0.9rem', fontWeight: 800, color: '#edebe0', letterSpacing: '0.2px' }}>{entry.governorate || 'Syria'}</span>
+
+                              <a href={entry.governorate ? '/leaderboard?region='+encodeURIComponent(entry.governorate) : undefined} style={{ fontSize: '0.9rem', fontWeight: 800, color: '#edebe0', letterSpacing: '0.2px' }}><GovernorateIcon name={entry.governorate} size={21} /><T text={entry.governorate || 'Syria'}/></a>
                             </div>
 
                             {entry.discord_tag && (
@@ -234,32 +233,31 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
 
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', gap: '0.4rem', width: '100%', marginTop: '0.25rem' }}>
                       <div style={{ background: 'rgba(0, 20, 18, 0.85)', border: '1px solid rgba(185, 167, 121, 0.25)', padding: '0.65rem 0.2rem 0.55rem 0.2rem', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, boxSizing: 'border-box', textAlign: 'center' }}>
-                        <span className="type-label-sm" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.65)', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.2, marginBottom: '3px', display: 'block' }}>Points</span>
+                        <span className="type-label-sm" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.65)', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.2, marginBottom: '3px', display: 'block' }}><T text={"Points"}/></span>
                         <span className="type-label-lg" style={{ fontSize: 'clamp(0.72rem, 2.7vw, 1.05rem)', fontWeight: 800, color: '#b9a779', lineHeight: 1.4, margin: 0, paddingBottom: '2px', letterSpacing: '-0.3px', whiteSpace: 'nowrap', display: 'block' }}>{entry.total > 0 ? localize(entry.total) : '0.000'}</span>
                       </div>
                       <div style={{ background: 'rgba(0, 20, 18, 0.85)', border: '1px solid rgba(185, 167, 121, 0.25)', padding: '0.65rem 0.2rem 0.55rem 0.2rem', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, boxSizing: 'border-box', textAlign: 'center' }}>
-                        <span className="type-label-sm" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.65)', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.2, marginBottom: '3px', display: 'block' }}>Hardest</span>
-                        <span className="type-label-lg" style={{ fontSize: 'clamp(0.72rem, 2.5vw, 0.95rem)', fontWeight: 800, color: '#edebe0', lineHeight: 1.45, margin: 0, paddingBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'block' }}>{getHardestLevelName(entry)}</span>
+                        <span className="type-label-sm" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.65)', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.2, marginBottom: '3px', display: 'block' }}><T text={"Hardest"}/></span>
+                        <span className="type-label-lg" style={{ fontSize: 'clamp(0.72rem, 2.5vw, 0.95rem)', fontWeight: 800, color: '#edebe0', lineHeight: 1.45, margin: 0, paddingBottom: '2px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', display: 'block' }}><LevelName name={getHardestLevelName(entry)}/></span>
                       </div>
                       <div style={{ background: 'rgba(0, 20, 18, 0.85)', border: '1px solid rgba(185, 167, 121, 0.25)', padding: '0.65rem 0.2rem 0.55rem 0.2rem', borderRadius: '12px', display: 'flex', flexDirection: 'column', justifyContent: 'center', minWidth: 0, boxSizing: 'border-box', textAlign: 'center' }}>
-                        <span className="type-label-sm" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.65)', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.2, marginBottom: '3px', display: 'block' }}>Completed</span>
+                        <span className="type-label-sm" style={{ fontSize: '0.65rem', fontWeight: 700, color: 'rgba(237, 235, 224, 0.65)', textTransform: 'uppercase', letterSpacing: '0.4px', lineHeight: 1.2, marginBottom: '3px', display: 'block' }}><T text={"Completed"}/></span>
                         <span className="type-label-lg" style={{ fontSize: 'clamp(0.72rem, 2.7vw, 1.05rem)', fontWeight: 800, color: '#edebe0', lineHeight: 1.4, margin: 0, paddingBottom: '2px', whiteSpace: 'nowrap', display: 'block' }}>{getCompletionsCount(entry)}</span>
                       </div>
                     </div>
 
                     <div style={{ background: 'rgba(0, 20, 18, 0.85)', border: '1px solid rgba(185, 167, 121, 0.2)', padding: '0.85rem 1.1rem', borderRadius: '12px' }}>
                       <p className="type-body" style={{ margin: 0, fontSize: '0.95rem', opacity: 0.85, lineHeight: 1.5, fontStyle: entry.bio ? 'italic' : 'normal' }}>
-                        {entry.bio ? '"' + entry.bio + '"' : 'No bio provided.'}
+                        {entry.bio ? '"' + entry.bio + '"' : <T text="No bio provided."/>}
                       </p>
                     </div>
                   </div>
 
                   <div className="completions-scroll-wrap">
-                    
-                    {!entry.verified?.length && !entry.completed?.length && !entry.progressed?.length && (
+
+                    {!entry.verified?.length && !entry.completed?.length && (
                       <div style={{ padding: '2.5rem 1rem', textAlign: 'center', opacity: 0.6 }} className="type-body">
-                        This user hasn't submitted any verified records yet.
-                      </div>
+                        <T text="This user hasn't submitted any verified records yet."/> </div>
                     )}
 
                     {entry.verified && entry.verified.length > 0 && (
@@ -268,7 +266,7 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                           </svg>
-                          <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.15rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.45 }}>Verified</h3>
+                          <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.15rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.45 }}><T text={"Verified"}/></h3>
                         </div>
                         <table className="completed-list">
                           <tbody>
@@ -280,7 +278,7 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                                     style={getThumbnailStyle(s.levelId)}
                                     onClick={() => goToLevel(s.levelId)}
                                   >
-                                    <span className="type-label-lg level-name" style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}>{s.level}</span>
+                                    <span className="type-label-lg level-name" style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}><LevelName name={s.level}/></span>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
                                       <span className="type-label-lg" style={{ color: '#b9a779', fontWeight: 800, fontSize: '0.85rem', whiteSpace: 'nowrap', margin: 0 }}>+{localize(s.score)}</span>
                                       {s.link && (
@@ -305,7 +303,7 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
                             <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
                           </svg>
-                          <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.15rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.45 }}>Completed</h3>
+                          <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.15rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.45 }}><T text={"Completed"}/></h3>
                         </div>
                         <table className="completed-list">
                           <tbody>
@@ -317,7 +315,7 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                                     style={getThumbnailStyle(s.levelId)}
                                     onClick={() => goToLevel(s.levelId)}
                                   >
-                                    <span className="type-label-lg level-name" style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}>{s.level}</span>
+                                    <span className="type-label-lg level-name" style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}><LevelName name={s.level}/></span>
                                     <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
                                       <span className="type-label-lg" style={{ color: '#b9a779', fontWeight: 800, fontSize: '0.85rem', whiteSpace: 'nowrap', margin: 0 }}>+{localize(s.score)}</span>
                                       {s.link && (
@@ -336,42 +334,7 @@ export default function PlayerClient({ player, editors, playerIndex, allPlayers 
                       </div>
                     )}
 
-                    {entry.progressed && entry.progressed.length > 0 && (
-                      <div>
-                        <div className="section-header" style={{ marginBottom: '0.5rem', display: 'flex', alignItems: 'center', gap: '0.55rem' }}>
-                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#b9a779" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <polyline points="22 12 18 12 15 21 9 3 6 12 2 12"></polyline>
-                          </svg>
-                          <h3 className="section-title" style={{ margin: 0, fontFamily: "'Lexend Deca', sans-serif", fontSize: '1.15rem', fontWeight: 800, color: '#edebe0', textTransform: 'uppercase', letterSpacing: '0.5px', lineHeight: 1.45 }}>Progressed</h3>
-                        </div>
-                        <table className="completed-list">
-                          <tbody>
-                            {entry.progressed.map((s) => (
-                              <tr key={`${s.level}-${s.rank}-${s.percent}`}>
-                                <td className="rank"><p className="type-label-lg">#{s.rank}</p></td>
-                                <td className="level">
-                                  <button 
-                                    style={getThumbnailStyle(s.levelId)}
-                                    onClick={() => goToLevel(s.levelId)}
-                                  >
-                                    <span className="type-label-lg level-name" style={{ flex: '1 1 auto', minWidth: 0, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap', textAlign: 'left' }}>{s.percent}% {s.level}</span>
-                                    <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', flexShrink: 0 }}>
-                                      <span className="type-label-lg" style={{ color: '#b9a779', fontWeight: 800, fontSize: '0.85rem', whiteSpace: 'nowrap', margin: 0 }}>+{localize(s.score)}</span>
-                                      {s.link && (
-                                        <a href={s.link} onClick={(e) => e.stopPropagation()} target="_blank" rel="noopener noreferrer" title={getVideoPlatformTitle(s.link)} style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', width: '22px', height: '22px', color: '#b9a779', textDecoration: 'none', flexShrink: 0, transition: 'opacity 0.2s' }} onMouseEnter={(e) => { e.currentTarget.style.opacity = '0.75' }} onMouseLeave={(e) => { e.currentTarget.style.opacity = '1' }}>
-                                          {getVideoIconComponent(s.link)}
-                                        </a>
-                                      )}
-                                      {!s.link && <span style={{ width: '22px', flexShrink: 0 }}></span>}
-                                    </div>
-                                  </button>
-                                </td>
-                              </tr>
-                            ))}
-                          </tbody>
-                        </table>
-                      </div>
-                    )}
+
                   </div>
 
                 </div>

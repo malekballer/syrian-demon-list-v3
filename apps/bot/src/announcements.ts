@@ -1,14 +1,14 @@
-import { getSupabaseAdmin } from '@arab-gd/shared';
-import { ChannelType, EmbedBuilder, type Guild, type TextChannel, type NewsChannel } from 'discord.js';
+import { getBannedUsernames, getSupabaseAdmin } from '@arab-gd/shared';
+import { ChannelType, EmbedBuilder, escapeMarkdown, type Guild, type TextChannel, type NewsChannel } from 'discord.js';
 import { mkdir, readFile, rename, writeFile } from 'node:fs/promises';
 import { join } from 'node:path';
 import { folder } from './requests';
 import { loadBotConfig } from '../../sdl/src/lib/bot-config';
 
-type RecordItem = { id?: string; videoUrl?: string | null; gdLevelId: number; level: string; rank: number; player: string; percent: number; approvedAt: string | null };
-type Change = { type: string; level: string; gdLevelId: number | null; position: number | null; previousPosition: number | null; easier?: string | null; harder?: string | null; date: string };
-type Snapshot = { version: number; levels: unknown[]; records: RecordItem[]; changes: Change[] };
-type State = { records?: string[]; changes?: string[]; commits?: string[]; linksMessage?: string; statsMessage?: string };
+type RecordItem = { id?: string; videoUrl?: string | null; gdLevelId: number; level: string; rank: number; player: string; approvedAt: string | null };
+type Change = { id?: string; type: string; level: string; gdLevelId: number | null; position: number | null; previousPosition: number | null; easier?: string | null; harder?: string | null; date: string };
+type Snapshot = { version: number; levels: { gdLevelId: number; rank: number }[]; records: RecordItem[]; changes: Change[] };
+type State = { decisionsSince?: string; decisions?: string[]; changes?: string[]; commits?: string[]; linksMessage?: string; statsMessage?: string };
 
 export async function destination(guild: Guild, id: string | undefined): Promise<TextChannel | NewsChannel | null> {
   if (!id) return null;
@@ -43,7 +43,6 @@ export async function publishAnnouncements(guild: Guild) {
     await writeFile(path + '.tmp', JSON.stringify(state), { mode: 0o600 });
     await rename(path + '.tmp', path);
   }
-  const recordKey = (item: RecordItem) => JSON.stringify([item.gdLevelId, item.player, item.percent, item.approvedAt]);
   const normalizeChangeKey = (key: string) => {
     try {
       const parts = JSON.parse(key);
@@ -56,7 +55,9 @@ export async function publishAnnouncements(guild: Guild) {
     return key;
   };
   if (state.changes) state.changes = state.changes.map(normalizeChangeKey);
-  const changeKey = (item: Change) => normalizeChangeKey(JSON.stringify([item.type, item.gdLevelId, item.position, item.previousPosition, item.date]));
+  const legacyKey = (item: Change) => normalizeChangeKey(JSON.stringify([item.type, item.gdLevelId, item.position, item.previousPosition, item.date]));
+  // A deleted level no longer resolves by name. Its activity ID remains stable.
+  const changeKey = (item: Change) => item.id ? 'activity:' + item.id : legacyKey(item);
   let snapshot: Snapshot | undefined;
   try {
     if (channels[0] || channels[1] || channels[2]) {
@@ -71,21 +72,68 @@ export async function publishAnnouncements(guild: Guild) {
   }
   if (snapshot) {
     // Seed each feed on first activation; old records must not flood the server.
-    if (channels[0] && !state.records) { state.records = snapshot.records.map(recordKey); await save(); }
     if (channels[1] && !state.changes) { state.changes = snapshot.changes.map(changeKey); await save(); }
   }
   try {
-    if (snapshot && channels[0] && state.records) for (const item of snapshot.records) {
-      const key = recordKey(item);
-      if (state.records.includes(key)) continue;
-      const { data, error } = item.id ? await getSupabaseAdmin().from('gd_records').select('players:players!player_id(discord_id)').eq('id', item.id).eq('list_id', 'syrian').eq('status', 'approved').eq('is_private', false).maybeSingle() : { data: null, error: null };
-      if (error) throw error;
-      const player = data?.players as unknown as { discord_id?: string } | null;
-      const discordId = player?.discord_id && /^\d{16,22}$/.test(player.discord_id) ? player.discord_id : null;
-      let video = '';
-      try { if (item.videoUrl && new URL(item.videoUrl).protocol === 'https:') video = item.videoUrl; } catch { /* Ignore invalid links. */ }
-      await channels[0].send({ content: `${discordId ? `<@${discordId}>` : `**${item.player}**`} achieved **${item.percent}%** on **#${item.rank} ${item.level}**\n${video || new URL(`/list/${item.gdLevelId}`, origin)}${video ? `\n${new URL(`/list/${item.gdLevelId}`, origin)}` : ''}`, allowedMentions: { parse: [], users: discordId ? [discordId] : [] } });
-      state.records.push(key); await save();
+    if (channels[0]) {
+      // Only publish decisions made after activation. Old reviewer feedback was private.
+      if (!state.decisionsSince) {
+        state.decisionsSince = new Date().toISOString();
+        state.decisions = [];
+        await save();
+      }
+      const seen = state.decisions ??= [];
+      const banned = await getBannedUsernames();
+      const cutoff = new Date(Date.now() - 5 * 60000).toISOString();
+      for (let offset = 0; ; offset += 200) {
+        const { data, error } = await getSupabaseAdmin().from('gd_records')
+          .select('id,status,reviewed_at,video_url,platform,unlisted_level_name,unlisted_gd_id,history,players:players!player_id(username,discord_id),demons(name,gd_level_id)')
+          .eq('list_id', 'syrian').eq('is_private', false).in('status', ['approved','rejected'])
+          .gte('reviewed_at', state.decisionsSince).order('reviewed_at').order('id').range(offset, offset + 199);
+        if (error) throw error;
+        for (const row of data || []) {
+          const key = [row.id, row.status, row.reviewed_at].join('/');
+          if (seen.includes(key)) continue;
+          const player = row.players as unknown as { username: string; discord_id: string | null } | null;
+          const level = row.demons as unknown as { name: string; gd_level_id: number } | null;
+          if (!player?.username || banned.has(player.username.trim().toLowerCase())) continue;
+          const gdId = level?.gd_level_id || row.unlisted_gd_id;
+          const rank = snapshot?.levels.find(l => l.gdLevelId === gdId)?.rank;
+          const last = Array.isArray(row.history) ? row.history.at(-1) : null;
+          const note = last?.author === 'reviewer' && last.status === row.status && Date.parse(last.date) === Date.parse(row.reviewed_at)
+            ? last.publicNote : null;
+          const accepted = row.status === 'approved';
+          const card = new EmbedBuilder().setColor(accepted ? 0x8ac926 : 0xef2525)
+            .setTitle(`${accepted ? '✅' : '❌'} ${rank ? '[#' + rank + '] ' : ''}${level?.name || row.unlisted_level_name || 'Unlisted level'}`.slice(0, 256))
+            .setDescription(accepted ? 'Accepted' : 'Denied')
+            .addFields({ name: 'Record holder', value: escapeMarkdown(player.username).slice(0, 256), inline: true },
+              { name: 'Device', value: row.platform === 'mobile' ? 'Mobile' : row.platform === 'pc' ? 'PC' : 'Unknown', inline: true });
+          if (rank && gdId) card.setURL(new URL('/list/' + gdId, origin).href);
+          if (typeof note === 'string' && note.trim()) card.addFields({ name: 'Notes', value: note.trim().slice(0, 500) });
+          const mention = player.discord_id && /^\d{16,22}$/.test(player.discord_id) ? player.discord_id : null;
+          if (!seen.includes(key + '/card')) {
+            await channels[0].send({ content: mention ? `<@${mention}>` : undefined, embeds: [card],
+              allowedMentions: { parse: [], users: mention ? [mention] : [] } });
+            seen.push(key + '/card');
+            await save();
+          }
+          // Send the proof separately so Discord can unfurl the YouTube preview below the card.
+          if (row.video_url && URL.canParse(row.video_url)) {
+            const url = new URL(row.video_url);
+            if (url.protocol === 'https:' && !url.username && !url.password && url.href.length <= 2000) {
+              await channels[0].send({ content: url.href, allowedMentions: { parse: [] } });
+            }
+          }
+          seen.push(key);
+          await save();
+        }
+        if (!data || data.length < 200) break;
+      }
+      if (cutoff > state.decisionsSince) {
+        state.decisionsSince = cutoff;
+        state.decisions = seen.filter(key => Date.parse(key.split('/')[2]) >= Date.parse(cutoff));
+        await save();
+      }
     }
   } catch (error) {
     console.error('Records', error instanceof Error ? error.message : 'Unavailable');
@@ -94,11 +142,16 @@ export async function publishAnnouncements(guild: Guild) {
     if (snapshot && channels[1] && state.changes) for (const item of [...snapshot.changes].reverse()) {
       const key = changeKey(item);
       if (state.changes.includes(key)) continue;
+      if (item.id && state.changes.includes(legacyKey(item))) {
+        state.changes.push(key);
+        await save();
+        continue;
+      }
       const previous = item.previousPosition == null ? '' : ` from #${item.previousPosition}`;
-      const current = item.position == null ? '' : ` to #${item.position}`;
+      const current = !item.position ? '' : ` ${item.type === 'placed' ? 'at' : 'to'} #${item.position}`;
       const neighbors = [item.easier ? `above **${item.easier}**` : '', item.harder ? `below **${item.harder}**` : ''].filter(Boolean).join(' and ');
       const description = item.type === 'removed'
-        ? `has been removed from the list${item.position == null ? '' : ` (previously #${item.position})`}`
+        ? `has been removed from the list${!item.position ? '' : ` (previously #${item.position})`}`
         : `has been ${item.type.replaceAll('_', ' ').toLowerCase()}${previous}${current}${neighbors ? `, ${neighbors}` : ''}`;
       await channels[1].send({ content: `• **${item.level}** ${description}.`, allowedMentions: { parse: [] } });
       state.changes.push(key); await save();

@@ -1,5 +1,8 @@
 "use client";
 
+
+import {translate as uiText,useLanguage as useUiLocale} from "@/components/Language";
+import { T } from '@/components/Language';
 import { useState, useEffect } from 'react';
 import { motion } from 'motion/react';
 import { createBrowserClient } from '@supabase/ssr';
@@ -14,13 +17,14 @@ interface SubmissionModalProps {
 }
 
 export default function SubmissionModal({ isOpen, onClose, levels, user, profile }: SubmissionModalProps) {
+  const uiLocale=useUiLocale();
   const [submitting, setSubmitting] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [errorMsg, setErrorMsg] = useState('');
   const [form, setForm] = useState({
     level_id: '',
     custom_level_name: '',
-    percent: 100,
+   
     device: 'PC',
     video_link: '',
     raw_link: '',
@@ -69,7 +73,7 @@ export default function SubmissionModal({ isOpen, onClose, levels, user, profile
         list_id: 'syrian',
         player_id: user.id,
         demon_id: form.level_id === 'custom' ? 0 : parseInt(levelIdToSubmit, 10),
-        progress: form.percent,
+        
         video_url: form.video_link,
         raw_footage: form.raw_link || null,
         platform: form.device.toLowerCase(),
@@ -90,7 +94,7 @@ export default function SubmissionModal({ isOpen, onClose, levels, user, profile
   const handleClose = () => {
     setSubmitted(false);
     setErrorMsg('');
-    setForm({ level_id: '', custom_level_name: '', percent: 100, device: 'PC', video_link: '', raw_link: '' });
+    setForm({ level_id: '', custom_level_name: '', device: 'PC', video_link: '', raw_link: '' });
     onClose();
   };
 
@@ -104,53 +108,49 @@ export default function SubmissionModal({ isOpen, onClose, levels, user, profile
         transition={{ duration: 0.2, ease: 'easeOut' }}
       >
         <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '1.25rem' }}>
-          <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}>Submit Record</h2>
+          <h2 style={{ margin: 0, fontSize: '1.35rem', fontWeight: 800 }}><T text={"Submit Record"}/></h2>
           <button onClick={handleClose} style={{ background: 'none', border: 'none', color: 'inherit', fontSize: '1.2rem', cursor: 'pointer', opacity: 0.7 }}>✕</button>
         </div>
 
         {submitted ? (
           <div style={{ textAlign: 'center', padding: '1.5rem 0' }}>
-            <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#00FF80', marginBottom: '0.5rem' }}>Record Submitted!</p>
-            <p style={{ opacity: 0.8, fontSize: '0.9rem' }}>Your record is now in the editor review queue.</p>
-            <button onClick={handleClose} className="syrian-cta" style={{ marginTop: '1rem', padding: '0.5rem 1.2rem', borderRadius: '8px' }}>Close</button>
+            <p style={{ fontSize: '1.1rem', fontWeight: 700, color: '#00FF80', marginBottom: '0.5rem' }}><T text={"Record Submitted!"}/></p>
+            <p style={{ opacity: 0.8, fontSize: '0.9rem' }}><T text="Your record is now in the editor review queue."/></p>
+            <button onClick={handleClose} className="syrian-cta" style={{ marginTop: '1rem', padding: '0.5rem 1.2rem', borderRadius: '8px' }}><T text={"Close"}/></button>
           </div>
         ) : (
           <form onSubmit={handleSubmit} style={{ display: 'flex', flexDirection: 'column', gap: '1rem' }}>
             <div>
-              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>Leaderboard Display Name</label>
+              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}><T text={"Leaderboard Display Name"}/></label>
               <div className="modal-input" style={{ opacity: 0.85, display: 'flex', alignItems: 'center', justifyContent: 'space-between', background: 'rgba(0,0,0,0.06)' }}>
                 <span style={{ fontWeight: 700 }}>{profile?.username || user?.user_metadata?.full_name || 'Player'}</span>
-                <span style={{ fontSize: '0.75rem', opacity: 0.6, textTransform: 'uppercase', fontWeight: 'bold' }}>(From Profile)</span>
+                <span style={{ fontSize: '0.75rem', opacity: 0.6, textTransform: 'uppercase', fontWeight: 'bold' }}><T text="(From Profile)"/></span>
               </div>
             </div>
 
             <div>
-              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>Which level did you beat or get progress on? *</label>
+              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}><T text="Which level did you beat? *"/></label>
               <select value={form.level_id} onChange={(e) => setForm({ ...form, level_id: e.target.value })} required className="modal-input">
-                <option value="" disabled>Select a level...</option>
+                <option value="" disabled><T text={"Select a level..."}/></option>
                 {levels.map((item, index) => (
                   <option key={item.id} value={item.id} className="dark-option">
                     #{index + 1} - {item.name}
                   </option>
                 ))}
-                <option value="custom" className="dark-option">Other / Level Not on List</option>
+                <option value="custom" className="dark-option"><T text="Other / Level Not on List"/></option>
               </select>
             </div>
 
             {form.level_id === 'custom' && (
               <div>
-                <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>Level Name or ID *</label>
-                <input type="text" value={form.custom_level_name} onChange={(e) => setForm({ ...form, custom_level_name: e.target.value })} required className="modal-input" placeholder="e.g. Bloodbath" />
+                <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}><T text="Level Name or ID *"/></label>
+                <input type="text" value={form.custom_level_name} onChange={(e) => setForm({ ...form, custom_level_name: e.target.value })} required className="modal-input" placeholder={uiText("e.g. Bloodbath",uiLocale)} />
               </div>
             )}
 
-            <div>
-              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>What percentage did you achieve? *</label>
-              <input type="number" min="1" max="100" value={form.percent} onChange={(e) => setForm({ ...form, percent: parseInt(e.target.value) || 0 })} required className="modal-input" placeholder="100" />
-            </div>
 
             <div>
-              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>What device did you play on? *</label>
+              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}><T text="What device did you play on? *"/></label>
               <div style={{ display: 'flex', gap: '0.5rem' }}>
                 <button
                   type="button"
@@ -166,7 +166,7 @@ export default function SubmissionModal({ isOpen, onClose, levels, user, profile
                     cursor: 'pointer'
                   }}
                 >
-                  PC
+                  <T text={"PC"}/>
                 </button>
                 <button
                   type="button"
@@ -182,25 +182,25 @@ export default function SubmissionModal({ isOpen, onClose, levels, user, profile
                     cursor: 'pointer'
                   }}
                 >
-                  Mobile
+                  <T text={"Mobile"}/>
                 </button>
               </div>
             </div>
 
             <div>
-              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>Link to Completion (YouTube, Twitch, etc.) *</label>
+              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}><T text="Link to Completion (YouTube, Twitch, etc.) *"/></label>
               <input type="url" value={form.video_link} onChange={(e) => setForm({ ...form, video_link: e.target.value })} required className="modal-input" placeholder="https://youtube.com/watch?v=..." />
             </div>
 
             <div>
-              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}>Link to Raw Footage (Google Drive - Required for Top 20)</label>
+              <label className="type-label-sm" style={{ display: 'block', marginBottom: '0.35rem', opacity: 0.8 }}><T text="Link to Raw Footage (Google Drive - Required for Top 20)"/></label>
               <input type="url" value={form.raw_link} onChange={(e) => setForm({ ...form, raw_link: e.target.value })} className="modal-input" placeholder="https://drive.google.com/file/d/..." />
             </div>
 
-            {errorMsg && <p style={{ color: '#ce1126', fontSize: '0.85rem', margin: 0, fontWeight: 600 }}>{errorMsg}</p>}
+            {errorMsg && <p style={{ color: '#ce1126', fontSize: '0.85rem', margin: 0, fontWeight: 600 }}><T text={errorMsg}/></p>}
 
             <button type="submit" disabled={submitting} className="syrian-cta" style={{ padding: '0.75rem', borderRadius: '8px', fontSize: '1rem', marginTop: '0.5rem' }}>
-              {submitting ? 'Submitting...' : 'Submit Record'}
+              {submitting ? <T text={'Submitting...'}/> : <T text={'Submit Record'}/>}
             </button>
           </form>
         )}

@@ -116,7 +116,7 @@ export function startLiquidGlass() {
   }
   document.addEventListener('pointerdown', event => {
     if (reducedMotion.matches || event.button !== 0) return;
-    const node = event.target.closest(controls);
+    const node = event.target.closest('[data-run-row]') || event.target.closest(controls);
     if (!node) return;
     release();
     let spring = presses.get(node);
@@ -138,7 +138,23 @@ export function startLiquidGlass() {
   }, { signal });
   for (const name of ['pointerup', 'pointercancel', 'blur']) window.addEventListener(name, release, { signal });
 
+  let highlighted;
   let pointer;
+  const surfaces = controls + ',header.dark,.hero-level-card,.admin-hero,.search-bar';
+  function clearHighlight() {
+    pointer = undefined;
+    if (!highlighted) return;
+    highlighted.style.removeProperty('--x');
+    highlighted.style.removeProperty('--y');
+    highlighted = undefined;
+  }
+  window.addEventListener('blur', clearHighlight, { signal });
+  document.addEventListener('visibilitychange', clearHighlight, { signal });
+  document.addEventListener('pointercancel', clearHighlight, { signal });
+  document.addEventListener('pointerout', event => {
+    const current = highlighted || pointer?.target.closest(surfaces);
+    if (current && (!(event.relatedTarget instanceof Node) || !current.contains(event.relatedTarget))) clearHighlight();
+  }, { signal, passive:true });
   let scroll = 0;
   let frame = 0;
   let delayCount = 0;
@@ -152,11 +168,14 @@ export function startLiquidGlass() {
         slow = true;
         quality();
       }
-      const surface = pointer?.target.closest(controls + ',header.dark,.hero-level-card,.admin-hero,.search-bar');
+      const surface = pointer?.target.closest(surfaces);
+      const point = pointer;
+      if (highlighted && highlighted !== surface) clearHighlight();
       if (surface?.isConnected) {
+        highlighted = surface;
         const rect = surface.getBoundingClientRect();
-        surface.style.setProperty('--x', Math.round(pointer.clientX - rect.left) + 'px');
-        surface.style.setProperty('--y', Math.round(pointer.clientY - rect.top) + 'px');
+        surface.style.setProperty('--x', Math.round(point.clientX - rect.left) + 'px');
+        surface.style.setProperty('--y', Math.round(point.clientY - rect.top) + 'px');
       }
       if (scroll && nav) nav.closest('header')?.style.setProperty('--glint', Math.round(50 + 43 * Math.sin(scroll / 450)) + '%');
       pointer = undefined;
@@ -164,15 +183,18 @@ export function startLiquidGlass() {
     });
   }
   document.addEventListener('pointermove', event => {
-    if (event.pointerType === 'mouse') { pointer = event; draw(); }
+    if (event.pointerType === 'mouse' && !body.hasAttribute('data-simple') && !reducedMotion.matches) { pointer = event; draw(); }
   }, { signal, passive: true });
   document.addEventListener('scroll', event => {
-    scroll = (event.target.scrollTop || window.scrollY) + 1;
+    clearHighlight();
+    if (event.target !== document) return;
+    scroll = window.scrollY + 1;
     draw();
   }, { signal, passive: true, capture: true });
   for (const name of ['pointerover', 'pointerout']) {
     document.addEventListener(name, event => {
-      if (event.target.closest('.list td.level button')) optics.schedule();
+      const row = event.target.closest('.list td.level button');
+      if (row && (!(event.relatedTarget instanceof Node) || !row.contains(event.relatedTarget))) optics.schedule();
     }, { signal });
   }
 
@@ -191,6 +213,7 @@ export function startLiquidGlass() {
   sampleArtwork();
 
   return () => {
+    clearHighlight();
     controller.abort();
     content.disconnect();
     navSize.disconnect();

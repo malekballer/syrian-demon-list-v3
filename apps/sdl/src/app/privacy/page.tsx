@@ -1,3 +1,4 @@
+import { T } from '@/components/Language';
 import { Metadata } from 'next';
 import PageTransition from '@/components/PageTransition';
 
@@ -16,7 +17,7 @@ const PRIVACY_SECTIONS = [
   {
     title: 'Submissions & Confidential Raw Footage',
     content:
-      'We collect links, device and mod information, and notes that you submit for review. Raw footage is kept strictly confidential and accessible only to Syrian Demon List staff.',
+      'We collect links, device and mod information, and notes that you submit for review. Discord announcements for accepted and denied public records include your player name, device, completion link and public reviewer feedback. Your submission notes and raw footage stay out of these announcements.',
   },
   {
     title: 'Technical Logs & Retention',
@@ -40,21 +41,18 @@ export default function PrivacyPage() {
     <PageTransition className="info-page">
       <div className="info-container">
         <div className="info-hero">
-          <h1>Privacy Policy</h1>
-          <p>
-            The Syrian Demon List respects your privacy. This policy explains the information collected when you use
-            the list and how that information is handled.
-          </p>
-          <small>Last updated: December 2026</small>
+          <h1><T text={"Privacy Policy"}/></h1>
+          <p><T text="The Syrian Demon List respects your privacy. This policy explains the information collected when you use the list and how that information is handled."/></p>
+          <small><T text="Last updated: December 2026"/></small>
         </div>
 
         <div className="info-document">
-          <nav className="info-contents" aria-label="On this page"><strong>On this page</strong>{PRIVACY_SECTIONS.map((section, index) => <a href={`#section-${index + 1}`} key={section.title}>{section.title}</a>)}</nav>
+          <nav className="info-contents" aria-label="On this page"><strong><T text="On this page"/></strong>{PRIVACY_SECTIONS.map((section, index) => <a href={`#section-${index + 1}`} key={section.title}><T text={section.title}/></a>)}</nav>
           <div className="info-page__sections">
           {PRIVACY_SECTIONS.map((section, index) => (
             <section className="info-page__card" id={`section-${index + 1}`} key={section.title}>
-              <h2>{section.title}</h2>
-              <p>{section.content}</p>
+              <h2><T text={section.title}/></h2>
+              <p><T text={section.content}/></p>
             </section>
           ))}
           </div>

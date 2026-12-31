@@ -1,4 +1,4 @@
-import { reviewRecord } from '@/lib/records';
+import { reviewRecord, manageReview } from '@/lib/records';
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
@@ -39,6 +39,7 @@ export async function POST(request: Request) {
     }
 
     const body = await request.json();
+    if (body?.action) return manageReview(resolved, body);
     if (Array.isArray(body?.ids)) {
       const ids: unknown[] = [...new Set(body.ids)];
       if (!ids.length || ids.length > 25 || ids.some(id => typeof id !== 'string' || !id)
@@ -52,7 +53,7 @@ export async function POST(request: Request) {
         try {
           const result = await reviewRecord(resolved, { id, status: body.status, reject_reason: body.reject_reason, review_note: body.review_note });
           const data = await result.json();
-          results.push({ id, success: result.ok, error: data.error, auditLogged: data.auditLogged });
+          results.push({ id, success: result.ok, error: data.error, auditLogged: data.auditLogged, delivered: data.delivered });
         } catch {
           results.push({ id, success: false, error: 'Review failed. Refresh the queue before retrying.' });
         }

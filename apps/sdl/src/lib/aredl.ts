@@ -13,6 +13,8 @@ export interface AredlLevel {
   level_id: number;
   tags?: unknown;
   two_player?: boolean;
+  creators?: AredlCreator[];
+  verifications?: { video_url?: string; hide_video?: boolean; submitted_by?: { global_name?: string; username?: string } }[];
   publisher?: { id?: string; username?: string; global_name?: string };
 }
 
@@ -23,7 +25,7 @@ export interface AredlCreator {
 }
 
 async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store' });
+  const response = await fetch(url, { headers: { Accept: 'application/json' }, cache: 'no-store', signal: AbortSignal.timeout(12000) });
   if (!response.ok) throw new Error(`AREDL request failed (${response.status})`);
   return response.json() as Promise<T>;
 }
@@ -67,22 +69,35 @@ export function creatorName(creator: AredlCreator): string {
   return creator.global_name || creator.username || creator.id;
 }
 
+export function verifierName(level: AredlLevel) {
+  for (const item of level.verifications || []) {
+    const player = item.submitted_by;
+    const name = player?.global_name?.trim() || player?.username?.trim();
+    if (name && name.toLowerCase() !== 'unknown') return name;
+  }
+  return null;
+}
+
+export function publicVerification(level: AredlLevel) {
+  return level.verifications?.find(v => v.hide_video === false && v.video_url?.startsWith('https://'))?.video_url;
+}
+
 export async function upsertDemon(level: AredlLevel, creators: AredlCreator[]) {
   const admin = getSupabaseAdmin();
-  const names = creators.map(creatorName);
+  const names = (creators.length ? creators : level.creators || []).map(creatorName);
   const publisher = level.publisher?.global_name || level.publisher?.username || null;
   const values = {
     gd_level_id: level.level_id,
     name: level.name,
     creator: names[0] || publisher,
     creators: names,
-    verifier: null,
+    ...(verifierName(level) ? { verifier: verifierName(level) } : {}),
     publisher,
-    video_url: null,
+    ...(publicVerification(level) ? {video_url: publicVerification(level)} : {}),
     percent_to_qualify: 100,
     tags: extractTagNames(level.tags),
     thumbnail_url: `https://raw.githubusercontent.com/All-Rated-Extreme-Demon-List/Thumbnails/main/levels/full/${level.level_id}.webp`,
-    is_platformer: Boolean(level.two_player),
+    is_platformer: false,
     password: null,
   };
   const { data, error } = await admin.from('demons').upsert(values, { onConflict: 'gd_level_id' }).select().single();

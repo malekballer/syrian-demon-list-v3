@@ -195,10 +195,10 @@ body#app.dark[data-liquid-glass] .page-list table.list td.level button {
   border-radius:18px!important;border:1px solid #caffed2b!important;box-shadow:0 4px 8px #0005!important;
 }
 body#app.dark[data-liquid-glass] .page-list table.list td.level button::before {
-  background:linear-gradient(95deg,#01100fec,#010d0d99 48%,#0106051a)!important;
+  background:var(--sdl-row-shade)!important;
 }
 body#app.dark[data-liquid-glass] .page-list table.list td.level button[data-optic]::before {
-  background:linear-gradient(95deg,#01100fe6,#010d0d88 50%,transparent),var(--thumb,none) center/cover!important;
+  background:var(--sdl-row-shade),var(--thumb,none) center/cover!important;
   filter:var(--lg-map);
 }
 body#app.dark[data-liquid-glass] .page-list table.list td.level button::after {
@@ -255,3 +255,17 @@ body#app.dark[data-liquid-glass][data-solid] :is(header.dark,.mobile-tab-switche
 }
 
 
+
+body#app.dark[data-liquid-glass] .page-list table.list td.level:not(.active) button {
+  border:0 !important; box-shadow:none !important;
+}
+body#app.dark[data-liquid-glass] :is(.page-list table.list td.level:not(.active) button, .page-leaderboard [data-run-row] > button) {
+    box-shadow:0 5px 12px -6px #77cfbd50 !important;
+}
+body#app.dark[data-liquid-glass] :is(.page-list table.list td.level button, .page-leaderboard [data-run-row] > button)::after {
+    content:""; position:absolute; inset:0; border-radius:inherit; pointer-events:none; z-index:1;
+    background:radial-gradient(150px at var(--x,-160px) var(--y,0),#d2fff64d,transparent),
+      linear-gradient(173deg,#caffed24,transparent 44%),
+      linear-gradient(to bottom,#d2fff618,transparent 24%,transparent 76%,#00131055);
+    box-shadow:inset 0 2px 2px -1px #c5fff67a,inset 0 -2px 4px -2px #d5fff155 !important;
+}

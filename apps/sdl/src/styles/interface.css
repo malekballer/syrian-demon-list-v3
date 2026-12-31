@@ -1,0 +1,246 @@
+[data-languages] { color:#edebe0; }
+dialog[data-languages] {
+  width:min(26rem,calc(100% - 2rem)); margin:auto; padding:clamp(1rem,4vw,2rem);
+  border:1px solid #b9a77966; border-radius:22px; background:#001e1a; box-shadow:0 20px 80px #0009;
+  max-height:90dvh; overflow:auto; box-sizing:border-box;
+}
+dialog[data-languages]::backdrop { background:#001310d9; backdrop-filter:blur(10px); }
+[data-languages] :is(label,legend) { display:block; font-weight:700; margin-bottom:.5rem; }
+[data-languages] h2 { margin-bottom:1.4rem; }
+[data-languages] fieldset { display:flex; gap:.55rem; padding:0; border:0; margin:1rem 0; min-width:0; }
+[data-languages] :is(button,select) { padding:.75rem; background:#001310; color:inherit; border:1px solid #b9a77966; border-radius:12px; font:inherit; cursor:pointer; }
+[data-languages] select { display:block; width:100%; margin-top:.5rem; }
+[data-languages] button { flex:1; font-weight:700; }
+[data-languages] button[aria-pressed=true] { border-color:#b9a779; color:#ffe0a0; background:#b9a77922; }
+[data-languages] > button { width:100%; background:#b9a779; color:#001310; margin-top:1rem; }
+[data-languages] p { font-size:.84rem; line-height:1.5; }
+
+body#app.dark .page-leaderboard .board-fixed-header,
+body#app.dark .page-leaderboard .board-fixed-header > :is(.search-container,[data-board-mode]) {
+  background:transparent!important; border:0!important; box-shadow:none!important;
+  backdrop-filter:none!important; padding:0!important; border-radius:0!important;
+}
+body#app.dark .board-fixed-header::after { display:none!important; }
+body#app.dark .page-leaderboard [data-board-mode] button:not([aria-pressed=true]) { border:1px solid #b9a77955; }
+body#app.dark :is(.board-fixed-header,.list-search-wrap) { min-width:0; box-sizing:border-box; }
+body#app.dark main :is(.search-container,.list-search-wrap) button:focus-visible { outline-offset:-3px!important; }
+body#app.dark main .search-container { min-width:0; padding:3px!important; box-sizing:border-box; }
+body#app.dark main .search-container > div:first-child { min-width:0; }
+body#app.dark main [data-filter-panel] {
+  background:#001917f5!important; border:1px solid #b9a77955!important; border-radius:16px!important;
+  width:100%; padding:.8rem!important; margin:.6rem 0!important; box-sizing:border-box;
+  max-height:min(42dvh,24rem)!important; overflow:auto!important; color:#edebe0;
+}
+body#app.dark main [data-filter-panel] > div:first-child { flex-wrap:wrap; gap:.6rem!important; border-color:#b9a77944!important; }
+body#app.dark main [data-filter-panel] :is(select,button) {
+  font:700 .8rem/1.4 'Lexend Deca',sans-serif!important; min-height:32px!important; height:auto!important;
+  background:#002623!important; color:#edebe0!important; border:1px solid #b9a77955!important;
+  border-radius:8px!important; padding:.3rem .55rem!important; max-width:100%; white-space:normal;
+}
+body#app.dark main [data-filter-panel] button[aria-pressed=true] { background:#b9a779!important; color:#002623!important; }
+body#app.dark main [data-filter-panel] button:enabled:hover { border-color:#b9a779!important; }
+body#app.dark main [data-filter-panel] :is(.type-label-sm, .type-body) { font-size:.82rem!important; line-height:1.45!important; }
+body#app.dark main.page-list .level-container > .level:has([data-record-heading]) { gap:1rem!important; }
+body#app main [data-record-heading],body#app main [data-record-heading] + div { margin-block:0!important; }
+[data-record-user] { display:grid; min-width:0; gap:.12rem; }
+[data-record-user] time { font-size:.76rem; color:#b8cbc7; font-variant-numeric:tabular-nums; }
+body#app main :is(h1,h2,h3,p,label,summary,button,select,textarea,input) { min-inline-size:0; overflow-wrap:anywhere; }
+body#app main :is(input,textarea,select) { box-sizing:border-box; max-inline-size:100%; }
+body#app main :is(button,label,summary) { line-height:1.4; }
+body#app main :is(.account-card,.admin-card,.submit-card,.info-page__card,.player-profile-card) { min-inline-size:0; overflow-wrap:anywhere; }
+body#app :is(dialog,.modal-card,.submit-modal) { max-block-size:92dvh; overflow-y:auto; }
+body#app main :is(.board-scroll-wrap,.list-scroll-wrap,.completions-scroll-wrap) { padding-block:4px .8rem; }
+@media(min-width:1025px) {
+  body#app main :is(.board-fixed-header,.list-search-wrap):has([data-filter-panel]) { max-height:80%; overflow-y:auto!important; flex-shrink:1!important; }
+}
+html[dir=rtl] body#app :is(main,header,footer,dialog,.mobile-drawer) { direction:rtl; }
+html[dir=rtl] body#app :is(main,header,footer,dialog,.mobile-drawer) :is(span,p,h1,h2,h3,button,label,input,select,textarea,summary,a,small,strong,div) {
+  font-family:'Lexend Deca','Tahoma',sans-serif!important; letter-spacing:normal!important;
+}
+html[dir=rtl] body#app :is(.level-name,.player-info,.player-name-wrapper,th,.search-bar,.drawer-link) { text-align:start!important; }
+html[dir=rtl] body#app [data-run-row] > a { right:auto; left:0; }
+html[dir=rtl] body#app :is(input[type=url],input[type=number],input[type=datetime-local],iframe) { direction:ltr; }
+html[dir=rtl] body#app .page-list table.list td.level button .level-name,
+html[dir=rtl] body#app .page-leaderboard [data-run-row] .level-name {
+  white-space:normal!important; line-height:1.4!important; font-size:.92rem!important;
+}
+
+html[dir=rtl] body#app .hero-content h1 { white-space:normal!important; line-height:1.45!important; }
+html[dir=rtl] body#app .mobile-tab-switcher__track { direction:rtl; }
+html[dir=rtl] body#app .mobile-tab-switcher__track > button { direction:rtl; }
+
+body#app.dark main .list-search-wrap { background:transparent!important; }
+body#app.dark main .search-container > button { flex-shrink:0; }
+body#app.dark main .search-container > button:focus-visible { outline-offset:-3px!important; }
+body#app.dark main .search-container .search-bar { min-width:0!important; max-width:100%!important; }
+body#app.dark main [data-record-heading] + div > div { min-width:0; }
+body#app.dark main [data-record-user] a { line-height:1.5!important; }
+html:not([lang=en]) body#app header :is(.nav__tab,.nav__cta) { white-space:normal!important; line-height:1.25; text-align:center; }
+@media(min-width:1025px) and (max-width:1500px){
+  html:not([lang=en]) body#app header.dark { padding-inline:1rem!important; }
+  html:not([lang=en]) body#app header .nav__tab { padding-inline:.45rem!important; }
+  html:not([lang=en]) body#app header .nav__tab span { font-size:.82rem!important; }
+}
+html[dir=rtl] body#app :is(.player-name-wrapper,.player-subtext,[data-profile-stats] summary,.type-label-sm) { line-height:1.55!important; }
+html[dir=rtl] body#app .page-list .list .level button { text-align:right!important; }
+html[dir=rtl] body#app main .search-container input { padding-inline:2.6rem!important; }
+html[dir=rtl] body#app .player-profile-card h1 { line-height:1.45!important; }
+html[dir=rtl] body#app main :is(.hero-content,.player-profile-card) [data-hardest] { white-space:normal!important; }
+
+html[lang=ar] body#app.dark :is(header,main,footer,dialog,.mobile-drawer),
+html[lang=ar] body#app.dark :is(header,main,footer,dialog,.mobile-drawer) :is(h1,h2,h3,h4,p,button,input,textarea,span,select,option,div,label,summary,a,strong,small,b,time,th,td,li,legend),
+html[lang=ar] body#app.dark .page-leaderboard table.completed-list td.level [data-run-row] .level-name,
+html[lang=ar] body#app.dark .page-list table.list td.level button .level-name {
+  font-family:'Readex Pro','Lexend Deca',sans-serif!important;letter-spacing:normal!important;
+}
+html[dir=rtl] .account-toggle-row input:checked + .account-toggle span { transform:translateX(-22px); }
+.account-toggle-row input:focus-visible + .account-toggle { outline:2px solid #b9a779;outline-offset:3px; }
+html:not([lang=en]) body#app.dark .logo h2 { white-space:normal!important; }
+
+html[lang=fr] body#app.dark :is(header,.mobile-drawer) .logo h2,html[lang=fr] body#app.dark [data-brand] {
+  font-family:Marcellus,serif!important;font-weight:400!important;font-synthesis:none;
+}
+body#app.dark [data-brand] { font-weight:400!important; font-synthesis:none; }
+@media (min-width:1025px) {
+  body#app.dark main .page-leaderboard .board-fixed-header:has([data-filter-panel]),
+  body#app.dark main.page-list .list-container .list-search-wrap:has([data-filter-panel]) {
+    flex:0 0 auto!important;max-height:80%!important;overflow-y:auto!important;
+  }
+}
+
+body#app.dark .page-leaderboard [data-standalone-player] { display:block!important; min-width:0; }
+body#app.dark .page-leaderboard [data-standalone-player] .player-container .player {
+  flex-direction:column!important; overflow-y:auto!important; min-width:0;
+}
+body#app.dark [data-standalone-player] .player > * { flex-shrink:0; width:100%; min-width:0; }
+body#app.dark main :is(.board-fixed-header,.list-search-wrap) > * {flex-shrink:0!important}
+body#app.dark main :is(.board-fixed-header,.list-search-wrap) {padding-block:3px!important;scrollbar-width:thin}
+body#app.dark main [data-filter-panel] {overflow-y:auto!important; overscroll-behavior:contain}
+html[dir=rtl] body#app :is(main,footer,header,dialog) :is(input,textarea,select,th,td,.level-name,.admin-field,.account-card,.player-name-wrapper) {text-align:start!important}
+html[dir=rtl] body#app :is([type=url],[type=email],[type=datetime-local],time,kbd,.editor-name,.player-name-wrapper bdi) {direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] body#app :is(.search-container,.admin-field,.account-card,.mobile-drawer) {direction:rtl}
+html[dir=rtl] body#app :is(.type-label-lg,.type-label-sm,.level-name,.admin-field,.page-leaderboard h1,.section-title) {line-height:1.55!important}
+html:not([lang=en]) body#app.dark main :is(.level-name,[data-hardest]) {white-space:normal!important;overflow-wrap:anywhere}
+html:not([lang=en]) body#app.dark main :is(.admin-card,.account-card,button,label,summary,.info-section) {overflow-wrap:anywhere;min-width:0}
+
+html[dir=rtl] body#app { --row-angle:268deg; }
+html[dir=rtl] body#app .info-hero h1 { line-height:1.45!important; margin-block:0 .65rem!important; }
+html[dir=rtl] body#app .info-hero p { margin-block:0!important; line-height:1.9!important; }
+html[dir=rtl] body#app .info-hero::after { right:auto!important; left:1rem!important; }
+@media(min-width:760px){
+  html[dir=rtl] body#app .info-hero {padding-inline-end:clamp(15rem,28vw,22rem)!important}
+}
+@media(max-width:759px){
+  html[dir=rtl] body#app .info-hero::after {width:4rem;top:1rem;transform:none;opacity:.75}
+  html[dir=rtl] body#app .info-hero h1 {padding-inline-end:3.8rem;font-size:1.65rem}
+}
+
+html[lang=ar] body#app.dark :is(.home-page-wrapper,header,footer,.mobile-drawer,[data-home-hero],[data-spotlight],.info-hero) :is(h1,h2,h3,h4,span,a,p,strong,button,div,small,time),
+html[lang=ar] body#app.dark [data-brand] {
+  font-family:'Readex Pro','Lexend Deca',sans-serif!important; letter-spacing:normal!important;
+  line-height:1.5; font-synthesis:none;
+}
+html[lang=fr] body#app.dark :is([data-brand],.logo h2,.site-footer__name,[data-home-hero] h1,[data-home-hero] h1 span,.mobile-drawer h2) {
+  font-family:'Marcellus',serif!important;font-weight:400!important; font-synthesis:none; letter-spacing:normal!important;
+}
+html:not([lang=en]) body#app.dark [data-home-hero] h1 {font-size:clamp(1.85rem,3.1vw,3.25rem)!important;line-height:1.4!important}
+html[dir=rtl] body#app.dark .page-leaderboard table.players-list .player-info > div,
+html[dir=rtl] body#app.dark .page-leaderboard table.players-list .player-info .player-subtext {text-align:right!important;justify-content:flex-start!important}
+html[dir=rtl] body#app.dark .page-leaderboard .players-list td.rank {padding-right:0!important;padding-left:8px!important}
+html[dir=rtl] body#app.dark main .search-container input.search-bar {background-position:right .85rem center!important; padding-inline:2.5rem!important}
+html[dir=rtl] body#app.dark main .search-container > div:first-child > :is([data-search-shortcut],button) {right:auto!important;left:.65rem!important}
+html[dir=rtl] body#app.dark [data-board-mode] button:focus-visible {outline-offset:-3px}
+html[dir=rtl] body#app.dark .spotlight-selector {direction:ltr}
+body#app.dark [data-level-info],body#app.dark [data-level-info] > div {box-sizing:border-box!important; min-width:0!important;max-width:100%!important;height:auto!important;}
+body#app.dark [data-level-info] .type-label-sm {line-height:1.35!important}
+body#app.dark [data-level-info] .type-label-lg {line-height:1.5!important}
+body#app.dark [data-standalone-player] .player-container > div {max-height:100%;height:100%;min-width:0;}
+body#app.dark .cl-message {line-height:1.65!important;overflow-wrap:anywhere}
+
+
+/* Branding follows the language independently of the UI typeface. */
+html[lang=ar] {--sdl-brand:'Hayyakum Allah','Readex Pro',sans-serif}
+html[lang=fr] {--sdl-brand:'Marcellus',serif}
+html:is([lang=ar],[lang=fr]) body#app.dark :is(header.dark .logo h2[data-brand],.mobile-drawer .drawer-header [data-brand],footer .site-footer__name,.home-page-wrapper [data-home-hero] .home-hero-heading h1,.home-page-wrapper [data-home-hero] .home-hero-heading h1 span) {
+ font-family:var(--sdl-brand)!important;font-weight:400!important;font-synthesis:none!important;
+ letter-spacing:normal!important;line-height:1.4!important;
+}
+html[lang=fr] body#app.dark header .logo h2[data-brand] {font-size:clamp(1rem,1.35vw,1.55rem)!important}
+html[lang=ar] body#app.dark header .logo h2[data-brand] {font-size:clamp(1.28rem,1.7vw,1.9rem)!important}
+html[lang=ar] body#app.dark .site-footer__name {font-size:1.5rem!important}
+html[dir=rtl] body#app.dark [data-record-user] time { direction:rtl!important; unicode-bidi:isolate; }
+body#app.dark [data-record-user] time {display:block;white-space:nowrap;line-height:1.55!important}
+body#app.dark main [data-profile-stats] [data-ranks] {align-items:center;grid-template-columns:minmax(0,1fr) auto auto;gap:.65rem}
+body#app.dark main [data-profile-stats] [data-ranks] button {justify-self:start; width:fit-content!important; max-width:100%; text-align:start; display:inline-flex;align-items:center;gap:.35rem;}
+body#app.dark main .search-container {gap:.6rem!important;padding-inline:3px!important}
+body#app.dark main .search-container > button {margin:0!important; box-sizing:border-box;outline-offset:-3px!important;}
+body#app.dark main .search-container > div:first-child {flex:1 1 0!important}
+body#app.dark main .search-container input.search-bar {width:100%!important;box-sizing:border-box!important}
+
+html:not([lang=en]) body#app.dark .page-list table.list td.level button .level-name {line-height:1.4!important;font-size:.94rem!important;white-space:normal!important}
+html[dir=rtl] body#app.dark .page-list table.list td.rank {padding-inline:0 8px!important}
+
+@media(max-width:700px){
+  body#app.dark .home-page-wrapper :is([data-spotlight],.changelog-day-group,.changelog-items,.cl-body,.cl-message) {min-width:0!important;max-width:100%;box-sizing:border-box}
+  body#app.dark .home-page-wrapper .cl-message a {white-space:normal; overflow-wrap:anywhere}
+  body#app.dark .home-page-wrapper [data-spotlight] {padding-inline:1rem!important}
+  body#app.dark .home-page-wrapper [data-spotlight] h2 {font-size:1.32rem!important;overflow-wrap:anywhere}
+}
+
+/* Use the same track in both directions. Only the text may increase a row's height. */
+body#app.dark main :is(.list-search-wrap,.board-fixed-header) .search-container {
+ display:grid!important;grid-template-columns:minmax(0,1fr);grid-auto-flow:column;grid-auto-columns:max-content;
+ align-items:center!important;gap:9px!important;direction:inherit;
+}
+body#app.dark main .search-container > button:not([hidden]),
+body#app.dark main .search-container input.search-bar {
+  height:44px!important;min-height:44px!important; margin:0!important;box-sizing:border-box!important;
+}
+body#app.dark main .search-container > button:not([hidden]) {min-width:44px!important;justify-self:center}
+body#app.dark main .search-container > div:first-child {width:100%;min-width:0; margin:0!important;padding:0!important}
+body#app.dark main.page-list table.list td.level button {
+  min-height:56px!important;height:auto!important;padding-block:4px!important;box-sizing:border-box!important;
+}
+body#app.dark main.page-list table.list td.level button span.level-name {
+  display:block!important; padding:0!important;margin:0!important;height:auto!important;min-height:0!important;
+  line-height:1.35!important; white-space:normal!important; overflow-wrap:anywhere;
+}
+body#app.dark main.page-list table.list td.rank {position:relative!important; padding:0!important}
+body#app.dark main.page-list table.list td.rank p {
+  position:absolute!important; inset-block:0!important;inset-inline:0 8px!important;
+  height:auto!important; width:auto!important; margin:0!important;box-sizing:border-box!important;
+}
+@media(max-width:560px){
+  body#app.dark main .search-container input.search-bar {font-size:.82rem!important}
+  body#app.dark main.page-list table.list td.level button {padding-inline:12px!important}
+}
+
+body#app.dark .mobile-drawer.open {height:100dvh!important}
+html[dir=rtl] body#app.dark .mobile-drawer.open {left:0!important;right:auto!important;box-shadow:10px 0 35px #000b!important}
+html[dir=rtl] body#app.dark[data-liquid-glass] .mobile-drawer.open {border-radius:0 26px 26px 0!important}
+
+/* Completion rows mirror the compact rank tile regardless of the locale. */
+.page-leaderboard .completed-list { --completion-size:56px }
+@media(max-width:1024px){.page-leaderboard .completed-list { --completion-size:48px }}
+@media(max-width:450px){.page-leaderboard .completed-list { --completion-size:44px }}
+body#app.dark main .page-leaderboard table.completed-list :is(td.rank p,td.level button) {
+  height:var(--completion-size)!important; min-height:0!important; padding-block:0!important;box-sizing:border-box!important;
+}
+html[dir=rtl] body#app.dark main .page-leaderboard table.completed-list td.rank {padding:0 0 0 8px!important}
+body#app.dark main .page-leaderboard .completions-scroll-wrap table.completed-list td.level button span.level-name {
+ padding-block:0!important; line-height:1.3!important; min-width:0; max-height:100%;overflow-wrap:anywhere;
+}
+body#app.dark main .player-profile-card [data-region-link] {white-space:nowrap;max-width:100%;overflow-wrap:normal}
+body#app.dark main .player-profile-card h1 {overflow-wrap:break-word}
+@media(max-width:600px){
+ body#app.dark main .page-leaderboard table.completed-list td.level button span.level-name {font-size:.83rem!important}
+ body#app.dark main .page-leaderboard .player-profile-card h1 {font-size:clamp(1.1rem,5.5vw,1.45rem)!important;line-height:1.35!important}
+ body#app.dark main .page-leaderboard .player-profile-card {padding-inline:1rem!important;gap:1rem!important}
+ body#app.dark main .page-leaderboard .player-profile-card div:has(> img + div h1) {flex:1 1 100%!important;gap:.8rem!important}
+ body#app.dark main .page-leaderboard .player-profile-card div:has(> img + div h1) > img {width:60px!important;height:60px!important}
+ body#app.dark main .player-profile-card [data-region-link] {padding:.3rem .55rem!important}
+ html[dir=rtl] body#app.dark main .page-leaderboard table.completed-list td.rank {padding-left:4px!important}
+}
+
+body#app.dark main :is(table.list,table.completed-list) td.level .level-name::before,
+body#app.dark main :is(table.list,table.completed-list) td.level .level-name::after { content:none!important }

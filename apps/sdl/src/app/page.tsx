@@ -1,10 +1,12 @@
 import type { Metadata } from 'next';
+import VersionCheck from '@/components/VersionCheck';
+import { publicVersion } from '@/lib/public-version';
 import { redirect } from 'next/navigation';
 import { site } from '@/lib/share';
-import { getSdlData, getLeaderboardData, fetchActivity, type LevelWithRecords, type LeaderboardEntry, type ActivityItem } from '@/lib/sdl-data';
+import { getSdlData, getLeaderboardData, fetchEditors, fetchActivity, type LevelWithRecords, type LeaderboardEntry, type ActivityItem } from '@/lib/sdl-data';
 import HomeClient from '@/app/home-client';
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 const homeUrl = new URL('/', site).href;
 
@@ -47,20 +49,21 @@ export default async function Home({ searchParams }: HomeProps) {
     redirect(`/list/${level}`);
   }
 
-  const [levelsData, leaderboardData, activity] = await Promise.all([
+  const [levelsData, leaderboardData, activity, editors] = await Promise.all([
     getSdlData(),
     getLeaderboardData(),
     fetchActivity(),
+    fetchEditors(),
   ]);
 
   const levels: LevelWithRecords[] = levelsData.levels;
   const leaderboard: LeaderboardEntry[] = [...leaderboardData.leaderboard, ...leaderboardData.unrankedPlayers];
   const totalRecords = leaderboard.reduce(
-    (sum, p) => sum + p.verified.length + p.completed.length + p.progressed.length,
+    (sum, p) => sum + p.verified.length + p.completed.length,
     0
   );
   const totalPlayers = leaderboard.filter(
-    (p) => p.verified.length > 0 || p.completed.length > 0 || p.progressed.length > 0 || p.total > 0
+    (p) => p.verified.length > 0 || p.completed.length > 0 || p.total > 0
   ).length;
 
   return (
@@ -71,11 +74,13 @@ export default async function Home({ searchParams }: HomeProps) {
           __html: JSON.stringify(websiteJsonLd).replace(/</g, '\\u003c'),
         }}
       />
+      <VersionCheck scope="home" version={await publicVersion('home')} />
       <HomeClient
+        editors={editors}
         levelIds={levels.map(level => level.gd_level_id ?? level.id)}
         initialLevels={levels.slice(0, 5).map(({ id, gd_level_id, name, publisher, verifier, records }) => ({
           id, gd_level_id, name, publisher, verifier,
-          victor: (records.find(record => record.percent === 100) ?? records[0])?.user,
+          records,
         }))}
         initialTop5Players={leaderboard.slice(0, 5).map(({ user, pfp_url, governorate, total }) => ({ user, pfp_url, governorate, total }))}
         initialTotalRecords={totalRecords}

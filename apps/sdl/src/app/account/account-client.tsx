@@ -1,8 +1,14 @@
 "use client";
 
+
+import {translate as uiText,useLanguage as useUiLocale} from "@/components/Language";
+import { T, LevelName, LanguageSettings } from '@/components/Language';
+import GovernorateIcon from '@/components/GovernorateIcon';
 import { LiquidGlassSettings } from "@/components/LiquidGlass";
 
+import { useRouter } from 'next/navigation';
 import { useMemo, useState } from 'react';
+import { createClient } from '@/lib/supabase-client';
 import { useAuth } from '@/lib/use-auth';
 import { SocialLinkIcon } from '@/components/SocialLinkIcon';
 
@@ -49,6 +55,8 @@ interface ProfileData {
 }
 
 interface AccountClientProps {
+  previousNames: string[];
+  mergeHistory: { id: string; from: string; status: string; reason: string }[];
   initialProfile: ProfileData;
   discordId: string;
   discordUsername: string;
@@ -59,21 +67,23 @@ function SocialIcon({ kind }: { kind: SocialKey }) {
   return <SocialLinkIcon kind={kind} size={15} />;
 }
 
-function Toggle({ checked, onChange, label, description }: { checked: boolean; onChange: (value: boolean) => void; label: string; description: string }) {
+function Toggle({ checked, onChange, label, description, disabled }: { disabled:boolean; checked: boolean; onChange: (value: boolean) => void; label: string; description: string }) {
   return (
     <label className="account-toggle-row">
       <span>
-        <strong>{label}</strong>
-        <small>{description}</small>
+        <strong><T text={label}/></strong>
+        <small><T text={description}/></small>
       </span>
-      <input type="checkbox" checked={checked} onChange={(event) => onChange(event.target.checked)} />
+      <input type="checkbox" disabled={disabled} checked={checked} onChange={(event) => onChange(event.target.checked)} />
       <span className="account-toggle" aria-hidden="true"><span /></span>
     </label>
   );
 }
 
-export default function AccountClient({ initialProfile, discordId, discordUsername, completedLevels }: AccountClientProps) {
-  const { user } = useAuth();
+export default function AccountClient({ previousNames, mergeHistory, initialProfile, discordId, discordUsername, completedLevels }: AccountClientProps) {
+  const uiLocale=useUiLocale();
+  const router = useRouter();
+  const { user, clearAuth, refreshAuth } = useAuth();
   const [username, setUsername] = useState(initialProfile.username);
   const [bio, setBio] = useState(initialProfile.bio);
   const [governorate, setGovernorate] = useState(initialProfile.governorate);
@@ -81,8 +91,7 @@ export default function AccountClient({ initialProfile, discordId, discordUserna
     .filter((option) => Boolean(initialProfile.socials?.[option.key]))
     .map((option) => ({ key: option.key, value: initialProfile.socials[option.key] || '' })));
   const [disableBgPattern, setDisableBgPattern] = useState(initialProfile.disable_bg_pattern);
-  const [showThumbnails, setShowThumbnails] = useState(initialProfile.socials?.show_thumbnails !== 'false');
-  const [hideFromLeaderboard, setHideFromLeaderboard] = useState(initialProfile.socials?.hide_from_leaderboard === 'true');
+  const [hideBanner, setHideBanner] = useState(initialProfile.socials?.hide_profile_banner === 'true');
   const [profileBackground, setProfileBackground] = useState(initialProfile.socials?.profile_bg_level_id || '');
   const [mergeUsername, setMergeUsername] = useState('');
   const [saving, setSaving] = useState(false);
@@ -105,13 +114,31 @@ export default function AccountClient({ initialProfile, discordId, discordUserna
     return data;
   };
 
+  const saveDisplay = async (banner:boolean, solid:boolean) => {
+    if (saving) return;
+    setSaving(true);
+    setHideBanner(banner);
+    setDisableBgPattern(solid);
+    document.body.classList.toggle('no-bg-pattern', solid);
+    try {
+      await postAction({socials:{hide_profile_banner:banner ? 'true' : null},disable_bg_pattern:solid});
+      await refreshAuth();
+      router.refresh();
+      setMessage({type:'success',text:'Display settings saved.'});
+    } catch (error) {
+      setHideBanner(hideBanner);
+      setDisableBgPattern(disableBgPattern);
+      document.body.classList.toggle('no-bg-pattern', disableBgPattern);
+      setMessage({type:'error',text:error instanceof Error ? error.message : 'Could not save display settings.'});
+    } finally { setSaving(false); }
+  };
+
   const handleSave = async () => {
     setSaving(true);
     setMessage(null);
     try {
       const socials: Record<string, string | number | boolean | null> = Object.fromEntries(socialRows.map((row) => [row.key, normalizeSocialUrl(row.value)]));
-      socials.show_thumbnails = showThumbnails;
-      socials.hide_from_leaderboard = hideFromLeaderboard;
+      socials.hide_profile_banner = hideBanner ? 'true' : null;
       socials.profile_bg_level_id = profileBackground || null;
       const data = await postAction({ username, bio, governorate: governorate || null, socials, disable_bg_pattern: disableBgPattern });
       setMessage({ type: 'success', text: 'Settings saved successfully' });
@@ -146,6 +173,7 @@ export default function AccountClient({ initialProfile, discordId, discordUserna
       await postAction({ action: 'merge_request', fromUsername: mergeUsername });
       setMessage({ type: 'success', text: 'Merge request submitted for review' });
       setMergeUsername('');
+      router.refresh();
     } catch (error) {
       setMessage({ type: 'error', text: error instanceof Error ? error.message : 'Failed to submit merge request' });
     } finally {
@@ -161,55 +189,55 @@ export default function AccountClient({ initialProfile, discordId, discordUserna
     <main className="page-account">
       <div className="account-container">
         <div className="account-heading">
-          <h1>Settings</h1>
-          <p>Manage your profile, display preferences, and linked account.</p>
+          <h1><T text={"Settings"}/></h1>
+          <p><T text={"Manage your profile, display preferences, and linked account."}/></p>
         </div>
 
         <section className="account-card account-profile-card">
           <div className="account-card-heading">
-            <span>Profile</span>
-            <small>Public identity and social links</small>
+            <span><T text={"Profile"}/></span>
+            <small><T text={"Public identity and social links"}/></small>
           </div>
 
           <div className="account-profile-grid">
             <div className="account-form-stack">
               <label className="account-field">
-                <span>Username</span>
+                <span><T text={"Username"}/></span>
                 <input value={username} onChange={(event) => setUsername(event.target.value)} maxLength={32} />
               </label>
               <label className="account-field">
-                <span>Bio</span>
-                <textarea value={bio} onChange={(event) => setBio(event.target.value)} maxLength={300} rows={4} placeholder="Tell the community about yourself..." />
+                <span><T text={"Bio"}/></span>
+                <textarea value={bio} onChange={(event) => setBio(event.target.value)} maxLength={300} rows={4} placeholder={uiText("Tell the community about yourself...",uiLocale)} />
               </label>
               <label className="account-field">
-                <span>Governorate</span>
+                <span><GovernorateIcon name={governorate} /><T text={"Governorate"}/></span>
                 <select value={governorate} onChange={(event) => setGovernorate(event.target.value)}>
-                  <option value="">Not specified</option>
-                  {GOVERNORATES.map((item) => <option key={item} value={item}>{item}</option>)}
+                  <option value=""><T text={"Not specified"}/></option>
+                  {GOVERNORATES.map((item) => <option key={item} value={item}><T text={item}/></option>)}
                 </select>
               </label>
               <label className="account-field">
-                <span>Profile Background</span>
-                <select value={profileBackground} onChange={(event) => setProfileBackground(event.target.value)}>
-                  <option value="">Hardest Demon (Default)</option>
-                  {completedLevels.map((level) => <option key={String(level.gd_level_id)} value={String(level.gd_level_id)}>{level.name}</option>)}
+                <span><T text={"Profile Banner"}/></span>
+                <select disabled={hideBanner} value={profileBackground} onChange={(event) => setProfileBackground(event.target.value)}>
+                  <option value=""><T text={"Hardest completion (default)"}/></option>
+                  {completedLevels.map((level) => <option key={String(level.gd_level_id)} value={String(level.gd_level_id)}><LevelName name={level.name}/></option>)}
                 </select>
               </label>
-              {selectedBackground?.thumbnail_url && (
+              {!hideBanner && selectedBackground?.thumbnail_url && (
                 <div className="account-background-preview">
-                  <img src={selectedBackground.thumbnail_url} alt={`${selectedBackground.name} background preview`} />
-                  <span>{selectedBackground.name}</span>
+                  <img src={selectedBackground.thumbnail_url} alt={`${selectedBackground.name} banner preview`} />
+                  <span><LevelName name={selectedBackground.name}/></span>
                 </div>
               )}
 
               <div className="account-socials">
-                <div className="account-socials-title"><span>Social Media</span><small>Links shown on your public profile</small></div>
+                <div className="account-socials-title"><span><T text={"Social Media"}/></span><small><T text={"Links shown on your public profile"}/></small></div>
                 {socialRows.map((row) => {
                   const option = SOCIAL_OPTIONS.find((item) => item.key === row.key)!;
                   return (
                     <div className="account-social-row" key={row.key}>
                       <span className="account-social-icon"><SocialIcon kind={row.key} /></span>
-                      <strong>{option.label}</strong>
+                      <strong><T text={option.label}/></strong>
                       <span className="account-social-input-wrap">
                         <input
                           value={row.value}
@@ -225,10 +253,10 @@ export default function AccountClient({ initialProfile, discordId, discordUserna
                 })}
                 {availableSocials.length > 0 && (
                   <label className="account-add-social">
-                    <span>+ Add Social Media</span>
+                    <span><T text="+ Add Social Media"/></span>
                     <select value="" onChange={(event) => { if (event.target.value) addSocial(event.target.value as SocialKey); }}>
-                      <option value="">Choose a platform</option>
-                      {availableSocials.map((option) => <option key={option.key} value={option.key}>{option.label}</option>)}
+                      <option value=""><T text={"Choose a platform"}/></option>
+                      {availableSocials.map((option) => <option key={option.key} value={option.key}><T text={option.label}/></option>)}
                     </select>
                   </label>
                 )}
@@ -239,55 +267,72 @@ export default function AccountClient({ initialProfile, discordId, discordUserna
               <img src={avatarUrl || user?.avatarUrl || '/list_icon.png'} alt="Avatar preview" />
               <strong>{username}</strong>
               <button type="button" onClick={handleRefreshAvatar} disabled={actionPending === 'avatar'}>
-                {actionPending === 'avatar' ? 'Refreshing...' : 'Refresh Avatar'}
+                {actionPending === 'avatar' ? <T text={'Refreshing...'}/> : <T text={'Refresh Avatar'}/>}
               </button>
             </aside>
           </div>
 
           <button type="button" className="account-save-button" onClick={handleSave} disabled={saving}>
-            {saving ? 'Saving...' : 'Save Changes'}
+            <T text={saving ? 'Saving...' : 'Save Changes'}/>
           </button>
         </section>
 
         <section className="account-card">
           <div className="account-card-heading">
-            <span>Display Settings</span>
-            <small>Control how your profile appears</small>
+            <span><T text={"Display Settings"}/></span>
+            <small><T text={"Changes save automatically"}/></small>
           </div>
           <div className="account-toggle-list">
-            <Toggle checked={disableBgPattern} onChange={setDisableBgPattern} label="Disable background mosaic pattern" description="Hide the decorative background pattern." />
-            <Toggle checked={showThumbnails} onChange={setShowThumbnails} label="Show level thumbnails" description="Display thumbnails throughout your profile." />
-            <Toggle checked={hideFromLeaderboard} onChange={setHideFromLeaderboard} label="Unranked / Hide from leaderboard" description="Keep your profile public without placing you on the board." />
+            <Toggle disabled={saving} checked={hideBanner} onChange={value=>void saveDisplay(value,disableBgPattern)} label="Hide profile banner" description="Keep your chosen level saved and hide the image on your leaderboard profile." />
+            <Toggle disabled={saving} checked={disableBgPattern} onChange={value=>void saveDisplay(hideBanner,value)} label="Disable background mosaic pattern" description="Use a solid background, including in Liquid Glass." />
           </div>
         </section>
 
         <section className="account-card">
           <div className="account-card-heading">
-            <span>Merge Request & Connected Account</span>
-            <small>Identity transfer and Discord connection</small>
+            <span><T text={"Transfer old SDL records"}/></span>
+            <small><T text={"Your current account keeps its Discord link"}/></small>
           </div>
           <div className="account-connected-account">
             <img src={avatarUrl || user?.avatarUrl || '/list_icon.png'} alt="Discord avatar" />
             <div>
-              <strong>Connected Discord</strong>
+              <strong><T text={"Connected Discord"}/></strong>
               <span>{connectedHandle}</span>
-              <small>Discord ID: {discordId || 'Unavailable'} · Connected via Discord OAuth 2.0</small>
+              <small><T text="Discord ID:"/> {discordId || 'Unavailable'} <T text="· Connected via Discord OAuth 2.0"/></small>
             </div>
           </div>
           <div className="account-merge-row">
             <label className="account-field">
-              <span>Old Leaderboard Username</span>
-              <input value={mergeUsername} onChange={(event) => setMergeUsername(event.target.value)} placeholder="Enter your previous username" maxLength={32} />
+              <span><T text={"Old Leaderboard Username"}/></span>
+              <datalist id="previous-players">{previousNames.map(name => <option key={name} value={name} />)}</datalist>
+              <input list="previous-players" value={mergeUsername} onChange={(event) => setMergeUsername(event.target.value)} placeholder={uiText("Enter your previous username",uiLocale)} maxLength={32} />
             </label>
-            <button type="button" onClick={handleMergeRequest} disabled={actionPending === 'merge' || !mergeUsername.trim()}>
-              {actionPending === 'merge' ? 'Submitting...' : 'Submit Merge Request'}
+            <button type="button" onClick={handleMergeRequest} disabled={actionPending === 'merge' || !mergeUsername.trim() || mergeUsername.trim().toLowerCase() === initialProfile.username.toLowerCase() || mergeHistory.some(r => r.status === 'pending' && r.from.toLowerCase() === mergeUsername.trim().toLowerCase())}>
+              {actionPending === 'merge' ? <T text={'Submitting...'}/> : <T text={'Submit Merge Request'}/>}
             </button>
           </div>
+          {mergeUsername.trim() && <p><T text={"Request staff review to transfer records from"}/> <strong>{mergeUsername.trim()}</strong> <T text={"to"}/> <strong>{initialProfile.username}</strong>.</p>}
+          {mergeHistory.map(row => <div className="account-connected-account" key={row.id}><div>
+            <strong>{row.from} → {initialProfile.username}</strong>
+            <span>{row.status === 'pending' ? <T text={'Awaiting staff review'}/> : row.status === 'rejected' ? 'Declined' : row.status === 'completed' || row.status === 'accepted' ? 'Completed' : row.status}{row.reason && ` · ${row.reason}`}</span>
+          </div></div>)}
         </section>
 
-        {message && <div className={`account-message ${message.type}`} role="status">{message.text}</div>}
+        {message && <div className={`account-message ${message.type}`} role="status"><T text={message.text}/></div>}
 
+        <LanguageSettings />
         <LiquidGlassSettings />
+        <section className="account-card">
+          <div className="account-connected-account">
+            <div><strong><T text="Signed in as"/> {initialProfile.username}</strong><small>{connectedHandle}</small></div>
+            <button className="account-save-button" style={{ width: "auto", marginLeft: "auto" }} type="button" onClick={async () => {
+              const { error } = await createClient().auth.signOut({ scope: 'local' });
+              if (error) { setMessage({ type: 'error', text: 'Could not log out. Try again.' }); return; }
+              clearAuth();
+              window.location.assign('/');
+            }}><T text={"Log out"}/></button>
+          </div>
+        </section>
       </div>
     </main>
   );

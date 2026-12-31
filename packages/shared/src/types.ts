@@ -1,4 +1,4 @@
-export type ListId = 'syrian';
+export type ListId = 'syrian' | 'arab-aredl' | 'arab-platformer' | 'levantine';
 
 export interface Demon {
   id: number;
@@ -56,6 +56,8 @@ export interface GdRecord {
   status: 'pending' | 'approved' | 'rejected';
   created_at: string;
   reviewed_at: string | null;
+  sort_date?: string | null;
+  video_uploaded_at?: string | null;
   is_private: boolean;
 }
 

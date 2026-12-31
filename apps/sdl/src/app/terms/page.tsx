@@ -1,3 +1,4 @@
+import { T } from '@/components/Language';
 import { Metadata } from 'next';
 import PageTransition from '@/components/PageTransition';
 
@@ -40,18 +41,18 @@ export default function TermsPage() {
     <PageTransition className="info-page">
       <div className="info-container">
         <div className="info-hero">
-          <h1>Terms of Service</h1>
-          <p>Clear expectations for using the list, contributing records, and engaging with its community.</p>
-          <small>Last updated: December 2026</small>
+          <h1><T text={"Terms of Service"}/></h1>
+          <p><T text="Clear expectations for using the list, contributing records, and engaging with its community."/></p>
+          <small><T text="Last updated: December 2026"/></small>
         </div>
 
         <div className="info-document">
-          <nav className="info-contents" aria-label="On this page"><strong>On this page</strong>{TERMS_SECTIONS.map((section, index) => <a href={`#section-${index + 1}`} key={section.title}>{section.title}</a>)}</nav>
+          <nav className="info-contents" aria-label="On this page"><strong><T text="On this page"/></strong>{TERMS_SECTIONS.map((section, index) => <a href={`#section-${index + 1}`} key={section.title}><T text={section.title}/></a>)}</nav>
           <div className="info-page__sections">
           {TERMS_SECTIONS.map((section, index) => (
             <section className="info-page__card" id={`section-${index + 1}`} key={section.title}>
-              <h2>{section.title}</h2>
-              <p>{section.content}</p>
+              <h2><T text={section.title}/></h2>
+              <p><T text={section.content}/></p>
             </section>
           ))}
           </div>

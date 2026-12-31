@@ -1,5 +1,8 @@
 "use client";
 
+
+import {translate as uiText,useLanguage as useUiLocale} from "@/components/Language";
+import { T } from '@/components/Language';
 import { useState } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
@@ -14,6 +17,7 @@ const MotionLink = motion.create(Link);
 const ACTIVE_TAB_SPRING = { type: "spring", stiffness: 380, damping: 30 } as const;
 
 export default function Navbar() {
+  const uiLocale=useUiLocale();
   const [showMobileNav, setShowMobileNav] = useState(false);
   const { user, loading } = useAuth();
   const pathname = usePathname();
@@ -39,13 +43,6 @@ export default function Navbar() {
     });
   };
 
-  const logout = async () => {
-    const supabase = createClient();
-    await supabase.auth.signOut();
-    router.refresh();
-    window.location.href = '/';
-  };
-
   const navTabStyle = (active: boolean) =>
     ({
       position: "relative",
@@ -53,7 +50,7 @@ export default function Navbar() {
       alignItems: "center",
       padding: "0.5rem 0.4rem 0.65rem 0.4rem",
       color: active ? "#b9a779" : "#edebe0",
-      fontFamily: "'Lexend Deca', sans-serif !important",
+      fontFamily: "'Lexend Deca', sans-serif",
       fontWeight: 700,
       fontSize: "1rem",
       textDecoration: "none",
@@ -103,9 +100,9 @@ export default function Navbar() {
             className="nav__logo"
             style={{ width: "38px", height: "38px", objectFit: "contain" }}
           />
-          <h2
+          <h2 data-brand=""
             style={{
-              fontFamily: "'Hayyakum Allah', 'Lexend Deca', sans-serif !important",
+              fontFamily: "'Hayyakum Allah', 'Lexend Deca', sans-serif",
               fontSize: "1.9rem",
               fontWeight: 400,
               margin: 0,
@@ -114,13 +111,13 @@ export default function Navbar() {
               lineHeight: 1,
             }}
           >
-            Syrian Demon List
+            <T text="Syrian Demon List"/>
           </h2>
         </Link>
 
         <nav className="nav desktop-nav">
           <Link href="/list" prefetch={true} className={`nav__tab ${isListActive ? 'active' : ''}`} style={navTabStyle(isListActive)}>
-            <span className="type-label-lg">List</span>
+            <span className="type-label-lg"><T text={"List"}/></span>
             {isListActive && (
               <motion.span
                 data-tab-light="" layoutId="navbar-active-tab"
@@ -130,7 +127,7 @@ export default function Navbar() {
             )}
           </Link>
           <Link href="/leaderboard" prefetch={true} className={`nav__tab ${isLeaderboardActive ? 'active' : ''}`} style={navTabStyle(isLeaderboardActive)}>
-            <span className="type-label-lg">Leaderboard</span>
+            <span className="type-label-lg"><T text={"Leaderboard"}/></span>
             {isLeaderboardActive && (
               <motion.span
                 data-tab-light="" layoutId="navbar-active-tab"
@@ -140,7 +137,7 @@ export default function Navbar() {
             )}
           </Link>
           <Link href="/roulette" prefetch={true} className={`nav__tab ${isRouletteActive ? 'active' : ''}`} style={navTabStyle(isRouletteActive)}>
-            <span className="type-label-lg">Roulette</span>
+            <span className="type-label-lg"><T text={"Roulette"}/></span>
             {isRouletteActive && (
               <motion.span
                 data-tab-light="" layoutId="navbar-active-tab"
@@ -150,7 +147,7 @@ export default function Navbar() {
             )}
           </Link>
           <Link href="/rules" prefetch={true} className={`nav__tab ${isRulesActive ? 'active' : ''}`} style={navTabStyle(isRulesActive)}>
-            <span className="type-label-lg">Submission Rules</span>
+            <span className="type-label-lg"><T text={"Submission Rules"}/></span>
             {isRulesActive && (
               <motion.span
                 data-tab-light="" layoutId="navbar-active-tab"
@@ -162,7 +159,7 @@ export default function Navbar() {
           {(user?.permissions?.length ?? 0) > 0 && (
             <Link href="/queue" prefetch={true} className={`nav__tab ${isQueueActive ? 'active' : ''}`} style={navTabStyle(isQueueActive)}>
               <span className="type-label-lg" style={{ color: "#b9a779" }}>
-                Review Queue
+                <T text={"Review Queue"}/>
               </span>
               {isQueueActive && (
                 <motion.span
@@ -181,12 +178,12 @@ export default function Navbar() {
             href="https://discord.gg/KVRCZDwcUx"
             target="_blank"
             rel="noopener noreferrer"
-            title="Join Discord"
+            title={uiText("Join Discord",uiLocale)}
           >
             <img src="/assets/discord.svg" alt="Discord Logo" />
           </a>
           {!loading && !user && (
-            <Link className="nav__icon" href="/settings" aria-label="Settings" title="Settings">
+            <Link className="nav__icon" href="/settings" aria-label={uiText("Settings",uiLocale)} title={uiText("Settings",uiLocale)}>
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 7h16M4 17h16" />
                 <circle cx="9" cy="7" r="2.5" fill="var(--color-background, #002623)" />
@@ -202,7 +199,7 @@ export default function Navbar() {
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.96 }}
             >
-              Login with Discord
+              <T text={"Login with Discord"}/>
             </motion.button>
           ) : user ? (
             <div style={{ display: "flex", alignItems: "center", gap: "0.5rem" }}>
@@ -252,25 +249,8 @@ export default function Navbar() {
                 whileTap={{ scale: 0.96 }}
                 style={{ textDecoration: "none", display: "inline-flex", alignItems: "center" }}
               >
-                Submit Record
+                <T text={"Submit Record"}/>
               </MotionLink>
-              <motion.button className="nav__icon" title="Logout" onClick={logout} whileHover={{ scale: 1.03 }} whileTap={{ scale: 0.96 }}>
-                <svg
-                  width="20"
-                  height="20"
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  style={{ color: "inherit", opacity: 0.85 }}
-                >
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
-              </motion.button>
             </div>
           ) : null}
         </div>
@@ -278,8 +258,8 @@ export default function Navbar() {
         <motion.button
           className="mobile-hamburger-btn"
           onClick={toggleMobileNav}
-          title="Menu"
-          aria-label={showMobileNav ? "Close menu" : "Open menu"}
+          title={uiText("Menu",uiLocale)}
+          aria-label={uiText(showMobileNav ? "Close menu" : "Open menu",uiLocale)}
           aria-expanded={showMobileNav}
           whileTap={{ scale: 0.88 }}
           style={{
@@ -352,20 +332,20 @@ export default function Navbar() {
           />
           <motion.div
             className="mobile-drawer open"
-            initial={{ x: "100%", opacity: 0.7 }}
+            initial={{ x: uiLocale==="ar" ? "-100%" : "100%", opacity: 0.7 }}
             animate={{ x: 0, opacity: 1 }}
-            exit={{ x: "100%", opacity: 0.7 }}
+            exit={{ x: uiLocale==="ar" ? "-100%" : "100%", opacity: 0.7 }}
             transition={{ type: "spring", stiffness: 400, damping: 36 }}
             style={{
               display: "flex",
               flexDirection: "column",
               position: "fixed",
               top: 0,
-              right: 0,
+              insetInlineEnd: 0,
               width: "290px",
               height: "100vh",
               background: "#001917",
-              borderLeft: "1px solid rgba(185, 167, 121, 0.3)",
+              borderInlineStart: "1px solid rgba(185, 167, 121, 0.3)",
               padding: "1.5rem",
               paddingBottom: "2.5rem",
               boxSizing: "border-box",
@@ -381,12 +361,12 @@ export default function Navbar() {
                 style={{ display: "flex", alignItems: "center", gap: "0.6rem", textDecoration: "none", cursor: "pointer" }}
               >
                 <img src="/list_icon.png" alt="" style={{ width: "28px", height: "28px", objectFit: "contain" }} />
-                <span style={{ fontFamily: "'Lexend Deca', sans-serif", fontSize: "1.1rem", fontWeight: 400, color: "#ffffff" }}>
-                  Syrian Demon List
+                <span data-brand="" style={{ fontFamily: "'Lexend Deca', sans-serif", fontSize: "1.1rem", fontWeight: 400, color: "#ffffff" }}>
+                  <T text="Syrian Demon List"/>
                 </span>
               </Link>
               <button
-                className="drawer-close-btn"
+                className="drawer-close-btn" aria-label={uiText("Close menu",uiLocale)}
                 onClick={closeMobileNav}
                 style={{ background: "none", border: "none", color: "#b9a779", fontSize: "1.25rem", cursor: "pointer", padding: "0.25rem", fontWeight: 800 }}
               >
@@ -396,20 +376,19 @@ export default function Navbar() {
 
             <div className="drawer-links" style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "1.5rem" }}>
               <Link href="/list" prefetch={true} onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(isListActive)}>
-                DEMON LIST
-              </Link>
+                <T text="DEMON LIST"/> </Link>
               <Link href="/leaderboard" prefetch={true} onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(isLeaderboardActive)}>
-                LEADERBOARD
+                <T text={"LEADERBOARD"}/>
               </Link>
               <Link href="/roulette" prefetch={true} onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(isRouletteActive)}>
-                ROULETTE
+                <T text={"ROULETTE"}/>
               </Link>
               <Link href="/rules" prefetch={true} onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(isRulesActive)}>
-                SUBMISSION RULES
+                <T text={"SUBMISSION RULES"}/>
               </Link>
               {(user?.permissions?.length ?? 0) > 0 && (
                 <Link href="/queue" prefetch={true} onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(isQueueActive)}>
-                  REVIEW QUEUE
+                  <T text={"REVIEW QUEUE"}/>
                 </Link>
               )}
             </div>
@@ -418,7 +397,7 @@ export default function Navbar() {
 
             <div className="drawer-actions" style={{ display: "flex", flexDirection: "column", gap: "0.75rem", marginTop: "auto" }}>
               {!loading && !user && (
-                <Link href="/settings" onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(pathname === '/settings')}>Settings</Link>
+                <Link href="/settings" onClick={closeMobileNav} className="drawer-link" style={drawerLinkStyle(pathname === '/settings')}><T text={"Settings"}/></Link>
               )}
               {!loading && !user ? (
                 <button
@@ -438,7 +417,7 @@ export default function Navbar() {
                     border: "none",
                   }}
                 >
-                  Login with Discord
+                  <T text={"Login with Discord"}/>
                 </button>
               ) : user ? (
                 <>
@@ -449,7 +428,7 @@ export default function Navbar() {
                     className="drawer-link"
                     style={drawerLinkStyle(pathname.startsWith('/account'))}
                   >
-                    ACCOUNT SETTINGS
+                    <T text={"ACCOUNT SETTINGS"}/>
                   </Link>
                   <Link
                     href="/submit"
@@ -474,27 +453,8 @@ export default function Navbar() {
                       justifyContent: "center",
                     }}
                   >
-                    Submit Record
+                    <T text={"Submit Record"}/>
                   </Link>
-                  <button
-                    onClick={logout}
-                    className="drawer-outline-btn"
-                    style={{
-                      width: "100%",
-                      padding: "0.7rem",
-                      borderRadius: "10px",
-                      background: "rgba(255, 255, 255, 0.06)",
-                      border: "1px solid rgba(239, 68, 68, 0.4)",
-                      color: "#ef4444",
-                      fontFamily: "'Lexend Deca', sans-serif",
-                      fontSize: "0.85rem",
-                      fontWeight: 700,
-                      cursor: "pointer",
-                      textAlign: "center",
-                    }}
-                  >
-                    Logout
-                  </button>
                 </>
               ) : null}
 
@@ -518,7 +478,7 @@ export default function Navbar() {
                 }}
               >
                 <img src="/assets/discord.svg" alt="" style={{ width: "18px", height: "18px" }} />
-                <span>Join Discord Server</span>
+                <span><T text={"Join Discord Server"}/></span>
               </a>
             </div>
           </motion.div>

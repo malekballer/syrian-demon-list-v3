@@ -9,7 +9,7 @@ export async function GET() {
   const records = approved.flatMap(record => {
     const level = ranks.get(record.demon_id);
     const player = record.players?.username?.trim();
-    if (!level?.gd_level_id || !player || record.is_private !== false || bannedUsernames.has(player.toLowerCase())) return [];
+    if (record.progress !== 100 || !level?.gd_level_id || !player || record.is_private !== false || bannedUsernames.has(player.toLowerCase())) return [];
     return [{
       id: record.id,
       videoUrl: record.video_url,
@@ -17,7 +17,6 @@ export async function GET() {
       level: level.name,
       rank: level.rank,
       player,
-      percent: record.progress,
       approvedAt: record.reviewed_at,
     }];
   });
@@ -29,11 +28,11 @@ export async function GET() {
       name: level.name,
       rank: level.rank,
       aredlRank: level.aredl_rank,
-      minimumPercent: level.percent_to_qualify,
       points: level.points_100,
     })),
     records,
     changes: activity.map(change => ({
+      id: change.id,
       type: change.type,
       level: change.levelName,
       gdLevelId: change.gdLevelId ?? null,

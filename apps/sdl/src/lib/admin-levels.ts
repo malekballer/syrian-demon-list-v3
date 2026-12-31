@@ -1,3 +1,4 @@
+import { logActivity } from './aredl';
 import { getSupabaseAdmin } from '@arab-gd/shared';
 
 export async function getSyrianEntries() {
@@ -53,7 +54,7 @@ export async function saveOrder(original: Entry[], ordered: Entry[], start = 1) 
   }
 }
 
-export async function insertEntry(entries: Entry[], demonId: number, aredlRank: number | null) {
+async function insertEntry(entries: Entry[], demonId: number, aredlRank: number | null) {
   const index = entries.findIndex(entry =>
     aredlRank !== null && entry.aredl_rank !== null && entry.aredl_rank > aredlRank);
   const position = index < 0 ? entries.length + 1 : index + 1;
@@ -66,5 +67,33 @@ export async function insertEntry(entries: Entry[], demonId: number, aredlRank: 
     await saveOrder(tail.map(entry => ({ ...entry, position: entry.position + 1 })), tail, position);
     throw error;
   }
+  return position;
+}
+
+export async function placeLevel(entries: Entry[], demon: { id: number; name: string }, numericId: number, aredlRank: number | null, author: string) {
+  const position = await insertEntry(entries, demon.id, aredlRank);
+  const admin = getSupabaseAdmin();
+
+  const orderedEntries = [...(entries || [])].sort((a, b) => (a.position || 0) - (b.position || 0));
+  const neighborIds = [
+    orderedEntries[position - 2]?.demon_id,
+    orderedEntries[position - 1]?.demon_id,
+  ].filter((id): id is number => id !== undefined);
+  const { data: neighbors } = neighborIds.length
+    ? await admin.from('demons').select('id, name').in('id', neighborIds)
+    : { data: [] as Array<{ id: number; name: string }> };
+  const harder = neighbors?.find(n => n.id === orderedEntries[position - 2]?.demon_id)?.name;
+  const easier = neighbors?.find(n => n.id === orderedEntries[position - 1]?.demon_id)?.name;
+  const context = [easier && `above ${easier}`, harder && `below ${harder}`].filter(Boolean).join(' and ');
+
+  await logActivity('level_placed', {
+    level_id: demon.id,
+    gd_level_id: numericId,
+    level_name: demon.name,
+    message: `${demon.name} has been placed at #${position}${context ? ', ' + context : ''}`,
+    position,
+    aredl_rank: aredlRank,
+    author,
+  });
   return position;
 }

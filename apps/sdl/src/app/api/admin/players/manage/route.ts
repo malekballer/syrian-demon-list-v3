@@ -10,10 +10,21 @@ export async function POST(request: Request) {
     const action = body.action;
     const permission = action === 'set_governorate' ? 'set_governorate'
       : action === 'ban' || action === 'unban' ? 'ban_user'
-      : action === 'merge' ? 'merge_players' : 'manage_staff';
+      : ['merge','preview_merge','deny_merge'].includes(action) ? 'merge_players' : 'manage_staff';
     const auth = await requirePermission(permission);
     if ('response' in auth) return auth.response;
     const admin = getSupabaseAdmin();
+
+    if (action === 'placeholder') {
+      const username = typeof body.username === 'string' ? body.username.trim() : '';
+      if (!username || username.length > 48) return NextResponse.json({error:'Enter a username of up to 48 characters.'}, {status:400});
+      const matches = await admin.from('players').select('id').ilike('username',username.replace(/[\\%_]/g, '\\$&')).limit(1);
+      if (matches.error) throw matches.error;
+      if (matches.data?.length) return NextResponse.json({error:'That username already exists.'}, {status:409});
+      const {data,error} = await admin.from('players').insert({username,country_code:'SY'}).select('id').single();
+      if (error) throw error;
+      return NextResponse.json({success:true,auditLogged:await logAdminAction(auth.player,'Placeholder created',data.id)});
+    }
 
     if (action === 'set_governorate') {
       const playerId = String(body.playerId || '');
@@ -39,49 +50,36 @@ export async function POST(request: Request) {
       return NextResponse.json({ success: true, auditLogged: await logAdminAction(auth.player, action === 'ban' ? 'Player banned' : 'Player unbanned', username) });
     }
 
-    if (action === 'merge') {
+    if (action === 'deny_merge') {
+      const reason = String(body.reason || '').trim();
+      if (!reason || reason.length > 500) return NextResponse.json({ error: 'Enter a reason up to 500 characters.' }, { status: 400 });
+      const { data, error } = await admin.from('merges').update({
+        status: 'rejected', processed_at: new Date().toISOString(), reviewer: auth.player.username,
+        result: { list_id: 'syrian', reason },
+      }).eq('id', body.requestId).eq('status', 'pending').or('result->>list_id.is.null,result->>list_id.eq.syrian').select('id').maybeSingle();
+      if (error) throw error;
+      if (!data) return NextResponse.json({ error: 'Request already handled.' }, { status: 409 });
+      revalidatePath('/', 'layout');
+      return NextResponse.json({ success: true, auditLogged: await logAdminAction(auth.player, 'Merge denied', data.id) });
+    }
+
+    if (action === 'merge' || action === 'preview_merge') {
       const sourceId = String(body.sourcePlayerId || '');
       const targetId = String(body.targetPlayerId || '');
-      if (!sourceId || !targetId || sourceId === targetId) return NextResponse.json({ error: 'Different source and target player IDs are required.' }, { status: 400 });
-      const { data: players, error: playersError } = await admin.from('players').select('id, username').in('id', [sourceId, targetId]);
-      if (playersError) throw playersError;
-      const source = players?.find((player) => player.id === sourceId);
-      const target = players?.find((player) => player.id === targetId);
-      if (!source || !target) return NextResponse.json({ error: 'One or both players were not found.' }, { status: 404 });
-
-      const { data: sourceRecords } = await admin.from('gd_records').select('*').eq('player_id', sourceId);
-      for (const record of sourceRecords || []) {
-        const { data: duplicate } = await admin.from('gd_records').select('id').eq('player_id', targetId).eq('demon_id', record.demon_id).eq('list_id', record.list_id).eq('progress', record.progress).maybeSingle();
-        if (duplicate) {
-          await admin.from('gd_records').delete().eq('id', record.id);
-        } else {
-          const { error } = await admin.from('gd_records').update({ player_id: targetId }).eq('id', record.id);
-          if (error) throw error;
-        }
+      const preview = action === 'preview_merge';
+      if (!sourceId || !targetId || sourceId === targetId || (!preview && !body.version)) {
+        return NextResponse.json({ error: 'Select two players and preview this transfer first.' }, { status: 400 });
       }
-      const { data: sourceLists } = await admin.from('player_lists').select('*').eq('player_id', sourceId);
-      for (const list of sourceLists || []) {
-        const { data: targetList } = await admin.from('player_lists').select('player_id').eq('player_id', targetId).eq('list_id', list.list_id).maybeSingle();
-        if (targetList) {
-          await admin.from('player_lists').delete().eq('player_id', sourceId).eq('list_id', list.list_id);
-        } else {
-          const { error } = await admin.from('player_lists').update({ player_id: targetId }).eq('player_id', sourceId).eq('list_id', list.list_id);
-          if (error) throw error;
-        }
-      }
-      const { data: merge, error: mergeError } = await admin.from('merges').insert({
-        id: crypto.randomUUID(),
-        player_id: targetId,
-        from_username: source.username,
-        to_username: target.username,
-        status: 'completed',
-        processed_at: new Date().toISOString(),
-        reviewer: auth.player.username,
-        result: { source_player_id: sourceId, target_player_id: targetId },
-      }).select().single();
-      if (mergeError) throw mergeError;
+      const { data, error } = await admin.rpc('sdl_merge_records', {
+        source_id: sourceId, target_id: targetId, actor_id: auth.player.id,
+        request_id: body.requestId || null, expected_version: preview ? null : body.version,
+      });
+      if (error) return NextResponse.json({ error: error.code === 'PGRST202'
+        ? 'Safe merges require the sdl-merge-records migration. No records were moved.'
+        : error.message }, { status: 409 });
+      if (preview) return NextResponse.json(data);
       revalidatePath('/', 'layout');
-      return NextResponse.json({ success: true, merge, auditLogged: await logAdminAction(auth.player, 'Players merged', `${source.username} → ${target.username}`) });
+      return NextResponse.json({ ...data, auditLogged: await logAdminAction(auth.player, 'SDL records merged', `${sourceId} → ${targetId}`) });
     }
 
     if (action === 'set_staff_roles') {

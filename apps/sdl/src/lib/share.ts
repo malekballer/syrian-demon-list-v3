@@ -44,7 +44,7 @@ export function levelMetadata(level?: LevelWithRecords, path?: string): Metadata
   if (!level) return { title: 'Level Not Found' };
   const id = level.gd_level_id ?? level.id;
   const details = [
-    level.creator && 'By ' + level.creator,
+    (level.publisher || level.creator) && 'Published by ' + (level.publisher || level.creator),
     level.verifier && 'Verified by ' + level.verifier,
     level.gd_level_id && 'ID ' + id,
     level.records.length + (level.records.length === 1 ? ' record' : ' records'),

@@ -11,7 +11,7 @@ export async function POST(request: Request) {
     const body = await request.json();
     const admin = getSupabaseAdmin();
     if (body.action === 'add') {
-      if (typeof body.kind !== 'string' || !body.kind.trim() || body.kind.trim() === ADMIN_AUDIT_KIND || !body.payload) {
+      if (typeof body.kind !== 'string' || !body.kind.trim() || [ADMIN_AUDIT_KIND, 'rank_snapshot', 'position_edit','record_date','video_date','level_translation','sdl_members'].includes(body.kind.trim()) || !body.payload) {
         return NextResponse.json({ error: 'Invalid activity.' }, { status: 400 });
       }
       const inputPayload = body.payload && typeof body.payload === 'object' && !Array.isArray(body.payload)
@@ -34,7 +34,7 @@ export async function POST(request: Request) {
     if (body.action === 'delete') {
       const id = Number(body.id);
       if (!id) return NextResponse.json({ error: 'id is required.' }, { status: 400 });
-      const { data, error } = await admin.from('gd_activity').delete().eq('id', id).eq('list_id', 'syrian').neq('kind', ADMIN_AUDIT_KIND).select('id').maybeSingle();
+      const { data, error } = await admin.from('gd_activity').delete().eq('id', id).eq('list_id', 'syrian').neq('kind', ADMIN_AUDIT_KIND).neq('kind', 'rank_snapshot').neq('kind','position_edit').neq('kind','record_date').neq('kind','video_date').neq('kind','level_translation').neq('kind','sdl_members').select('id').maybeSingle();
       if (error) throw error;
       if (!data) return NextResponse.json({ error: 'Changelog entry not found.' }, { status: 404 });
       const auditLogged = await logAdminAction(auth.player, 'Changelog entry deleted', String(id));

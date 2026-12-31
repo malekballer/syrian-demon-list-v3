@@ -1,9 +1,13 @@
+import { victorOrder } from '../../sdl/src/lib/victor-order';
+import { saveMedia, withDates } from '../../sdl/src/lib/media-data';
+import { translateLevels } from './translate-levels';
 import { getAllSyrianPlayers, getApprovedRecords, getBannedUsernames, getRankedList, getSupabaseAdmin, type Player } from '@arab-gd/shared';
 import { type Guild, type GuildMember } from 'discord.js';
 import { getAredlLevels } from '../../sdl/src/lib/aredl';
+import { refreshMetadata } from './aredl-sync';
 import { inGroups } from '../../sdl/src/lib/admin-levels';
 import { findPlayer } from '../../sdl/src/lib/auth-player';
-import { updatePlayer, updateRank } from '../../../scripts/sync-updates.mjs';
+import { firstGovernorate, updatePlayer, updateRank } from '../../../scripts/sync-updates.mjs';
 import { governorates } from './governorates';
 import { loadBotConfig } from '../../sdl/src/lib/bot-config';
 import type { BotConfig } from '../../sdl/src/lib/bot-config-fields';
@@ -22,9 +26,13 @@ export async function linked(id: string): Promise<Player | null> {
 
 export async function snapshot() {
   const [levels, records, banned] = await Promise.all([
-    getRankedList('syrian'), getApprovedRecords('syrian'), getBannedUsernames(),
+    getRankedList('syrian'), getApprovedRecords('syrian').then(withDates), getBannedUsernames(),
   ]);
-  const approved = records.filter(r => r.players?.username && !banned.has(r.players.username.trim().toLowerCase()));
+  const approved = records.filter(r => r.progress === 100 && r.players?.username && !banned.has(r.players.username.trim().toLowerCase()));
+  const victor = (r: typeof approved[number]) => ({
+    id: r.id, uploadedAt: r.sort_date || r.video_uploaded_at, createdAt: r.created_at,
+  });
+  approved.sort((a,b) => victorOrder(victor(a), victor(b)));
   const active = new Set(approved.map(r => r.demon_id));
   const ranked = levels.filter(l => active.has(l.id)).map((level, index) => ({ ...level, rank: index + 1 }));
   return { levels, ranked, approved, banned };
@@ -51,16 +59,20 @@ export async function syncRanks(check = false) {
     const { error } = await updateRank(getSupabaseAdmin(), { list_id: 'syrian', demon_id: level.id }, rank);
     if (error) throw error;
   });
+  if(!check){
+    await refreshMetadata(levels,remote);
+    await translateLevels(remote.map(l=>l.name));
+  }
 }
 
 export async function syncMember(member: GuildMember, player: Player, data: Snapshot, check = false, savedConfig?: BotConfig | null, savedRoles?: string[]) {
   const roles = member.roles.cache;
-  const regions = new Set(roles.map(role => governorates[role.name.trim().toLowerCase()]).filter(Boolean));
-  const patch: Partial<Pick<Player, 'avatar_url' | 'governorate'>> = {};
+  const region = firstGovernorate(player.governorate, roles.map(role => governorates[role.name.trim().toLowerCase()]));
+  const patch: Partial<Pick<Player, 'avatar_url' | 'governorate' | 'country_code'>> = {};
   const avatar = member.user.displayAvatarURL({ size: 256, extension: 'png' });
   if (avatar !== player.avatar_url) patch.avatar_url = avatar;
-  const [region] = regions;
-  if (regions.size === 1 && region !== player.governorate) patch.governorate = region;
+  if (!player.country_code) patch.country_code = 'SY';
+  if (region && region !== player.governorate) patch.governorate = region;
   if (!check && Object.keys(patch).length) {
     const { error } = await updatePlayer(getSupabaseAdmin(), player, patch);
     if (error) throw error;
@@ -108,17 +120,39 @@ export async function syncGuild(guild: Guild, check = false) {
   const staff = new Map((memberships.data || []).map(row => [row.player_id, row.staff_roles as string[]]));
   if (!data.ranked.length) throw new Error('Empty SDL ranking');
   const linkedPlayers = players.filter(player => /^\d{16,22}$/.test(player.discord_id ?? ''));
+  const roster:Record<string,boolean>={};
   let members = 0;
   let failures = 0;
   for (const player of linkedPlayers) {
     try {
       const member = await guild.members.fetch({ user: player.discord_id!, force: true });
       await syncMember(member, player, data, check, config, staff.get(player.id) || []);
+      roster[player.id]=true;
       members++;
     } catch (error) {
       if ((error as {code?:number}).code !== 10007) failures++;
+      else roster[player.id]=false;
     }
   }
   console.log('SDL linked players', linkedPlayers.length, 'guild members', members, 'failures', failures);
   if (failures) throw new Error('Member sync incomplete');
+  if(!check)await saveMedia('sdl_members','syrian:membership',JSON.stringify(roster));
+}
+
+// Save only changed public rankings, independent of the editable changelog.
+export async function saveRanking() {
+  const { approved, levels } = await snapshot();
+  const publicIds = new Set(approved.filter(r => r.is_private !== true).map(r => r.demon_id));
+  const active = levels.filter(level => publicIds.has(level.id));
+  if (!active.length || active.some(l => !l.gd_level_id)) return;
+  const order = active.map(l => l.gd_level_id!);
+  const admin = getSupabaseAdmin();
+  const { data, error } = await admin.from('gd_activity').select('id,payload')
+    .eq('list_id','syrian').eq('kind','rank_snapshot').order('created_at',{ascending:false}).limit(1).maybeSingle();
+  if (error) throw error;
+  if (data?.payload?.order?.join() === order.join()) return;
+  const names = Object.fromEntries(active.map(l => [l.gd_level_id,l.name]));
+  const result = await admin.from('gd_activity').insert({ list_id:'syrian', kind:'rank_snapshot',
+    dedupe_key: 'rank_snapshot:' + (data?.id || 'initial'), payload:{ order, names } });
+  if (result.error && result.error.code !== '23505') throw result.error;
 }

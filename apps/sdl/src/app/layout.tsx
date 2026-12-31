@@ -62,6 +62,12 @@ export const viewport: Viewport = {
   themeColor: "#b9a779",
 };
 
+import "@fontsource/marcellus/latin-400.css";
+import "@fontsource/readex-pro/arabic-400.css";
+import "@fontsource/readex-pro/arabic-500.css";
+import "@fontsource/readex-pro/arabic-700.css";
+import "@/styles/interface.css";
+
 export default function RootLayout({
   children,
 }: {

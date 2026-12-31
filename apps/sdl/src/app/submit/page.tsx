@@ -5,12 +5,12 @@ import SubmitClient from './submit-client';
 
 export const metadata: Metadata = {
   title: 'Submit Record - Syrian Demon List',
-  description: 'Submit your completed records and progress to the Syrian Demon List.',
+  description: 'Submit your records to the Syrian Demon List.',
   openGraph: {
     siteName: 'Syrian Demon List',
     type: 'website',
     title: 'Submit Record - Syrian Demon List',
-    description: 'Submit your completed records and progress to the Syrian Demon List.',
+    description: 'Submit your records to the Syrian Demon List.',
     url: 'https://syrian-demon-list.vercel.app/submit',
     images: [{ url: '/list_icon.png', width: 192, height: 192, alt: 'Syrian Demon List' }],
   },

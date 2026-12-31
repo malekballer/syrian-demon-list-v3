@@ -1,0 +1,3050 @@
+{
+ "list": [
+  "القائمة",
+  "Liste"
+ ],
+ "leaderboard": [
+  "لوحة الصدارة",
+  "Classement"
+ ],
+ "roulette": [
+  "الروليت",
+  "Roulette"
+ ],
+ "submission rules": [
+  "قواعد الإرسال",
+  "Règles d’envoi"
+ ],
+ "review queue": [
+  "طلبات المراجعة",
+  "File de vérification"
+ ],
+ "submit record": [
+  "إرسال إنجاز",
+  "Soumettre un record"
+ ],
+ "settings": [
+  "الإعدادات",
+  "Paramètres"
+ ],
+ "account settings": [
+  "إعدادات الحساب",
+  "Paramètres du compte"
+ ],
+ "account": [
+  "الحساب",
+  "Compte"
+ ],
+ "login": [
+  "تسجيل الدخول",
+  "Connexion"
+ ],
+ "login with discord": [
+  "الدخول عبر ديسكورد",
+  "Connexion via Discord"
+ ],
+ "log out": [
+  "تسجيل الخروج",
+  "Déconnexion"
+ ],
+ "search levels or creators...": [
+  "ابحث عن مرحلة أو مصمم…",
+  "Rechercher un niveau ou un créateur…"
+ ],
+ "search players or discord tag...": [
+  "ابحث عن لاعب أو معرّف ديسكورد…",
+  "Chercher un joueur ou un pseudo Discord…"
+ ],
+ "sort by:": [
+  "ترتيب حسب",
+  "Trier par"
+ ],
+ "order:": [
+  "الاتجاه",
+  "Ordre"
+ ],
+ "list rank": [
+  "ترتيب القائمة",
+  "Rang SDL"
+ ],
+ "aredl rank": [
+  "ترتيب AREDL",
+  "Rang AREDL"
+ ],
+ "▲ ascending": [
+  "▲ تصاعدي",
+  "▲ Croissant"
+ ],
+ "▼ descending": [
+  "▼ تنازلي",
+  "▼ Décroissant"
+ ],
+ "points / score": [
+  "النقاط",
+  "Points"
+ ],
+ "completions count": [
+  "عدد الإنجازات",
+  "Niveaux terminés"
+ ],
+ "governorate filter": [
+  "تصفية حسب المحافظة",
+  "Filtrer par gouvernorat"
+ ],
+ "versions": [
+  "الإصدارات",
+  "Versions"
+ ],
+ "length": [
+  "الطول",
+  "Durée"
+ ],
+ "gamemodes": [
+  "أنماط اللعب",
+  "Modes de jeu"
+ ],
+ "gameplay & style": [
+  "اللعب والأسلوب",
+  "Jeu et style"
+ ],
+ "reset filters": [
+  "إعادة ضبط المرشحات",
+  "Réinitialiser"
+ ],
+ "players": [
+  "اللاعبون",
+  "Joueurs"
+ ],
+ "player": [
+  "لاعب",
+  "Joueur"
+ ],
+ "level": [
+  "مرحلة",
+  "Niveau"
+ ],
+ "levels": [
+  "مراحل",
+  "Niveaux"
+ ],
+ "governorates": [
+  "المحافظات",
+  "Gouvernorats"
+ ],
+ "governorate": [
+  "المحافظة",
+  "Gouvernorat"
+ ],
+ "view players": [
+  "عرض اللاعبين",
+  "Voir les joueurs"
+ ],
+ "no players yet": [
+  "لا يوجد لاعبون بعد",
+  "Aucun joueur"
+ ],
+ "records": [
+  "الإنجازات",
+  "Records"
+ ],
+ "record": [
+  "إنجاز",
+  "Record"
+ ],
+ "points": [
+  "النقاط",
+  "Points"
+ ],
+ "pts": [
+  "نقطة",
+  "pts"
+ ],
+ "rank": [
+  "الترتيب",
+  "Rang"
+ ],
+ "ranking": [
+  "الترتيب",
+  "Classement"
+ ],
+ "rankings": [
+  "الترتيب",
+  "Classements"
+ ],
+ "hardest": [
+  "الأصعب",
+  "Plus difficile"
+ ],
+ "completed": [
+  "مكتملة",
+  "Terminés"
+ ],
+ "verified": [
+  "تم التحقق",
+  "Validés"
+ ],
+ "verifier": [
+  "المحقق",
+  "Vérificateur"
+ ],
+ "creator": [
+  "المصمم",
+  "Créateur"
+ ],
+ "creators": [
+  "المصممون",
+  "Créateurs"
+ ],
+ "publisher": [
+  "الناشر",
+  "Éditeur"
+ ],
+ "level id": [
+  "معرّف المرحلة",
+  "ID du niveau"
+ ],
+ "password": [
+  "كلمة المرور",
+  "Mot de passe"
+ ],
+ "history": [
+  "السجل",
+  "Historique"
+ ],
+ "position history": [
+  "سجل الترتيب",
+  "Historique du classement"
+ ],
+ "time machine": [
+  "آلة الزمن",
+  "Machine temporelle"
+ ],
+ "back to live": [
+  "العودة للحاضر",
+  "Retour au présent"
+ ],
+ "group similar": [
+  "دمج المتشابه",
+  "Regrouper"
+ ],
+ "this level only": [
+  "هذه المرحلة فقط",
+  "Ce niveau uniquement"
+ ],
+ "event": [
+  "الحدث",
+  "Événement"
+ ],
+ "date": [
+  "التاريخ",
+  "Date"
+ ],
+ "changelog": [
+  "سجل التغييرات",
+  "Journal des modifications"
+ ],
+ "list editors": [
+  "محررو القائمة",
+  "Équipe de la liste"
+ ],
+ "profile": [
+  "الملف الشخصي",
+  "Profil"
+ ],
+ "rankings & records": [
+  "الترتيب والإنجازات",
+  "Classements et records"
+ ],
+ "players & records": [
+  "اللاعبون والإنجازات",
+  "Joueurs et records"
+ ],
+ "unranked": [
+  "غير مصنف",
+  "Non classé"
+ ],
+ "unranked players": [
+  "لاعبون غير مصنفين",
+  "Joueurs non classés"
+ ],
+ "ranked players": [
+  "لاعبون مصنفون",
+  "Joueurs classés"
+ ],
+ "distinct levels": [
+  "المراحل المختلفة",
+  "Niveaux distincts"
+ ],
+ "shared levels": [
+  "المراحل المشتركة",
+  "Niveaux en commun"
+ ],
+ "top player": [
+  "أفضل لاعب",
+  "Meilleur joueur"
+ ],
+ "top players": [
+  "أفضل اللاعبين",
+  "Meilleurs joueurs"
+ ],
+ "points per ranked player": [
+  "النقاط لكل لاعب مصنف",
+  "Points par joueur classé"
+ ],
+ "no completed levels yet.": [
+  "لا توجد مراحل مكتملة بعد.",
+  "Aucun niveau terminé."
+ ],
+ "no bio provided.": [
+  "لا توجد نبذة.",
+  "Aucune biographie."
+ ],
+ "no records submitted yet.": [
+  "لا توجد إنجازات بعد.",
+  "Aucun record soumis."
+ ],
+ "no matching position changes.": [
+  "لا تغييرات مطابقة.",
+  "Aucun changement correspondant."
+ ],
+ "no levels found.": [
+  "لم يتم العثور على مراحل.",
+  "Aucun niveau trouvé."
+ ],
+ "tags": [
+  "الوسوم",
+  "Étiquettes"
+ ],
+ "devices": [
+  "الأجهزة",
+  "Appareils"
+ ],
+ "device": [
+  "الجهاز",
+  "Appareil"
+ ],
+ "mobile": [
+  "هاتف",
+  "Mobile"
+ ],
+ "pc": [
+  "حاسوب",
+  "PC"
+ ],
+ "syria": [
+  "سوريا",
+  "Syrie"
+ ],
+ "damascus": [
+  "دمشق",
+  "Damas"
+ ],
+ "rif dimashq": [
+  "ريف دمشق",
+  "Rif Dimachq"
+ ],
+ "aleppo": [
+  "حلب",
+  "Alep"
+ ],
+ "quneitra": [
+  "القنيطرة",
+  "Qouneitra"
+ ],
+ "homs": [
+  "حمص",
+  "Homs"
+ ],
+ "hama": [
+  "حماة",
+  "Hama"
+ ],
+ "as-suwayda": [
+  "السويداء",
+  "Soueïda"
+ ],
+ "idlib": [
+  "إدلب",
+  "Idleb"
+ ],
+ "daraa": [
+  "درعا",
+  "Deraa"
+ ],
+ "al-hasakah": [
+  "الحسكة",
+  "Hassaké"
+ ],
+ "deir ez-zor": [
+  "دير الزور",
+  "Deir ez-Zor"
+ ],
+ "raqqa": [
+  "الرقة",
+  "Raqqa"
+ ],
+ "latakia": [
+  "اللاذقية",
+  "Lattaquié"
+ ],
+ "tartus": [
+  "طرطوس",
+  "Tartous"
+ ],
+ "save": [
+  "حفظ",
+  "Enregistrer"
+ ],
+ "save changes": [
+  "حفظ التغييرات",
+  "Enregistrer"
+ ],
+ "cancel": [
+  "إلغاء",
+  "Annuler"
+ ],
+ "close": [
+  "إغلاق",
+  "Fermer"
+ ],
+ "edit": [
+  "تعديل",
+  "Modifier"
+ ],
+ "delete": [
+  "حذف",
+  "Supprimer"
+ ],
+ "restore": [
+  "استعادة",
+  "Restaurer"
+ ],
+ "next": [
+  "التالي",
+  "Suivant"
+ ],
+ "previous": [
+  "السابق",
+  "Précédent"
+ ],
+ "bio": [
+  "نبذة",
+  "Biographie"
+ ],
+ "username": [
+  "اسم المستخدم",
+  "Nom d’utilisateur"
+ ],
+ "profile banner": [
+  "غلاف الملف الشخصي",
+  "Bannière du profil"
+ ],
+ "hide profile banner": [
+  "إخفاء غلاف الملف الشخصي",
+  "Masquer la bannière"
+ ],
+ "disable background mosaic pattern": [
+  "تعطيل زخرفة الخلفية",
+  "Désactiver la mosaïque"
+ ],
+ "display settings": [
+  "إعدادات العرض",
+  "Affichage"
+ ],
+ "changes save automatically": [
+  "تُحفظ التغييرات تلقائيًا",
+  "Enregistrement automatique"
+ ],
+ "site appearance": [
+  "مظهر الموقع",
+  "Apparence"
+ ],
+ "select governorate": [
+  "اختر محافظة",
+  "Choisir un gouvernorat"
+ ],
+ "social media": [
+  "التواصل الاجتماعي",
+  "Réseaux sociaux"
+ ],
+ "leaderboard display name": [
+  "الاسم في لوحة الصدارة",
+  "Nom affiché"
+ ],
+ "location": [
+  "الموقع",
+  "Lieu"
+ ],
+ "connected discord": [
+  "حساب ديسكورد المرتبط",
+  "Compte Discord associé"
+ ],
+ "demon roulette": [
+  "روليت المراحل",
+  "Roulette des démons"
+ ],
+ "start roulette": [
+  "ابدأ الروليت",
+  "Lancer la roulette"
+ ],
+ "number of demons": [
+  "عدد المراحل",
+  "Nombre de démons"
+ ],
+ "manual load / save": [
+  "تحميل أو حفظ يدوي",
+  "Chargement et sauvegarde"
+ ],
+ "import": [
+  "استيراد",
+  "Importer"
+ ],
+ "export": [
+  "تصدير",
+  "Exporter"
+ ],
+ "give up": [
+  "استسلام",
+  "Abandonner"
+ ],
+ "remaining levels": [
+  "المراحل المتبقية",
+  "Niveaux restants"
+ ],
+ "current run": [
+  "الجولة الحالية",
+  "Partie en cours"
+ ],
+ "random demon": [
+  "مرحلة عشوائية",
+  "Démon aléatoire"
+ ],
+ "view demon list": [
+  "عرض القائمة",
+  "Voir la liste"
+ ],
+ "national leaderboard": [
+  "الترتيب الوطني",
+  "Classement national"
+ ],
+ "demon spotlight": [
+  "مرحلة مميزة",
+  "Niveau à la une"
+ ],
+ "player spotlight": [
+  "لاعب مميز",
+  "Joueur à la une"
+ ],
+ "view level details": [
+  "تفاصيل المرحلة",
+  "Détails du niveau"
+ ],
+ "view player profile": [
+  "ملف اللاعب",
+  "Profil du joueur"
+ ],
+ "platform statistics": [
+  "إحصائيات المنصة",
+  "Statistiques"
+ ],
+ "demons": [
+  "المراحل",
+  "Démons"
+ ],
+ "syrian demons": [
+  "الشياطين السورية",
+  "démons syriens"
+ ],
+ "other websites / partners": [
+  "مواقع أخرى وشركاء",
+  "Sites partenaires"
+ ],
+ "terms of service": [
+  "شروط الاستخدام",
+  "Conditions d’utilisation"
+ ],
+ "privacy policy": [
+  "سياسة الخصوصية",
+  "Confidentialité"
+ ],
+ "discord server": [
+  "خادم ديسكورد",
+  "Serveur Discord"
+ ],
+ "join discord server": [
+  "انضم إلى ديسكورد",
+  "Rejoindre Discord"
+ ],
+ "submission guidelines": [
+  "إرشادات الإرسال",
+  "Consignes d’envoi"
+ ],
+ "record submission": [
+  "إرسال إنجاز",
+  "Soumettre un record"
+ ],
+ "additional notes": [
+  "ملاحظات إضافية",
+  "Notes supplémentaires"
+ ],
+ "raw footage": [
+  "التسجيل الأصلي",
+  "Vidéo brute"
+ ],
+ "completion link": [
+  "رابط الإنجاز",
+  "Lien de la vidéo"
+ ],
+ "previous submissions": [
+  "الطلبات السابقة",
+  "Envois précédents"
+ ],
+ "submission history": [
+  "سجل الطلبات",
+  "Historique des envois"
+ ],
+ "update submission": [
+  "تحديث الطلب",
+  "Modifier l’envoi"
+ ],
+ "submitted": [
+  "تم الإرسال",
+  "Envoyé"
+ ],
+ "status": [
+  "الحالة",
+  "Statut"
+ ],
+ "notes": [
+  "ملاحظات",
+  "Notes"
+ ],
+ "accept": [
+  "قبول",
+  "Accepter"
+ ],
+ "deny": [
+  "رفض",
+  "Refuser"
+ ],
+ "all": [
+  "الكل",
+  "Tous"
+ ],
+ "reviewer": [
+  "المراجع",
+  "Évaluateur"
+ ],
+ "staff dashboard": [
+  "لوحة الإدارة",
+  "Administration"
+ ],
+ "submissions review": [
+  "مراجعة الطلبات",
+  "Examen des envois"
+ ],
+ "add record": [
+  "إضافة إنجاز",
+  "Ajouter un record"
+ ],
+ "remove record": [
+  "حذف إنجاز",
+  "Supprimer un record"
+ ],
+ "select player": [
+  "اختر لاعبًا",
+  "Choisir un joueur"
+ ],
+ "select level": [
+  "اختر مرحلة",
+  "Choisir un niveau"
+ ],
+ "player merges": [
+  "دمج اللاعبين",
+  "Fusion de joueurs"
+ ],
+ "search records": [
+  "البحث في الإنجازات",
+  "Rechercher des records"
+ ],
+ "save decision": [
+  "حفظ القرار",
+  "Enregistrer la décision"
+ ],
+ "create submission": [
+  "إنشاء طلب",
+  "Créer un envoi"
+ ],
+ "claim next": [
+  "استلام التالي",
+  "Prendre le suivant"
+ ],
+ "access restricted": [
+  "الوصول مقيّد",
+  "Accès restreint"
+ ],
+ "search historical list…": [
+  "بحث في القائمة السابقة…",
+  "Chercher dans l’historique…"
+ ],
+ "review every requirement before submitting. fair, transparent, and verifiable completions keep the list meaningful for everyone.": [
+  "راجع كل الشروط قبل الإرسال. الإنجازات النزيهة والقابلة للتحقق تحفظ مصداقية القائمة للجميع.",
+  "Vérifiez chaque condition avant l’envoi. Des réussites honnêtes et vérifiables garantissent la fiabilité de la liste."
+ ],
+ "check the full list of allowed and disallowed mods ↗": [
+  "قائمة التعديلات المسموحة والممنوعة ↗",
+  "Liste des mods autorisés et interdits ↗"
+ ],
+ "ready to submit your completion?": [
+  "هل أنت مستعد لإرسال إنجازك؟",
+  "Prêt à envoyer votre record ?"
+ ],
+ "loading...": [
+  "جارٍ التحميل…",
+  "Chargement…"
+ ],
+ "save profile": [
+  "حفظ الملف الشخصي",
+  "Enregistrer le profil"
+ ],
+ "level not on list?": [
+  "المرحلة غير مدرجة؟",
+  "Niveau absent de la liste ?"
+ ],
+ "select a level...": [
+  "اختر مرحلة…",
+  "Choisir un niveau…"
+ ],
+ "mod menu": [
+  "قائمة التعديلات",
+  "Menu de mods"
+ ],
+ "record submitted!": [
+  "تم إرسال الإنجاز!",
+  "Record envoyé !"
+ ],
+ "you must be logged in with discord to submit a record.": [
+  "سجّل الدخول بديسكورد لإرسال إنجاز.",
+  "Connectez-vous avec Discord pour soumettre un record."
+ ],
+ "no completions yet": [
+  "لا إنجازات بعد",
+  "Aucune réussite"
+ ],
+ "this user has not submitted any verified records yet.": [
+  "لم يرسل هذا اللاعب أي إنجاز موثّق بعد.",
+  "Ce joueur n’a pas encore de record validé."
+ ],
+ "no registered players found matching current filters.": [
+  "لا يوجد لاعبون يطابقون المرشحات.",
+  "Aucun joueur ne correspond aux filtres."
+ ],
+ "placed": [
+  "أُدرجت",
+  "Ajout"
+ ],
+ "moved": [
+  "نُقلت",
+  "Déplacement"
+ ],
+ "removed": [
+  "حُذفت",
+  "Retrait"
+ ],
+ "re-entered": [
+  "عادت للقائمة",
+  "Retour"
+ ],
+ "current ranking": [
+  "الترتيب الحالي",
+  "Classement actuel"
+ ],
+ "unknown": [
+  "غير معروف",
+  "Inconnu"
+ ],
+ "other": [
+  "أخرى",
+  "Autre"
+ ],
+ "no matching levels": [
+  "لا مراحل مطابقة",
+  "Aucun niveau correspondant"
+ ],
+ "start": [
+  "ابدأ",
+  "Commencer"
+ ],
+ "run": [
+  "جولة",
+  "Partie"
+ ],
+ "clear": [
+  "مسح",
+  "Effacer"
+ ],
+ "no editors found": [
+  "لا يوجد محررون",
+  "Aucun éditeur"
+ ],
+ "syrian demon list. all rights reserved.": [
+  "قائمة الشياطين السورية. جميع الحقوق محفوظة.",
+  "Syrian Demon List. Tous droits réservés."
+ ],
+ "this site is in no way affiliated with robtop games ab.": [
+  "هذا الموقع غير تابع لشركة RobTop Games AB.",
+  "Ce site n’est pas affilié à RobTop Games AB."
+ ],
+ "ascending": [
+  "تصاعدي",
+  "Croissant"
+ ],
+ "descending": [
+  "تنازلي",
+  "Décroissant"
+ ],
+ "random extreme demons, one percent at a time. reach 100% to conquer the list.": [
+  "مراحل صعبة عشوائية. تقدّم نقطة مئوية في كل مرة حتى تصل إلى ١٠٠٪.",
+  "Des démons extrêmes au hasard. Avancez de 1 % à la fois pour atteindre 100 %."
+ ],
+ "eligibility & alt accounts": [
+  "الأهلية والحسابات البديلة",
+  "Admissibilité et comptes secondaires"
+ ],
+ "you must be syrian or of syrian descent, and the governorate shown on your profile must match your real residence.": [
+  "يجب أن تكون سوريًا أو من أصل سوري وأن تطابق المحافظة في ملفك مكان إقامتك الفعلي.",
+  "Vous devez être syrien ou d’origine syrienne. Votre gouvernorat doit correspondre à votre résidence réelle."
+ ],
+ "no alternate accounts, impersonation, or ban evasion; alt accounts will be deleted and offenders warned or banned.": [
+  "تُمنع الحسابات البديلة وانتحال الشخصية وتجاوز الحظر. تُحذف الحسابات البديلة ويُنذر المخالفون أو يُحظرون.",
+  "Comptes secondaires, usurpation et contournement de bannissement interdits. Les comptes secondaires seront supprimés et les contrevenants avertis ou bannis."
+ ],
+ "records already accepted on pointercrate or aredl (except physics bypass) waive clicks, cheat indicators, endscreen stats, and raw footage; mention your pointercrate/aredl profile in additional notes.": [
+  "تُعفى الإنجازات المقبولة في Pointercrate أو AREDL باستثناء Physics Bypass من متطلبات النقرات ومؤشرات الغش وإحصاءات النهاية والتسجيل الأصلي. اذكر ملفك هناك في الملاحظات الإضافية.",
+  "Les records acceptés sur Pointercrate ou AREDL (hors Physics Bypass) sont dispensés des clics, indicateurs de triche, statistiques finales et vidéo brute. Indiquez votre profil dans les notes."
+ ],
+ "top 20 raw footage & endscreen": [
+  "التسجيل الأصلي وشاشة النهاية لأصعب ٢٠ مرحلة",
+  "Vidéo brute et écran final du top 20"
+ ],
+ "top 20 completions require unedited, downloadable raw footage (e.g. google drive) at 30+ fps with isolated microphone audio tracks; never upload raw footage to youtube.": [
+  "لأصعب ٢٠ مرحلة يجب تقديم تسجيل أصلي قابل للتنزيل دون تعديل بمعدل ٣٠ إطارًا في الثانية على الأقل مع مسار منفصل للميكروفون عبر خدمة مثل Google Drive. لا ترفعه على يوتيوب.",
+  "Pour le top 20, fournissez une vidéo brute téléchargeable sans montage à 30 images/s minimum avec piste micro séparée, sur Google Drive par exemple. Ne la publiez jamais sur YouTube."
+ ],
+ "raw footage stays confidential to staff and can be deleted after review.": [
+  "يبقى التسجيل الأصلي سرّيًا لدى الفريق ويمكن حذفه بعد المراجعة.",
+  "La vidéo brute reste confidentielle et peut être supprimée après examen."
+ ],
+ "endscreen stats (attempts, orbs, etc.) and all mod-menu cheat indicators must be clearly visible on completion; rebeats should use \"uncomplete\" or be noted.": [
+  "يجب إظهار إحصاءات النهاية وكل مؤشرات الغش بوضوح عند الإنهاء. عند إعادة الإنجاز استخدم Uncomplete أو اذكر ذلك.",
+  "Affichez clairement les statistiques finales et tous les indicateurs de triche. Pour une nouvelle réussite, utilisez Uncomplete ou signalez-la."
+ ],
+ "clicks, video & platforms": [
+  "النقرات والفيديو والمنصات",
+  "Clics, vidéo et plateformes"
+ ],
+ "real microphone clicks/taps must be clearly audible throughout the entire run; no clickbots like click sounds/zcb live and no fake or edited clicks.": [
+  "يجب سماع النقرات بوضوح طوال المحاولة. تُمنع النقرات المزيفة والمعدلة وبرامج مثل Click Sounds وZCB Live.",
+  "Les clics doivent être audibles pendant tout l’essai. Les clics artificiels ou modifiés et les outils comme Click Sounds et ZCB Live sont interdits."
+ ],
+ "accepted platforms: youtube, medal, twitch, vimeo, bilibili, or outplayed. public completion videos may be unlisted, never deleted after acceptance.": [
+  "المنصات المقبولة هي YouTube وMedal وTwitch وVimeo وBiliBili وOutplayed. يمكن جعل الفيديو غير مدرج ولا يجوز حذفه بعد القبول.",
+  "YouTube, Medal, Twitch, Vimeo, BiliBili et Outplayed sont acceptés. Les vidéos peuvent être non répertoriées, mais jamais supprimées après acceptation."
+ ],
+ "digital recordings must be horizontal (external camera liveplays are exempt and required for primarily invisible levels).": [
+  "يجب أن تكون التسجيلات الرقمية أفقية. تُستثنى تسجيلات الكاميرا الخارجية وهي إلزامية للمراحل غير المرئية في معظمها.",
+  "Les captures numériques doivent être horizontales. Les prises de vue externes sont exemptées et obligatoires pour les niveaux essentiellement invisibles."
+ ],
+ "show a full previous attempt and death animation unless beaten on attempt 1.": [
+  "أظهر المحاولة السابقة كاملة مع حركة الموت إلا عند الإنهاء من المحاولة الأولى.",
+  "Montrez l’essai précédent complet avec l’animation de mort, sauf en cas de réussite au premier essai."
+ ],
+ "mods, versions & fair play": [
+  "التعديلات والإصدارات واللعب النزيه",
+  "Mods, versions et jeu loyal"
+ ],
+ "no disallowed mods, macros, noclip, speedhacks, or physics bypass.": [
+  "تُمنع التعديلات المحظورة والماكرو وNoclip وتغيير السرعة وPhysics Bypass.",
+  "Les mods interdits, macros, noclip, modifications de vitesse et Physics Bypass sont proscrits."
+ ],
+ "pre-2.2 / 2.1 gdps runs must show an fps counter at 360 fps or lower.": [
+  "قبل الإصدار 2.2 أو على GDPS 2.1 يجب إظهار عداد الإطارات بحد أقصى ٣٦٠ إطارًا في الثانية.",
+  "Avant la version 2.2 ou sur GDPS 2.1, affichez un compteur à 360 images/s maximum."
+ ],
+ "no skips that make any section significantly easier, and no exploiting loopholes in the rules; loopholes are treated the same as rule breaks.": [
+  "يُمنع تجاوز أجزاء لتسهيلها بشكل ملحوظ ويُعامل استغلال الثغرات في القواعد كمخالفة.",
+  "Tout raccourci facilitant nettement une section est interdit. Exploiter une faille du règlement constitue une infraction."
+ ],
+ "custom copies, ldm & 2-player": [
+  "النسخ المخصصة وLDM واللعب الثنائي",
+  "Copies personnalisées, LDM et mode deux joueurs"
+ ],
+ "completions must be on the listed gd level id or a staff-approved published ldm/bugfix copy; no local copies, gameplay nerfs, or recolors.": [
+  "استخدم معرّف المرحلة المدرج أو نسخة منشورة لتقليل التفاصيل أو إصلاح الأخطاء وافق عليها الفريق. تُمنع النسخ المحلية والتسهيلات وتغيير الألوان.",
+  "Utilisez l’ID indiqué ou une copie publiée LDM ou corrigée approuvée par l’équipe. Copies locales, simplifications et recolorations interdites."
+ ],
+ "solo 2p completions require a handcam showing both hands.": [
+  "يتطلب إكمال مرحلة ثنائية بمفردك تصوير كلتا اليدين.",
+  "Pour réussir seul un niveau à deux joueurs, filmez vos deux mains."
+ ],
+ "globed 2p / parsec completions are allowed on approved 2p/deathlink copies and must include or link both povs.": [
+  "يُسمح باستخدام Globed 2P أو Parsec على نسخ 2P أو Deathlink المعتمدة مع إرفاق تسجيل كلا اللاعبين أو روابطهما.",
+  "Globed 2P et Parsec sont autorisés sur les copies 2P ou Deathlink approuvées. Incluez les deux points de vue ou leurs liens."
+ ],
+ "changes apply to this browser": [
+  "تنطبق هذه الإعدادات على هذا المتصفح",
+  "Ces réglages s’appliquent à ce navigateur"
+ ],
+ "keep standard appearance": [
+  "الإبقاء على المظهر الكلاسيكي",
+  "Conserver le thème classique"
+ ],
+ "turn off liquid glass": [
+  "تعطيل الزجاج السائل",
+  "Désactiver Liquid Glass"
+ ],
+ "try liquid glass": [
+  "تجربة الزجاج السائل",
+  "Essayer Liquid Glass"
+ ],
+ "experimental refraction and animations that may cause rendering bugs or slowdowns.": [
+  "انكسارات وحركات تجريبية قد تسبب أخطاء في العرض أو بطئًا.",
+  "Effets de réfraction et animations expérimentales pouvant causer des erreurs ou des ralentissements."
+ ],
+ "manage your profile, display preferences, and linked account.": [
+  "إدارة الملف الشخصي وتفضيلات العرض والحساب المرتبط.",
+  "Gérez votre profil, votre affichage et votre compte associé."
+ ],
+ "public identity and social links": [
+  "الهوية العامة والروابط الاجتماعية",
+  "Identité publique et liens sociaux"
+ ],
+ "not specified": [
+  "غير محدد",
+  "Non précisé"
+ ],
+ "hardest completion (default)": [
+  "أصعب إنجاز (افتراضي)",
+  "Niveau le plus difficile (par défaut)"
+ ],
+ "links shown on your public profile": [
+  "الروابط الظاهرة في ملفك العام",
+  "Liens visibles sur votre profil"
+ ],
+ "choose a platform": [
+  "اختر منصة",
+  "Choisir une plateforme"
+ ],
+ "transfer old sdl records": [
+  "نقل إنجازات SDL القديمة",
+  "Transférer les anciens records SDL"
+ ],
+ "your current account keeps its discord link": [
+  "سيظل حسابك الحالي مرتبطًا بديسكورد",
+  "Votre compte actuel reste lié à Discord"
+ ],
+ "old leaderboard username": [
+  "اسم المستخدم القديم",
+  "Ancien pseudo du classement"
+ ],
+ "request staff review to transfer records from": [
+  "طلب مراجعة لنقل الإنجازات من",
+  "Demander le transfert des records de"
+ ],
+ "to": [
+  "إلى",
+  "vers"
+ ],
+ "there are currently": [
+  "يوجد حاليًا",
+  "Il y a actuellement"
+ ],
+ "submissions in the queue.": [
+  "طلبات بانتظار المراجعة.",
+  "envois en attente."
+ ],
+ "gd level id": [
+  "معرّف مرحلة GD",
+  "ID du niveau GD"
+ ],
+ "not on sdl yet? enter the level's exact name and optional gd id so staff can add it when approving.": [
+  "المرحلة غير مدرجة؟ أدخل اسمها الدقيق ومعرّفها الاختياري ليضيفها الفريق عند القبول.",
+  "Niveau absent de SDL ? Indiquez son nom exact et son ID facultatif pour que l’équipe puisse l’ajouter à l’approbation."
+ ],
+ "by submitting, you confirm that this attempt complies with all syrian demon list rules. discord shows accepted and denied public records, including the completion link and reviewer feedback.": [
+  "بالإرسال تؤكد التزامك بكل قواعد القائمة. تُنشر الإنجازات العامة المقبولة والمرفوضة على ديسكورد مع رابط الفيديو وملاحظات المراجع.",
+  "En envoyant ce record, vous confirmez respecter toutes les règles de SDL. Les records publics acceptés et refusés sont publiés sur Discord avec la vidéo et les commentaires de l’équipe."
+ ],
+ "last updated on:": [
+  "آخر تحديث",
+  "Dernière mise à jour"
+ ],
+ "no submissions match these filters.": [
+  "لا طلبات مطابقة.",
+  "Aucun envoi correspondant."
+ ],
+ "before submitting a record, make sure your attempt follows these requirements.": [
+  "تأكد من استيفاء الشروط التالية قبل إرسال إنجازك.",
+  "Avant l’envoi, vérifiez que votre essai respecte ces conditions."
+ ],
+ "click sounds must be clearly audible throughout the run.": [
+  "يجب سماع النقرات بوضوح طوال المحاولة.",
+  "Les clics doivent être audibles pendant tout l’essai."
+ ],
+ "top 20 players must provide raw footage.": [
+  "يجب توفير التسجيل الأصلي لأصعب ٢٠ مرحلة.",
+  "Vidéo brute obligatoire pour le top 20."
+ ],
+ "disallowed modifications and macro usage are not accepted.": [
+  "يُمنع استخدام التعديلات المحظورة والماكرو.",
+  "Les mods interdits et les macros ne sont pas acceptés."
+ ],
+ "the endscreen must show the final attempt statistics.": [
+  "يجب عرض إحصاءات المحاولة الأخيرة على شاشة النهاية.",
+  "L’écran final doit afficher les statistiques du dernier essai."
+ ],
+ "submit one attempt per video and include raw footage when available.": [
+  "أرسل محاولة واحدة لكل فيديو وأرفق التسجيل الأصلي إن توفر.",
+  "Envoyez un essai par vidéo et joignez la vidéo brute si disponible."
+ ],
+ "drawn": [
+  "المراحل المسحوبة",
+  "Tirages"
+ ],
+ "highest": [
+  "الأعلى",
+  "Meilleur résultat"
+ ],
+ "gave up on": [
+  "استسلمت عند",
+  "Abandon sur"
+ ],
+ "no list ranking changes recorded yet.": [
+  "لا تغييرات مسجلة في الترتيب بعد.",
+  "Aucun changement de classement enregistré."
+ ],
+ "continuously updated and verified by our dedicated list editors.": [
+  "يحدّث محررو القائمة المحتوى ويتحققون منه باستمرار.",
+  "Liste actualisée et vérifiée en continu par nos éditeurs."
+ ],
+ "the official syrian demon list, ranking the hardest geometry dash levels completed by syrian players.": [
+  "القائمة السورية الرسمية لأصعب مراحل جيومتري داش التي أكملها اللاعبون السوريون.",
+  "Le classement officiel des niveaux Geometry Dash les plus difficiles terminés par des joueurs syriens."
+ ],
+ "the demonlist": [
+  "قائمة المراحل",
+  "Liste des démons"
+ ],
+ "latest change on or before the date. level details show current records.": [
+  "آخر تغيير حتى التاريخ المحدد. تعرض تفاصيل المرحلة الإنجازات الحالية.",
+  "Dernière modification au plus tard à cette date. Les détails affichent les records actuels."
+ ],
+ "try another search or adjust your filters.": [
+  "جرّب بحثًا آخر أو عدّل المرشحات.",
+  "Modifiez votre recherche ou vos filtres."
+ ],
+ "mobile player": [
+  "لاعب هاتف",
+  "Joueur mobile"
+ ],
+ "date and time (utc)": [
+  "التاريخ والوقت (UTC)",
+  "Date et heure (UTC)"
+ ],
+ "rank (0 for removal)": [
+  "الترتيب (٠ للإزالة)",
+  "Rang (0 pour retirer)"
+ ],
+ "updates history and time machine. live ranks stay unchanged.": [
+  "يحدّث السجل وآلة الزمن دون تغيير الترتيب الحالي.",
+  "Modifie l’historique et la machine temporelle sans changer le classement actuel."
+ ],
+ "receive": [
+  "استلام",
+  "Recevoir"
+ ],
+ "pending": [
+  "قيد المراجعة",
+  "En attente"
+ ],
+ "approved": [
+  "مقبول",
+  "Accepté"
+ ],
+ "rejected": [
+  "مرفوض",
+  "Refusé"
+ ],
+ "saving...": [
+  "جارٍ الحفظ…",
+  "Enregistrement…"
+ ],
+ "ban": [
+  "حظر",
+  "Bannir"
+ ],
+ "unban": [
+  "رفع الحظر",
+  "Débannir"
+ ],
+ "add note": [
+  "إضافة ملاحظة",
+  "Ajouter une note"
+ ],
+ "preview records": [
+  "معاينة الإنجازات",
+  "Aperçu des records"
+ ],
+ "swap accounts": [
+  "تبديل الحسابين",
+  "Inverser les comptes"
+ ],
+ "staff audit log": [
+  "سجل إجراءات الفريق",
+  "Journal de l’équipe"
+ ],
+ "ban settings": [
+  "إعدادات الحظر",
+  "Réglages de bannissement"
+ ],
+ "remove level": [
+  "حذف المرحلة",
+  "Retirer le niveau"
+ ],
+ "move rank": [
+  "تغيير الترتيب",
+  "Déplacer"
+ ],
+ "send for review": [
+  "إرسال للمراجعة",
+  "Envoyer pour examen"
+ ],
+ "edit approved record": [
+  "تعديل إنجاز مقبول",
+  "Modifier un record validé"
+ ],
+ "edit player profile": [
+  "تعديل ملف اللاعب",
+  "Modifier le profil"
+ ],
+ "save record": [
+  "حفظ الإنجاز",
+  "Enregistrer le record"
+ ],
+ "save metadata": [
+  "حفظ البيانات",
+  "Enregistrer les données"
+ ],
+ "save staff note": [
+  "حفظ ملاحظة الفريق",
+  "Enregistrer la note interne"
+ ],
+ "no pending requests.": [
+  "لا توجد طلبات معلقة.",
+  "Aucune demande en attente."
+ ],
+ "acceptance & age eligibility": [
+  "القبول والسن المؤهلة",
+  "Acceptation et âge requis"
+ ],
+ "by using the syrian demon list, you agree to these terms and confirm that you are at least 13 years old or meet discord's minimum age in your country.": [
+  "باستخدام القائمة السورية للمراحل الشيطانية، فإنك توافق على هذه الشروط وتؤكد أن عمرك ١٣ عامًا على الأقل أو أنك تستوفي الحد الأدنى للعمر الذي يفرضه ديسكورد في بلدك.",
+  "En utilisant la Liste des Démons de Syrie, vous acceptez ces conditions et confirmez avoir au moins 13 ans ou avoir atteint l’âge minimum fixé par Discord dans votre pays."
+ ],
+ "accounts & security": [
+  "الحسابات والأمان",
+  "Comptes et sécurité"
+ ],
+ "login is handled through discord oauth 2.0. you are responsible for the security of your account. account sharing and multiple or alternate accounts are forbidden without explicit staff permission.": [
+  "يتم تسجيل الدخول عبر Discord OAuth 2.0. أنت مسؤول عن أمان حسابك. يُحظر تشارك الحسابات أو استخدام حسابات متعددة أو بديلة دون إذن صريح من الفريق.",
+  "La connexion passe par Discord OAuth 2.0. Vous êtes responsable de la sécurité de votre compte. Le partage de comptes et l’utilisation de comptes multiples ou secondaires sont interdits sans autorisation explicite de l’équipe."
+ ],
+ "submissions & community conduct": [
+  "الإرسال والسلوك في المجتمع",
+  "Envois et conduite au sein de la communauté"
+ ],
+ "do not submit false, manipulated, or stolen records, spam, malicious files, or offensive content. do not harass users or staff, or attempt to exploit or disrupt the site.": [
+  "لا ترسل إنجازات مزيفة أو معدّلة أو مسروقة، ولا رسائل مزعجة أو ملفات ضارة أو محتوى مسيئًا. لا تضايق المستخدمين أو الفريق ولا تحاول استغلال الموقع أو تعطيله.",
+  "N’envoyez pas de records falsifiés, manipulés ou volés, de spam, de fichiers malveillants ni de contenu offensant. Ne harcelez ni les utilisateurs ni l’équipe et ne tentez pas d’exploiter ou de perturber le site."
+ ],
+ "moderation & appeals": [
+  "الإشراف والاعتراضات",
+  "Modération et recours"
+ ],
+ "sdl staff may verify, edit, hide, reject, or remove any submission or profile that violates these terms or the guidelines, or that contains unsuitable public content. appeals and deletion or unrank requests go through the sdl discord server.": [
+  "يجوز لفريق SDL التحقق من أي طلب أو ملف شخصي يخالف هذه الشروط أو الإرشادات أو يتضمن محتوى غير مناسب للنشر، وتعديله أو إخفاؤه أو رفضه أو حذفه. تُقدّم الاعتراضات وطلبات الحذف أو الإزالة من التصنيف عبر خادم SDL على ديسكورد.",
+  "L’équipe SDL peut vérifier, modifier, masquer, refuser ou supprimer tout envoi ou profil qui enfreint ces conditions ou les consignes, ou dont le contenu est impropre à la publication. Les recours et les demandes de suppression ou de retrait du classement passent par le serveur Discord de SDL."
+ ],
+ "disclaimers & non-affiliation": [
+  "إخلاء المسؤولية وعدم الانتساب",
+  "Avertissement et indépendance"
+ ],
+ "the syrian demon list is provided on an as-available basis. geometry dash is a trademark of robtop games ab. syrian demon list is not affiliated with or endorsed by robtop games ab.": [
+  "تُقدّم القائمة السورية للمراحل الشيطانية حسب توفرها. جيومتري داش علامة تجارية لشركة RobTop Games AB. القائمة غير تابعة لهذه الشركة ولا تحظى بتأييدها.",
+  "La Liste des Démons de Syrie est proposée sous réserve de disponibilité. Geometry Dash est une marque de RobTop Games AB. La liste n’est ni affiliée à cette société ni approuvée par elle."
+ ],
+ "information we collect": [
+  "المعلومات التي نجمعها",
+  "Informations recueillies"
+ ],
+ "we collect discord account information through discord oauth 2.0, including your discord id, username, roles, and avatar. you may also provide optional profile fields such as your bio and social links.": [
+  "نجمع عبر Discord OAuth 2.0 معلومات حسابك على ديسكورد، بما فيها المعرّف واسم المستخدم والأدوار والصورة الرمزية. يمكنك أيضًا إضافة معلومات اختيارية كالنبذة وروابط التواصل الاجتماعي.",
+  "Nous recueillons via Discord OAuth 2.0 votre identifiant Discord, votre nom d’utilisateur, vos rôles et votre avatar. Vous pouvez aussi renseigner des champs facultatifs comme votre biographie et vos liens sociaux."
+ ],
+ "submissions & confidential raw footage": [
+  "الطلبات وسرية التسجيل الأصلي",
+  "Envois et confidentialité des vidéos brutes"
+ ],
+ "we collect links, device and mod information, and notes that you submit for review. discord announcements for accepted and denied public records include your player name, device, completion link and public reviewer feedback. your submission notes and raw footage stay out of these announcements.": [
+  "نجمع الروابط ومعلومات الجهاز والتعديلات والملاحظات التي ترسلها للمراجعة. تتضمن إعلانات ديسكورد للإنجازات العامة المقبولة والمرفوضة اسم اللاعب والجهاز ورابط الإنجاز وتعليقات المراجع العامة. لا تشمل هذه الإعلانات ملاحظاتك أو التسجيل الأصلي.",
+  "Nous recueillons les liens, les informations sur l’appareil et les mods ainsi que les notes envoyées pour examen. Les annonces Discord des records publics acceptés ou refusés indiquent votre nom de joueur, votre appareil, le lien de la vidéo et les commentaires publics du responsable. Vos notes et vidéos brutes en sont exclues."
+ ],
+ "technical logs & retention": [
+  "السجلات التقنية ومدة الاحتفاظ",
+  "Journaux techniques et conservation"
+ ],
+ "temporary technical logs, including ip addresses and request activity, are kept short-term for security and anti-abuse purposes. account information and submission history are kept long-term to maintain list rankings and support moderation.": [
+  "نحتفظ بالسجلات التقنية المؤقتة، بما فيها عناوين IP ونشاط الطلبات، لمدة قصيرة للأمان ومنع إساءة الاستخدام. نحتفظ بمعلومات الحساب وسجل الإرسال لمدة طويلة للحفاظ على الترتيب ودعم الإشراف.",
+  "Les journaux techniques, dont les adresses IP et l’activité des requêtes, sont conservés brièvement pour la sécurité et la prévention des abus. Les informations du compte et l’historique des envois sont conservés à long terme pour le classement et la modération."
+ ],
+ "third-party services & essential cookies": [
+  "خدمات الجهات الخارجية وملفات تعريف الارتباط الضرورية",
+  "Services tiers et cookies essentiels"
+ ],
+ "we use discord for authentication and hosting and database providers, including supabase, to operate the list. we use only essential cookies for login sessions and security; we do not use tracking or advertising cookies.": [
+  "نستخدم ديسكورد للمصادقة ومزوّدي استضافة وقواعد بيانات، منهم Supabase، لتشغيل القائمة. لا نستخدم سوى ملفات تعريف الارتباط الضرورية لجلسات الدخول والأمان ولا نستخدم ملفات تتبع أو إعلانات.",
+  "Nous utilisons Discord pour l’authentification et des hébergeurs et fournisseurs de bases de données, dont Supabase, pour exploiter la liste. Nous n’utilisons que les cookies essentiels à la connexion et à la sécurité, sans cookies publicitaires ni de suivi."
+ ],
+ "age limit & your choices": [
+  "الحد الأدنى للعمر وخياراتك",
+  "Âge minimum et choix"
+ ],
+ "the syrian demon list is not intended for users under 13, or below discord's local minimum age. you may request removal or redaction of your account data through the sdl discord server. historical records or bans may remain where necessary to protect list integrity.": [
+  "القائمة غير موجهة لمن هم دون ١٣ عامًا أو دون الحد الأدنى المحلي للعمر في ديسكورد. يمكنك طلب حذف بيانات حسابك أو حجبها عبر خادم SDL على ديسكورد. قد نحتفظ بالإنجازات السابقة أو قرارات الحظر عند الضرورة لحماية نزاهة القائمة.",
+  "La liste ne s’adresse pas aux moins de 13 ans ni aux personnes n’ayant pas atteint l’âge minimum local de Discord. Vous pouvez demander la suppression ou le masquage de vos données via le serveur Discord de SDL. Les anciens records ou bannissements peuvent être conservés si l’intégrité de la liste l’exige."
+ ],
+ "syrian demon list": [
+  "قائمة الشياطين السورية",
+  "Liste des Démons de Syrie"
+ ],
+ "clear expectations for using the list, contributing records, and engaging with its community.": [
+  "قواعد استخدام القائمة وإرسال الإنجازات والمشاركة في المجتمع.",
+  "Règles d’utilisation de la liste, d’envoi de records et de participation à la communauté."
+ ],
+ "the syrian demon list respects your privacy. this policy explains the information collected when you use the list and how that information is handled.": [
+  "تحترم قائمة الشياطين السورية خصوصيتك. توضّح هذه السياسة المعلومات التي نجمعها عند استخدام القائمة وكيفية التعامل معها.",
+  "La Liste des Démons de Syrie respecte votre vie privée. Cette politique explique quelles informations sont recueillies lors de votre utilisation de la liste et comment elles sont traitées."
+ ],
+ "on this page": [
+  "في هذه الصفحة",
+  "Sur cette page"
+ ],
+ "last updated: december 2026": [
+  "آخر تحديث في ديسمبر ٢٠٢٦",
+  "Dernière mise à jour en décembre 2026"
+ ],
+ "keep your chosen level saved and hide the image on your leaderboard profile.": [
+  "احتفظ باختيار المرحلة وأخفِ صورتها من ملفك في لوحة الترتيب.",
+  "Conservez le niveau choisi et masquez son image sur votre profil du classement."
+ ],
+ "use a solid background, including in liquid glass.": [
+  "استخدم خلفية بلون واحد حتى في وضع الزجاج السائل.",
+  "Utilisez un fond uni, même avec le verre liquide."
+ ],
+ "experimental appearance": [
+  "مظهر تجريبي",
+  "Apparence expérimentale"
+ ],
+ "warning": [
+  "تحذير",
+  "Avertissement"
+ ],
+ "liquid glass": [
+  "الزجاج السائل",
+  "Verre liquide"
+ ],
+ "liquid glass · alpha": [
+  "الزجاج السائل · تجريبي",
+  "Verre liquide · Alpha"
+ ],
+ "liquid glass is using simplified rendering.": [
+  "يستخدم الزجاج السائل عرضًا مبسّطًا.",
+  "Le verre liquide utilise un rendu simplifié."
+ ],
+ "liquid glass is in alpha": [
+  "الزجاج السائل في مرحلة تجريبية مبكرة",
+  "Le verre liquide est en version alpha"
+ ],
+ "this experimental appearance can flicker, render incorrectly, or make parts of sdl harder to read. it applies across the site, including the mobile interface and staff tools.": [
+  "قد يومض هذا المظهر التجريبي أو يظهر بشكل خاطئ أو يصعّب القراءة. يسري على الموقع بأكمله بما في ذلك واجهة الهاتف وأدوات الفريق.",
+  "Cette apparence expérimentale peut scintiller, mal s’afficher ou gêner la lecture. Elle s’applique à tout le site, y compris l’interface mobile et les outils de modération."
+ ],
+ "continue to performance warning": [
+  "متابعة إلى تحذير الأداء",
+  "Voir les risques pour les performances"
+ ],
+ "performance can drop sharply": [
+  "قد ينخفض الأداء بشكل كبير",
+  "Les performances peuvent fortement diminuer"
+ ],
+ "live refraction can push your gpu hard. expect stuttering, slower scrolling, heat, and faster battery drain on some devices. sdl may reduce the effects automatically if it detects sustained lag.": [
+  "قد يُجهد الانكسار المباشر معالج الرسوميات ويسبب تقطّعًا وبطء التمرير وارتفاع الحرارة واستهلاك البطارية. قد يخفف الموقع التأثيرات تلقائيًا إذا استمر البطء.",
+  "La réfraction en temps réel peut solliciter fortement le processeur graphique, ralentir le défilement, provoquer des saccades, chauffer l’appareil et épuiser sa batterie. SDL peut réduire les effets si les ralentissements persistent."
+ ],
+ "continue to final warning": [
+  "متابعة إلى التحذير الأخير",
+  "Voir le dernier avertissement"
+ ],
+ "enable buggy effects anyway?": [
+  "هل تريد تفعيل التأثيرات رغم المشاكل المحتملة؟",
+  "Activer les effets malgré ces risques ?"
+ ],
+ "if anything looks broken or feels slow, return to settings and choose turn off liquid glass. your choice is saved in this browser and applies on future visits.": [
+  "إذا واجهت خللًا أو بطئًا فارجع إلى الإعدادات واختر إيقاف الزجاج السائل. يُحفظ اختيارك في هذا المتصفح للزيارات القادمة.",
+  "En cas de problème ou de lenteur, revenez aux paramètres et désactivez le verre liquide. Votre choix sera conservé dans ce navigateur pour vos prochaines visites."
+ ],
+ "enable liquid glass alpha": [
+  "تفعيل الزجاج السائل التجريبي",
+  "Activer le verre liquide alpha"
+ ],
+ "your account does not have permission to access the control panel.": [
+  "لا يملك حسابك صلاحية الوصول إلى لوحة التحكم.",
+  "Votre compte ne permet pas d’accéder au panneau de contrôle."
+ ],
+ "admin & review control panel": [
+  "لوحة الإدارة والمراجعة",
+  "Administration et modération"
+ ],
+ "control panel": [
+  "لوحة التحكم",
+  "Panneau de contrôle"
+ ],
+ "staff": [
+  "الفريق",
+  "Équipe"
+ ],
+ "dashboard": [
+  "لوحة المتابعة",
+  "Tableau de bord"
+ ],
+ "staff dashboards": [
+  "لوحات الفريق",
+  "Tableaux de bord"
+ ],
+ "submissions": [
+  "الطلبات",
+  "Soumissions"
+ ],
+ "operations": [
+  "العمليات",
+  "Opérations"
+ ],
+ "staff & governance": [
+  "الفريق والإدارة",
+  "Équipe et gestion"
+ ],
+ "bot settings": [
+  "إعدادات البوت",
+  "Paramètres du bot"
+ ],
+ "manage discord channels, roles and links in one place.": [
+  "إدارة قنوات ديسكورد والرتب والروابط في مكان واحد.",
+  "Gérez les salons Discord, les rôles et les liens au même endroit."
+ ],
+ "choose where the bot works. leave a channel or role blank to disable it.": [
+  "حدّد مكان عمل البوت. اترك القناة أو الرتبة فارغة لتعطيلها.",
+  "Choisissez où le bot intervient. Laissez un salon ou un rôle vide pour le désactiver."
+ ],
+ "server id": [
+  "معرّف الخادم",
+  "Identifiant du serveur"
+ ],
+ "role counterparts are managed by the bot. only editable roles with no discord permissions can be synced. x account credentials remain in server secrets.": [
+  "يدير البوت الرتب المقابلة. يمكن مزامنة الرتب القابلة للتعديل والخالية من صلاحيات ديسكورد فقط. تبقى بيانات دخول حساب إكس سرية على الخادم.",
+  "Le bot gère les rôles correspondants. Seuls les rôles modifiables sans permissions Discord sont synchronisables. Les identifiants X restent secrets sur le serveur."
+ ],
+ "discord channels": [
+  "قنوات ديسكورد",
+  "Salons Discord"
+ ],
+ "completion roles": [
+  "رتب الإنجاز",
+  "Rôles de réussite"
+ ],
+ "staff role counterparts": [
+  "رتب الفريق المقابلة",
+  "Rôles correspondants de l’équipe"
+ ],
+ "approved records": [
+  "الإنجازات المقبولة",
+  "Records validés"
+ ],
+ "statistics": [
+  "الإحصائيات",
+  "Statistiques"
+ ],
+ "list links": [
+  "روابط القائمة",
+  "Liens de la liste"
+ ],
+ "list changelog": [
+  "سجل تغييرات القائمة",
+  "Historique de la liste"
+ ],
+ "website updates": [
+  "تحديثات الموقع",
+  "Mises à jour du site"
+ ],
+ "x post drafts": [
+  "مسودات إكس",
+  "Brouillons sur X"
+ ],
+ "links": [
+  "الروابط",
+  "Liens"
+ ],
+ "x profile url": [
+  "رابط ملف إكس",
+  "URL du profil X"
+ ],
+ "discord id": [
+  "معرّف ديسكورد",
+  "Identifiant Discord"
+ ],
+ "save bot settings": [
+  "حفظ إعدادات البوت",
+  "Enregistrer les paramètres"
+ ],
+ "test all saved channels": [
+  "اختبار كل القنوات المحفوظة",
+  "Tester tous les salons enregistrés"
+ ],
+ "testing…": [
+  "جارٍ الاختبار…",
+  "Test en cours…"
+ ],
+ "loading settings…": [
+  "جارٍ تحميل الإعدادات…",
+  "Chargement des paramètres…"
+ ],
+ "could not load settings.": [
+  "تعذّر تحميل الإعدادات.",
+  "Chargement impossible."
+ ],
+ "could not save settings.": [
+  "تعذّر حفظ الإعدادات.",
+  "Enregistrement impossible."
+ ],
+ "settings saved.": [
+  "تم حفظ الإعدادات.",
+  "Paramètres enregistrés."
+ ],
+ "owner": [
+  "المالك",
+  "Propriétaire"
+ ],
+ "admin": [
+  "مشرف",
+  "Administrateur"
+ ],
+ "helper": [
+  "مساعد",
+  "Assistant"
+ ],
+ "trial": [
+  "متدرّب",
+  "En essai"
+ ],
+ "developer": [
+  "مطوّر",
+  "Développeur"
+ ],
+ "editor": [
+  "محرّر",
+  "Éditeur"
+ ],
+ "list admin": [
+  "مشرف القائمة",
+  "Administrateur de la liste"
+ ],
+ "list owner": [
+  "مالك القائمة",
+  "Propriétaire de la liste"
+ ],
+ "list helper": [
+  "مساعد القائمة",
+  "Assistant de la liste"
+ ],
+ "list coder": [
+  "مبرمج القائمة",
+  "Développeur de la liste"
+ ],
+ "trial editor": [
+  "محرّر متدرّب",
+  "Éditeur en essai"
+ ],
+ "leaders & developers": [
+  "الإدارة والمطوّرون",
+  "Direction et développement"
+ ],
+ "list helpers & staff": [
+  "المساعدون والفريق",
+  "Assistants et équipe"
+ ],
+ "ideas & features": [
+  "أفكار وميزات",
+  "Idées et fonctionnalités"
+ ],
+ "thumbnails & level data": [
+  "الصور وبيانات المراحل",
+  "Miniatures et données des niveaux"
+ ],
+ "built on next.js & supabase, integrated with aredl standards, and connected with the arab aredl community!": [
+  "بُني باستخدام Next.js وSupabase وفق معايير AREDL وبالتعاون مع مجتمع AREDL العربي.",
+  "Créé avec Next.js et Supabase, conforme aux normes AREDL et lié à la communauté AREDL arabe."
+ ],
+ "make sure your video and record details satisfy every requirement above.": [
+  "تأكد من مطابقة الفيديو وتفاصيل الإنجاز لكل الشروط أعلاه.",
+  "Vérifiez que votre vidéo et votre record respectent toutes les conditions ci-dessus."
+ ],
+ "sdl roulette": [
+  "روليت القائمة السورية",
+  "Roulette SDL"
+ ],
+ "refresh avatar": [
+  "تحديث الصورة",
+  "Actualiser l’avatar"
+ ],
+ "refreshing...": [
+  "جارٍ التحديث…",
+  "Actualisation…"
+ ],
+ "submit merge request": [
+  "إرسال طلب الدمج",
+  "Demander la fusion"
+ ],
+ "submitting...": [
+  "جارٍ الإرسال…",
+  "Envoi…"
+ ],
+ "enter your previous username": [
+  "أدخل اسمك السابق",
+  "Votre ancien pseudo"
+ ],
+ "tell the community about yourself...": [
+  "عرّف المجتمع بنفسك…",
+  "Présentez-vous à la communauté…"
+ ],
+ "awaiting staff review": [
+  "بانتظار مراجعة الفريق",
+  "En attente de modération"
+ ],
+ "declined": [
+  "مرفوض",
+  "Refusée"
+ ],
+ "display settings saved.": [
+  "تم حفظ إعدادات العرض.",
+  "Affichage enregistré."
+ ],
+ "hide profile background pattern": [
+  "إخفاء زخرفة الخلفية",
+  "Masquer le motif de fond"
+ ],
+ "open public profile": [
+  "فتح الملف العام",
+  "Voir le profil public"
+ ],
+ "start a manual merge": [
+  "بدء دمج يدوي",
+  "Fusion manuelle"
+ ],
+ "decline with reason": [
+  "رفض مع ذكر السبب",
+  "Refuser avec motif"
+ ],
+ "the source has discord linked. future submissions will still go there. swap accounts to keep that login with these records.": [
+  "المصدر مرتبط بديسكورد وستصل إليه الطلبات القادمة. بدّل الحسابين للاحتفاظ بتسجيل الدخول مع هذه الإنجازات.",
+  "Le compte source est lié à Discord. Les futurs envois lui seront attribués. Inversez les comptes pour conserver cette connexion avec ces records."
+ ],
+ "processing…": [
+  "جارٍ التنفيذ…",
+  "Traitement…"
+ ],
+ "working…": [
+  "جارٍ العمل…",
+  "En cours…"
+ ],
+ "add level by gd id": [
+  "إضافة مرحلة بمعرّف اللعبة",
+  "Ajouter par ID GD"
+ ],
+ "fetch & add level": [
+  "جلب المرحلة وإضافتها",
+  "Importer et ajouter le niveau"
+ ],
+ "completion url": [
+  "رابط الإنجاز",
+  "URL de la réussite"
+ ],
+ "all levels": [
+  "كل المراحل",
+  "Tous les niveaux"
+ ],
+ "existing record": [
+  "إنجاز موجود",
+  "Record existant"
+ ],
+ "set governorate": [
+  "تعيين المحافظة",
+  "Définir le gouvernorat"
+ ],
+ "ban / unban user": [
+  "حظر مستخدم أو رفع حظره",
+  "Bannir ou réintégrer"
+ ],
+ "edit / move / remove level": [
+  "تعديل المرحلة أو نقلها أو حذفها",
+  "Modifier, déplacer ou retirer un niveau"
+ ],
+ "video url": [
+  "رابط الفيديو",
+  "URL vidéo"
+ ],
+ "sync all ranks with aredl": [
+  "مزامنة الترتيب مع AREDL",
+  "Synchroniser les rangs avec AREDL"
+ ],
+ "staff roles & overrides": [
+  "رتب الفريق واستثناءاته",
+  "Rôles et exceptions"
+ ],
+ "staff link": [
+  "رابط عضو الفريق",
+  "Lien du membre"
+ ],
+ "custom permission overrides": [
+  "استثناءات الصلاحيات",
+  "Autorisations personnalisées"
+ ],
+ "save staff settings": [
+  "حفظ إعدادات الفريق",
+  "Enregistrer les rôles"
+ ],
+ "role permissions matrix": [
+  "جدول صلاحيات الرتب",
+  "Autorisations par rôle"
+ ],
+ "command": [
+  "الأمر",
+  "Commande"
+ ],
+ "save permission matrix": [
+  "حفظ الصلاحيات",
+  "Enregistrer les autorisations"
+ ],
+ "changelog manager": [
+  "إدارة سجل التغييرات",
+  "Gestion de l’historique"
+ ],
+ "search changelog": [
+  "البحث في السجل",
+  "Rechercher dans l’historique"
+ ],
+ "create placeholder": [
+  "إنشاء حساب مؤقت",
+  "Créer un compte provisoire"
+ ],
+ "player name": [
+  "اسم اللاعب",
+  "Nom du joueur"
+ ],
+ "type": [
+  "النوع",
+  "Type"
+ ],
+ "joined": [
+  "تاريخ الانضمام",
+  "Inscription"
+ ],
+ "manage": [
+  "إدارة",
+  "Gérer"
+ ],
+ "region": [
+  "المنطقة",
+  "Région"
+ ],
+ "roles": [
+  "الرتب",
+  "Rôles"
+ ],
+ "no players match these filters.": [
+  "لا يوجد لاعبون مطابقون.",
+  "Aucun joueur correspondant."
+ ],
+ "deny selected": [
+  "رفض المحدد",
+  "Refuser la sélection"
+ ],
+ "updated": [
+  "آخر تحديث",
+  "Mise à jour"
+ ],
+ "action": [
+  "الإجراء",
+  "Action"
+ ],
+ "compare video ↗": [
+  "مقارنة الفيديو ↗",
+  "Comparer la vidéo ↗"
+ ],
+ "another reviewer must handle your submission.": [
+  "يجب أن يراجع طلبك شخص آخر.",
+  "Un autre membre doit examiner votre envoi."
+ ],
+ "inline preview unavailable. open the completion link to review.": [
+  "المعاينة غير متاحة. افتح رابط الإنجاز للمراجعة.",
+  "Aperçu indisponible. Ouvrez le lien de la vidéo."
+ ],
+ "completion video ↗": [
+  "فيديو الإنجاز ↗",
+  "Vidéo du record ↗"
+ ],
+ "submission notes": [
+  "ملاحظات الطلب",
+  "Notes de soumission"
+ ],
+ "staff note · reviewers only": [
+  "ملاحظة خاصة بالمراجعين",
+  "Note réservée aux modérateurs"
+ ],
+ "decision": [
+  "القرار",
+  "Décision"
+ ],
+ "choose decision": [
+  "اختر القرار",
+  "Choisir une décision"
+ ],
+ "accepting an unlisted level requires add level permission.": [
+  "قبول مرحلة خارج القائمة يتطلب صلاحية إضافة المراحل.",
+  "L’acceptation d’un niveau hors liste nécessite le droit d’ajouter un niveau."
+ ],
+ "public reviewer note · also posted to discord": [
+  "ملاحظة عامة تُنشر أيضًا على ديسكورد",
+  "Note publique également publiée sur Discord"
+ ],
+ "save or clear the staff note before deciding.": [
+  "احفظ الملاحظة الخاصة أو امسحها قبل القرار.",
+  "Enregistrez ou effacez la note interne avant de décider."
+ ],
+ "author": [
+  "الكاتب",
+  "Auteur"
+ ],
+ "no history recorded.": [
+  "لا يوجد سجل.",
+  "Aucun historique."
+ ],
+ "account status": [
+  "حالة الحساب",
+  "État du compte"
+ ],
+ "account type": [
+  "نوع الحساب",
+  "Type de compte"
+ ],
+ "assignment": [
+  "المسؤول",
+  "Attribution"
+ ],
+ "active": [
+  "نشط",
+  "Actif"
+ ],
+ "banned": [
+  "محظور",
+  "Banni"
+ ],
+ "claim submission": [
+  "استلام طلب",
+  "Prendre un dossier"
+ ],
+ "claimed": [
+  "مستلم",
+  "Attribué"
+ ],
+ "completion video": [
+  "فيديو الإنجاز",
+  "Vidéo de réussite"
+ ],
+ "last updated": [
+  "آخر تحديث",
+  "Dernière mise à jour"
+ ],
+ "linked": [
+  "مرتبط",
+  "Lié"
+ ],
+ "listed": [
+  "مدرج",
+  "Répertorié"
+ ],
+ "mine": [
+  "طلباتي",
+  "À moi"
+ ],
+ "newest first": [
+  "الأحدث أولًا",
+  "Plus récents"
+ ],
+ "oldest first": [
+  "الأقدم أولًا",
+  "Plus anciens"
+ ],
+ "no raw footage": [
+  "لا يوجد تسجيل خام",
+  "Aucune vidéo brute"
+ ],
+ "none provided": [
+  "غير متوفر",
+  "Non fourni"
+ ],
+ "placeholder": [
+  "مؤقت",
+  "Provisoire"
+ ],
+ "refresh": [
+  "تحديث",
+  "Actualiser"
+ ],
+ "refreshing…": [
+  "جارٍ التحديث…",
+  "Actualisation…"
+ ],
+ "release claim": [
+  "ترك الطلب",
+  "Libérer le dossier"
+ ],
+ "review": [
+  "مراجعة",
+  "Examiner"
+ ],
+ "reviewed": [
+  "تمت المراجعة",
+  "Examiné"
+ ],
+ "search…": [
+  "بحث…",
+  "Rechercher…"
+ ],
+ "sort by": [
+  "ترتيب حسب",
+  "Trier par"
+ ],
+ "staff only": [
+  "للفريق فقط",
+  "Équipe uniquement"
+ ],
+ "unassigned": [
+  "غير مسند",
+  "Non attribué"
+ ],
+ "unknown level": [
+  "مرحلة مجهولة",
+  "Niveau inconnu"
+ ],
+ "unknown player": [
+  "لاعب مجهول",
+  "Joueur inconnu"
+ ],
+ "unlisted": [
+  "خارج القائمة",
+  "Hors liste"
+ ],
+ "unset": [
+  "غير محدد",
+  "Non défini"
+ ],
+ "view": [
+  "عرض",
+  "Afficher"
+ ],
+ "raw footage url": [
+  "رابط التسجيل الخام",
+  "URL de la vidéo brute"
+ ],
+ "results": [
+  "النتائج",
+  "Résultats"
+ ],
+ "accepted": [
+  "مقبول",
+  "Accepté"
+ ],
+ "denied": [
+  "مرفوض",
+  "Refusé"
+ ],
+ "record approved": [
+  "تم قبول الإنجاز",
+  "Record accepté"
+ ],
+ "submission denied": [
+  "تم رفض الطلب",
+  "Envoi refusé"
+ ],
+ "submission pending": [
+  "طلب قيد المراجعة",
+  "Envoi en attente"
+ ],
+ "search level...": [
+  "البحث عن مرحلة…",
+  "Rechercher un niveau…"
+ ],
+ "search levels...": [
+  "البحث في المراحل…",
+  "Rechercher un niveau…"
+ ],
+ "level name": [
+  "اسم المرحلة",
+  "Nom du niveau"
+ ],
+ "anything the review team should know?": [
+  "هل هناك ما يجب أن يعرفه المراجعون؟",
+  "Une précision pour les modérateurs ?"
+ ],
+ "exact level name (e.g. bloodbath)": [
+  "اسم المرحلة الدقيق (مثل Bloodbath)",
+  "Nom exact du niveau (ex. Bloodbath)"
+ ],
+ "your submission is currently in the review queue.": [
+  "طلبك الآن في قائمة المراجعة.",
+  "Votre envoi est en attente de vérification."
+ ],
+ "this submission was denied. you can edit the details below and resubmit.": [
+  "رُفض طلبك. يمكنك تعديل التفاصيل أدناه وإعادة الإرسال.",
+  "Votre envoi a été refusé. Modifiez les informations et renvoyez-le."
+ ],
+ "your record is now in the editor review queue.": [
+  "إنجازك بانتظار مراجعة المحررين.",
+  "Votre record attend une vérification."
+ ],
+ "which level did you beat? *": [
+  "أي مرحلة أنهيت؟ *",
+  "Quel niveau avez-vous terminé ? *"
+ ],
+ "other / level not on list": [
+  "أخرى / مرحلة خارج القائمة",
+  "Autre niveau hors liste"
+ ],
+ "level name or id *": [
+  "اسم المرحلة أو معرّفها *",
+  "Nom ou ID du niveau *"
+ ],
+ "what device did you play on? *": [
+  "على أي جهاز لعبت؟ *",
+  "Sur quel appareil avez-vous joué ? *"
+ ],
+ "link to completion (youtube, twitch, etc.) *": [
+  "رابط الإنجاز (يوتيوب أو تويتش أو غيرهما) *",
+  "Lien vidéo (YouTube, Twitch, etc.) *"
+ ],
+ "link to raw footage (google drive - required for top 20)": [
+  "رابط التسجيل الخام (غوغل درايف، مطلوب لأول ٢٠ مرحلة)",
+  "Vidéo brute sur Google Drive (obligatoire pour le top 20)"
+ ],
+ "github revision ↗": [
+  "نسخة غيت هب ↗",
+  "Révision GitHub ↗"
+ ],
+ "updates": [
+  "التحديثات",
+  "Actualités"
+ ],
+ "completions": [
+  "الإنجازات",
+  "Réussites"
+ ],
+ "demon list": [
+  "قائمة الشياطين",
+  "Liste des démons"
+ ],
+ "(from profile)": [
+  "(من الملف الشخصي)",
+  "(du profil)"
+ ],
+ "the home of": [
+  "موطن",
+  "Le foyer des"
+ ],
+ "explore verified extreme demons across syrian governorates, track player rankings, compete on the national leaderboards, and submit your records.": [
+  "استكشف المراحل القصوى الموثّقة في محافظات سوريا، وتابع ترتيب اللاعبين ونافس على الصدارة وأرسل إنجازاتك.",
+  "Découvrez les démons extrêmes vérifiés dans les gouvernorats syriens, suivez le classement national, affrontez les autres joueurs et envoyez vos records."
+ ],
+ "published by": [
+  "نشرها",
+  "Publié par"
+ ],
+ "&bull; first victor:": [
+  "• أول من أنهاها",
+  "• Premier vainqueur"
+ ],
+ "levels ·": [
+  "مراحل ·",
+  "niveaux ·"
+ ],
+ "reset tags": [
+  "مسح الوسوم",
+  "Réinitialiser les tags"
+ ],
+ "time machine ·": [
+  "آلة الزمن ·",
+  "Machine à remonter le temps ·"
+ ],
+ "· current rank #": [
+  "· الترتيب الحالي #",
+  "· Rang actuel nº"
+ ],
+ "no showcase video available": [
+  "لا يوجد فيديو للعرض",
+  "Aucune vidéo de présentation"
+ ],
+ "+ add entry": [
+  "+ إضافة حدث",
+  "+ Ajouter une entrée"
+ ],
+ "restore deleted ·": [
+  "استعادة المحذوف ·",
+  "Restaurer ·"
+ ],
+ "page": [
+  "صفحة",
+  "Page"
+ ],
+ "of": [
+  "من",
+  "sur"
+ ],
+ "restart": [
+  "إعادة البدء",
+  "Recommencer"
+ ],
+ "restarting mid-run discards your progress. give up first to keep it.": [
+  "ستفقد جولتك إذا أعدت البدء الآن. انسحب أولًا لحفظها.",
+  "Recommencer efface la partie en cours. Abandonnez d’abord pour la conserver."
+ ],
+ "new roulette": [
+  "روليت جديدة",
+  "Nouvelle roulette"
+ ],
+ "the roulette saves automatically. based on the extreme demon roulette by": [
+  "تُحفظ الجولة تلقائيًا. مستوحاة من روليت المراحل القصوى من إعداد",
+  "La partie est enregistrée automatiquement. Inspirée de la roulette des démons extrêmes de"
+ ],
+ "watch attempt": [
+  "مشاهدة المحاولة",
+  "Voir la tentative"
+ ],
+ "done": [
+  "تم",
+  "Terminé"
+ ],
+ "number of levels:": [
+  "عدد المراحل",
+  "Nombre de niveaux"
+ ],
+ "highest percent:": [
+  "أعلى نسبة",
+  "Meilleur pourcentage"
+ ],
+ "find a record": [
+  "ابحث عن إنجاز",
+  "Trouver un record"
+ ],
+ "platform": [
+  "المنصة",
+  "Plateforme"
+ ],
+ "upload date and order (utc)": [
+  "تاريخ الرفع والترتيب بالتوقيت العالمي",
+  "Date de publication et ordre (UTC)"
+ ],
+ "leave blank for automatic ordering.": [
+  "اترك الحقل فارغًا للترتيب التلقائي.",
+  "Laissez vide pour le tri automatique."
+ ],
+ "display username": [
+  "الاسم المعروض",
+  "Pseudo affiché"
+ ],
+ "avatar url": [
+  "رابط الصورة",
+  "URL de l’avatar"
+ ],
+ "search the latest 100 actions": [
+  "البحث في آخر ١٠٠ إجراء",
+  "Rechercher dans les 100 dernières actions"
+ ],
+ "pending requests ·": [
+  "طلبات معلّقة ·",
+  "Demandes en attente ·"
+ ],
+ "move records from": [
+  "نقل الإنجازات من",
+  "Transférer les records de"
+ ],
+ "keep this account": [
+  "الاحتفاظ بهذا الحساب",
+  "Conserver ce compte"
+ ],
+ "sdl records ·": [
+  "إنجازات القائمة ·",
+  "records SDL ·"
+ ],
+ "overlaps. verify ownership before confirming. discord links, permissions and other lists stay unchanged.": [
+  "إنجازات مشتركة. تحقّق من الملكية قبل التأكيد. لا تتغيّر روابط ديسكورد والصلاحيات والقوائم الأخرى.",
+  "doublons. Vérifiez le propriétaire avant de confirmer. Les comptes Discord, les autorisations et les autres listes restent inchangés."
+ ],
+ "confirm transfer to": [
+  "تأكيد النقل إلى",
+  "Confirmer le transfert vers"
+ ],
+ "public note for": [
+  "ملاحظة عامة لـ",
+  "Note publique pour"
+ ],
+ "selected": [
+  "محدّدة",
+  "sélectionnés"
+ ],
+ "accept listed (": [
+  "قبول المدرج (",
+  "Accepter les niveaux listés ("
+ ],
+ "← submissions": [
+  "→ الطلبات",
+  "← Soumissions"
+ ],
+ "by": [
+  "بواسطة",
+  "par"
+ ],
+ "other approved records": [
+  "إنجازات أخرى مقبولة",
+  "autres records acceptés"
+ ],
+ "this user hasn't submitted any verified records yet.": [
+  "لم يقدّم هذا اللاعب أي إنجاز موثّق بعد.",
+  "Ce joueur n’a encore aucun record vérifié."
+ ],
+ "easier:": [
+  "أسهل",
+  "Plus facile"
+ ],
+ "no changelog entries": [
+  "لا تغييرات مسجّلة",
+  "Aucun changement"
+ ],
+ "leaderboard may be incomplete:": [
+  "قد يكون الترتيب ناقصًا",
+  "Le classement est peut-être incomplet"
+ ],
+ "reset governorate filter": [
+  "مسح تحديد المحافظة",
+  "Réinitialiser le gouvernorat"
+ ],
+ "no": [
+  "لا توجد",
+  "Aucun"
+ ],
+ "recorded for completed levels.": [
+  "مسجّلة للمراحل المكتملة.",
+  "pour les niveaux terminés."
+ ],
+ "← admin workspace": [
+  "→ لوحة الإدارة",
+  "← Administration"
+ ],
+ "+ add social media": [
+  "+ إضافة رابط تواصل",
+  "+ Ajouter un réseau social"
+ ],
+ "discord id:": [
+  "معرّف ديسكورد",
+  "Identifiant Discord"
+ ],
+ "· connected via discord oauth 2.0": [
+  "· مرتبط عبر ديسكورد OAuth 2.0",
+  "· Connecté via Discord OAuth 2.0"
+ ],
+ "signed in as": [
+  "مسجل باسم",
+  "Connecté en tant que"
+ ],
+ "search levels or creators": [
+  "البحث عن مرحلة أو صانع",
+  "Rechercher un niveau ou créateur"
+ ],
+ "toggle filters": [
+  "عرض المرشّحات أو إخفاؤها",
+  "Afficher ou masquer les filtres"
+ ],
+ "level filters": [
+  "مرشّحات المراحل",
+  "Filtres des niveaux"
+ ],
+ "leaderboard filters": [
+  "مرشحات الترتيب",
+  "Filtres du classement"
+ ],
+ "add entry": [
+  "إضافة حدث",
+  "Ajouter une entrée"
+ ],
+ "edit entry": [
+  "تعديل الحدث",
+  "Modifier l’entrée"
+ ],
+ "checking aredl…": [
+  "جارٍ التحقق من AREDL…",
+  "Vérification AREDL…"
+ ],
+ "change": [
+  "التغيير",
+  "Variation"
+ ],
+ "now": [
+  "الآن",
+  "Maintenant"
+ ],
+ "overall": [
+  "شامل",
+  "Général"
+ ],
+ "chokepoints": [
+  "نقاط حرجة",
+  "Passages critiques"
+ ],
+ "timings": [
+  "التوقيت",
+  "Précision"
+ ],
+ "nerve control": [
+  "التحكم بالأعصاب",
+  "Maîtrise du stress"
+ ],
+ "unbalanced": [
+  "غير متوازن",
+  "Déséquilibré"
+ ],
+ "memory": [
+  "الذاكرة",
+  "Mémoire"
+ ],
+ "gimmicky": [
+  "حيل خاصة",
+  "Astuces"
+ ],
+ "fast-paced": [
+  "سريع الإيقاع",
+  "Rythme rapide"
+ ],
+ "slow-paced": [
+  "بطيء الإيقاع",
+  "Rythme lent"
+ ],
+ "cube": [
+  "المكعب",
+  "Cube"
+ ],
+ "ship": [
+  "السفينة",
+  "Vaisseau"
+ ],
+ "ball": [
+  "الكرة",
+  "Balle"
+ ],
+ "wave": [
+  "الموجة",
+  "Vague"
+ ],
+ "spider": [
+  "العنكبوت",
+  "Araignée"
+ ],
+ "robot": [
+  "الروبوت",
+  "Robot"
+ ],
+ "ufo": [
+  "الصحن الطائر",
+  "OVNI"
+ ],
+ "old swing": [
+  "التأرجح القديم",
+  "Ancien balancier"
+ ],
+ "new swing": [
+  "التأرجح الجديد",
+  "Nouveau balancier"
+ ],
+ "duals": [
+  "مزدوج",
+  "Double"
+ ],
+ "high cps": [
+  "نقر سريع",
+  "Clics rapides"
+ ],
+ "mirror": [
+  "مرآة",
+  "Miroir"
+ ],
+ "bossfight": [
+  "قتال زعيم",
+  "Combat de boss"
+ ],
+ "flow": [
+  "انسيابية",
+  "Fluidité"
+ ],
+ "learny": [
+  "يحتاج إلى تعلّم",
+  "Apprentissage"
+ ],
+ "clicksync": [
+  "تزامن النقر",
+  "Clics synchronisés"
+ ],
+ "circles": [
+  "دوائر",
+  "Cercles"
+ ],
+ "medium": [
+  "متوسطة",
+  "Moyen"
+ ],
+ "long": [
+  "طويلة",
+  "Long"
+ ],
+ "none": [
+  "لا شيء",
+  "Aucun"
+ ],
+ "gave up": [
+  "انسحب",
+  "Abandon"
+ ],
+ "run complete": [
+  "اكتملت الجولة",
+  "Partie terminée"
+ ],
+ "run ended": [
+  "انتهت الجولة",
+  "Fin de partie"
+ ],
+ "show remaining levels": [
+  "عرض المراحل المتبقية",
+  "Afficher les niveaux restants"
+ ],
+ "hide remaining levels": [
+  "إخفاء المراحل المتبقية",
+  "Masquer les niveaux restants"
+ ],
+ "conquered": [
+  "مكتملة",
+  "Réussi"
+ ],
+ "roulette cleared": [
+  "اكتملت الروليت",
+  "Roulette réussie"
+ ],
+ "unknown date": [
+  "تاريخ غير معروف",
+  "Date inconnue"
+ ],
+ "date unavailable": [
+  "التاريخ غير متاح",
+  "Date indisponible"
+ ],
+ "not on sdl yet? enter the level": [
+  "المرحلة غير مدرجة؟ أدخل اسمها",
+  "Niveau absent de SDL ? Saisissez son nom"
+ ],
+ "explore": [
+  "استكشف",
+  "Explorer"
+ ],
+ "support & info": [
+  "الدعم والمعلومات",
+  "Aide et informations"
+ ],
+ "community": [
+  "المجتمع",
+  "Communauté"
+ ],
+ "name, handle, id or country": [
+  "الاسم أو المعرّف أو البلد",
+  "Nom, pseudo, identifiant ou pays"
+ ],
+ "level, player, id or notes": [
+  "المرحلة أو اللاعب أو المعرّف أو الملاحظات",
+  "Niveau, joueur, identifiant ou notes"
+ ],
+ "slayer · 1 completion": [
+  "قاتل · إنجاز واحد",
+  "Pourfendeur · 1 réussite"
+ ],
+ "champion · 15 completions": [
+  "بطل · ١٥ إنجازًا",
+  "Champion · 15 réussites"
+ ],
+ "manual transfer": [
+  "نقل يدوي",
+  "Transfert manuel"
+ ],
+ "review request": [
+  "مراجعة الطلب",
+  "Examiner la demande"
+ ],
+ "current username": [
+  "الاسم الحالي",
+  "Pseudo actuel"
+ ],
+ "old username": [
+  "الاسم السابق",
+  "Ancien pseudo"
+ ],
+ "reason for the requester": [
+  "سبب الرفض لصاحب الطلب",
+  "Motif pour le demandeur"
+ ],
+ "dev": [
+  "مطور",
+  "Développeur"
+ ],
+ "add level": [
+  "إضافة مرحلة",
+  "Ajouter un niveau"
+ ],
+ "edit level": [
+  "تعديل مرحلة",
+  "Modifier un niveau"
+ ],
+ "move remove level": [
+  "نقل مرحلة أو حذفها",
+  "Déplacer ou retirer un niveau"
+ ],
+ "sync aredl": [
+  "مزامنة AREDL",
+  "Synchroniser AREDL"
+ ],
+ "ban user": [
+  "حظر مستخدم",
+  "Bannir un utilisateur"
+ ],
+ "manage changelog": [
+  "إدارة سجل التغييرات",
+  "Gérer l’historique"
+ ],
+ "manage staff": [
+  "إدارة الفريق",
+  "Gérer l’équipe"
+ ],
+ "manage permissions": [
+  "إدارة الصلاحيات",
+  "Gérer les autorisations"
+ ],
+ "manage bot settings": [
+  "إدارة إعدادات البوت",
+  "Gérer le bot"
+ ],
+ "load audit log": [
+  "تحميل سجل التدقيق",
+  "Charger le journal"
+ ],
+ "refresh audit log": [
+  "تحديث سجل التدقيق",
+  "Actualiser le journal"
+ ],
+ "no matching records": [
+  "لا إنجازات مطابقة",
+  "Aucun record correspondant"
+ ],
+ "no changelog entries.": [
+  "لا تغييرات مسجّلة.",
+  "Aucun changement."
+ ],
+ "no changelog entries match your search.": [
+  "لا تغييرات تطابق البحث.",
+  "Aucun changement correspondant."
+ ],
+ "vanilla / none": [
+  "اللعبة الأصلية دون تعديلات",
+  "Jeu de base sans mod"
+ ],
+ "spreadsheet": [
+  "جدول بيانات",
+  "Feuille de calcul"
+ ],
+ "player or level": [
+  "لاعب أو مرحلة",
+  "Joueur ou niveau"
+ ],
+ "invalid file.": [
+  "ملف غير صالح.",
+  "Fichier invalide."
+ ],
+ "request failed": [
+  "تعذّر تنفيذ الطلب",
+  "Échec de la demande"
+ ],
+ "network error.": [
+  "خطأ في الشبكة.",
+  "Erreur réseau."
+ ],
+ "failed to submit record.": [
+  "تعذّر إرسال الإنجاز.",
+  "Envoi du record impossible."
+ ],
+ "record submitted successfully.": [
+  "أُرسل الإنجاز بنجاح.",
+  "Record envoyé."
+ ],
+ "settings saved successfully": [
+  "حُفظت الإعدادات",
+  "Paramètres enregistrés"
+ ],
+ "could not save display settings.": [
+  "تعذّر حفظ إعدادات العرض.",
+  "Impossible d’enregistrer l’affichage."
+ ],
+ "could not log out. try again.": [
+  "تعذّر تسجيل الخروج. حاول مجددًا.",
+  "Déconnexion impossible. Réessayez."
+ ],
+ "unavailable": [
+  "غير متاح",
+  "Indisponible"
+ ],
+ "save failed.": [
+  "تعذّر الحفظ.",
+  "Échec de l’enregistrement."
+ ],
+ "history saved.": [
+  "حُفظ السجل.",
+  "Historique enregistré."
+ ],
+ "open time machine": [
+  "فتح آلة الزمن",
+  "Historique de la liste"
+ ],
+ "return to current list": [
+  "العودة للقائمة الحالية",
+  "Retour à la liste actuelle"
+ ],
+ "previous ranking": [
+  "الترتيب السابق",
+  "Classement précédent"
+ ],
+ "next ranking": [
+  "الترتيب التالي",
+  "Classement suivant"
+ ],
+ "clear search": [
+  "مسح البحث",
+  "Effacer la recherche"
+ ],
+ "show all creators": [
+  "عرض كل الصنّاع",
+  "Afficher tous les créateurs"
+ ],
+ "collapse creators": [
+  "طي قائمة الصنّاع",
+  "Réduire la liste des créateurs"
+ ],
+ "click to copy id": [
+  "اضغط لنسخ المعرّف",
+  "Copier l’identifiant"
+ ],
+ "search players or discord tags": [
+  "بحث بالاسم أو معرّف ديسكورد",
+  "Chercher un joueur ou un pseudo Discord"
+ ],
+ "previous player": [
+  "اللاعب السابق",
+  "Joueur précédent"
+ ],
+ "next player": [
+  "اللاعب التالي",
+  "Joueur suivant"
+ ],
+ "previous demon": [
+  "المرحلة السابقة",
+  "Niveau précédent"
+ ],
+ "next demon": [
+  "المرحلة التالية",
+  "Niveau suivant"
+ ],
+ "• first victor:": [
+  "• أول من أنهاها",
+  "• Première réussite par"
+ ],
+ "list owner & developer": [
+  "مالك القائمة ومطوّرها",
+  "Propriétaire et développeur"
+ ],
+ "raised": [
+  "صعدت",
+  "Hausse"
+ ],
+ "lowered": [
+  "تراجعت",
+  "Baisse"
+ ],
+ "recent": [
+  "مؤخرًا",
+  "Récent"
+ ],
+ "the arab aredl": [
+  "قائمة AREDL العربية",
+  "AREDL arabe"
+ ],
+ "aredl network": [
+  "شبكة AREDL",
+  "Réseau AREDL"
+ ],
+ "all rated extreme demons list": [
+  "قائمة كل المراحل القصوى المقيّمة",
+  "Liste des démons extrêmes classés"
+ ],
+ "xxl": [
+  "طويلة جدًا جدًا",
+  "Très très long"
+ ],
+ "xl": [
+  "طويلة جدًا",
+  "Très long"
+ ],
+ "xxl+": [
+  "فائقة الطول",
+  "Extrêmement long"
+ ],
+ "merge players": [
+  "دمج اللاعبين",
+  "Fusionner les joueurs"
+ ],
+ "roll a random demon!": [
+  "اختر مرحلة عشوائية",
+  "Tirer un niveau au hasard"
+ ],
+ "view this level on aredl": [
+  "عرض المرحلة على AREDL",
+  "Voir ce niveau sur AREDL"
+ ],
+ "ranking at end of day utc": [
+  "ترتيب نهاية اليوم بالتوقيت العالمي",
+  "Classement en fin de journée UTC"
+ ],
+ "loading page": [
+  "جارٍ تحميل الصفحة",
+  "Chargement de la page"
+ ],
+ "join discord": [
+  "انضم إلى ديسكورد",
+  "Rejoindre Discord"
+ ],
+ "menu": [
+  "القائمة",
+  "Menu"
+ ],
+ "e.g. bloodbath": [
+  "مثل Bloodbath",
+  "Ex. Bloodbath"
+ ],
+ "reset map view": [
+  "إعادة ضبط الخريطة",
+  "Réinitialiser la carte"
+ ],
+ "show all governorates": [
+  "عرض كل المحافظات",
+  "Afficher tous les gouvernorats"
+ ],
+ "governorate rankings": [
+  "ترتيب المحافظات",
+  "Classement des gouvernorats"
+ ],
+ "ranking type": [
+  "نوع الترتيب",
+  "Type de classement"
+ ],
+ "staff member, action, or target id": [
+  "عضو الفريق أو الإجراء أو المعرّف",
+  "Membre, action ou identifiant"
+ ],
+ "event type, level, or note": [
+  "نوع الحدث أو المرحلة أو الملاحظة",
+  "Type d’événement, niveau ou note"
+ ],
+ "comma separated": [
+  "مفصولة بفواصل",
+  "Séparer par des virgules"
+ ],
+ "custom changelog note": [
+  "ملاحظة مخصّصة لسجل التغييرات",
+  "Note pour l’historique"
+ ],
+ "select eligible page": [
+  "تحديد الطلبات المتاحة في الصفحة",
+  "Sélectionner les demandes admissibles"
+ ],
+ "roulette progress": [
+  "مسار الجولة",
+  "Parcours de la roulette"
+ ],
+ "click to copy the level id": [
+  "نسخ معرّف المرحلة",
+  "Copier l’ID du niveau"
+ ],
+ "gd level id (optional, e.g. 10565740)": [
+  "معرّف المرحلة (اختياري، مثل 10565740)",
+  "ID GD du niveau (facultatif, ex. 10565740)"
+ ],
+ "select record": [
+  "اختر إنجازًا",
+  "Choisir un record"
+ ],
+ "current rank": [
+  "الترتيب الحالي",
+  "Rang actuel"
+ ],
+ "saved ranking": [
+  "ترتيب محفوظ",
+  "Classement enregistré"
+ ],
+ "changelog estimate": [
+  "تقدير من سجل التغييرات",
+  "Estimation d’après l’historique"
+ ],
+ "list reordered": [
+  "أُعيد ترتيب القائمة",
+  "Liste réorganisée"
+ ],
+ "moved above": [
+  "انتقلت إلى مرتبة أعلى",
+  "est passé devant"
+ ],
+ "moved below": [
+  "انتقلت إلى مرتبة أدنى",
+  "est passé derrière"
+ ],
+ "placed above": [
+  "أُدرجت في مرتبة أعلى",
+  "a été ajouté devant"
+ ],
+ "removed above": [
+  "حُذفت من مرتبة أعلى",
+  "a été retiré des rangs supérieurs"
+ ],
+ "ranking changes": [
+  "تغييرات في الترتيب",
+  "changements de rang"
+ ],
+ "levels entered the ranks above": [
+  "مراحل دخلت المراتب الأعلى",
+  "niveaux ont rejoint les rangs supérieurs"
+ ],
+ "levels left the ranks above": [
+  "مراحل غادرت المراتب الأعلى",
+  "niveaux ont quitté les rangs supérieurs"
+ ],
+ "saved, but audit logging failed.": [
+  "تم الحفظ وتعذّر تسجيل الإجراء.",
+  "Modifications enregistrées, mais sans journalisation."
+ ],
+ "archived": [
+  "مؤرشفة",
+  "Archivé"
+ ],
+ "legacy": [
+  "قديمة",
+  "Archives"
+ ],
+ "close menu": [
+  "إغلاق القائمة",
+  "Fermer le menu"
+ ],
+ "open menu": [
+  "فتح القائمة",
+  "Ouvrir le menu"
+ ],
+ "you are banned from submitting records.": [
+  "أنت ممنوع من إرسال الإنجازات.",
+  "Vous ne pouvez plus envoyer de records."
+ ],
+ "could not verify your discord membership. please try again.": [
+  "تعذّر التحقق من عضويتك في ديسكورد. حاول مجددًا.",
+  "Vérification Discord impossible. Réessayez."
+ ],
+ "join the gd syria discord server and finish membership screening before signing in.": [
+  "انضم إلى خادم GD Syria وأكمل التحقق من العضوية قبل الدخول.",
+  "Rejoignez le serveur Discord GD Syria et terminez la vérification avant de vous connecter."
+ ],
+ "watch video": [
+  "مشاهدة الفيديو",
+  "Voir la vidéo"
+ ],
+ "watch on medal": [
+  "مشاهدة على ميدال",
+  "Voir sur Medal"
+ ],
+ "watch on tiktok": [
+  "مشاهدة على تيك توك",
+  "Voir sur TikTok"
+ ],
+ "watch on twitch": [
+  "مشاهدة على تويتش",
+  "Voir sur Twitch"
+ ],
+ "watch on vimeo": [
+  "مشاهدة على فيميو",
+  "Voir sur Vimeo"
+ ],
+ "watch on youtube": [
+  "مشاهدة على يوتيوب",
+  "Voir sur YouTube"
+ ],
+ "avatar preview": [
+  "معاينة الصورة",
+  "Aperçu de l’avatar"
+ ],
+ "connected discord account": [
+  "حساب ديسكورد المرتبط",
+  "Compte Discord associé"
+ ],
+ "discord avatar refreshed": [
+  "تم تحديث صورة ديسكورد",
+  "Avatar Discord actualisé"
+ ],
+ "failed to refresh avatar": [
+  "تعذّر تحديث الصورة",
+  "Actualisation de l’avatar impossible"
+ ],
+ "failed to save settings": [
+  "تعذّر حفظ الإعدادات",
+  "Enregistrement impossible"
+ ],
+ "failed to submit merge request": [
+  "تعذّر إرسال طلب الدمج",
+  "Envoi de la demande de fusion impossible"
+ ],
+ "merge request submitted for review": [
+  "أُرسل طلب الدمج للمراجعة",
+  "Demande de fusion envoyée"
+ ],
+ "could not load the audit log.": [
+  "تعذّر تحميل سجل التدقيق.",
+  "Chargement du journal impossible."
+ ],
+ "could not load the audit log. try refreshing.": [
+  "تعذّر تحميل سجل التدقيق. حاول تحديث الصفحة.",
+  "Impossible de charger le journal. Actualisez la page."
+ ],
+ "no matching actions.": [
+  "لا إجراءات مطابقة.",
+  "Aucune action correspondante."
+ ],
+ "no staff actions recorded yet.": [
+  "لم تُسجّل إجراءات للفريق بعد.",
+  "Aucune action enregistrée."
+ ],
+ "profile updated.": [
+  "تم تحديث الملف.",
+  "Profil mis à jour."
+ ],
+ "record updated.": [
+  "تم تحديث الإنجاز.",
+  "Record mis à jour."
+ ],
+ "choose two different existing players.": [
+  "اختر لاعبين مختلفين موجودين.",
+  "Sélectionnez deux joueurs distincts."
+ ],
+ "different videos": [
+  "فيديوهات مختلفة",
+  "Vidéos différentes"
+ ],
+ "same video": [
+  "الفيديو نفسه",
+  "Même vidéo"
+ ],
+ "discord linked": [
+  "ديسكورد مرتبط",
+  "Discord associé"
+ ],
+ "no discord link": [
+  "ديسكورد غير مرتبط",
+  "Discord non associé"
+ ],
+ "merge request failed.": [
+  "فشل طلب الدمج.",
+  "Échec de la demande."
+ ],
+ "missing account": [
+  "حساب مفقود",
+  "Compte introuvable"
+ ],
+ "refresh and check the request status.": [
+  "حدّث الصفحة وتحقق من حالة الطلب.",
+  "Actualisez la page et vérifiez l’état de la demande."
+ ],
+ "request declined.": [
+  "رُفض الطلب.",
+  "Demande refusée."
+ ],
+ "this request has no distinct source and target. decline it and ask for the previous username.": [
+  "الحسابان متطابقان. ارفض الطلب واسأل عن اسم المستخدم السابق.",
+  "Les comptes sont identiques. Refusez la demande et demandez l’ancien pseudo."
+ ],
+ "changelog entry deleted.": [
+  "حُذف الحدث.",
+  "Entrée supprimée."
+ ],
+ "changelog note added.": [
+  "أُضيفت الملاحظة.",
+  "Note ajoutée."
+ ],
+ "governorate updated.": [
+  "حُدّثت المحافظة.",
+  "Gouvernorat mis à jour."
+ ],
+ "level added.": [
+  "أُضيفت المرحلة.",
+  "Niveau ajouté."
+ ],
+ "level metadata saved.": [
+  "حُفظت بيانات المرحلة.",
+  "Données du niveau enregistrées."
+ ],
+ "level moved.": [
+  "نُقلت المرحلة.",
+  "Niveau déplacé."
+ ],
+ "level removed.": [
+  "حُذفت المرحلة.",
+  "Niveau retiré."
+ ],
+ "levels synced with aredl.": [
+  "تمت مزامنة المراحل مع AREDL.",
+  "Niveaux synchronisés avec AREDL."
+ ],
+ "placeholder created.": [
+  "أُنشئ الحساب المؤقت.",
+  "Compte provisoire créé."
+ ],
+ "record added.": [
+  "أُضيف الإنجاز.",
+  "Record ajouté."
+ ],
+ "record removed.": [
+  "حُذف الإنجاز.",
+  "Record retiré."
+ ],
+ "role permissions saved.": [
+  "حُفظت صلاحيات الرتب.",
+  "Autorisations enregistrées."
+ ],
+ "staff settings saved.": [
+  "حُفظت إعدادات الفريق.",
+  "Paramètres de l’équipe enregistrés."
+ ],
+ "user banned.": [
+  "حُظر المستخدم.",
+  "Utilisateur banni."
+ ],
+ "user unbanned.": [
+  "رُفع الحظر.",
+  "Bannissement levé."
+ ],
+ "assignment updated.": [
+  "حُدّث تعيين المراجع.",
+  "Attribution mise à jour."
+ ],
+ "decision saved.": [
+  "حُفظ القرار.",
+  "Décision enregistrée."
+ ],
+ "decisions saved.": [
+  "حُفظت القرارات.",
+  "Décisions enregistrées."
+ ],
+ "staff note saved.": [
+  "حُفظت الملاحظة الخاصة.",
+  "Note interne enregistrée."
+ ],
+ "submission claimed.": [
+  "استُلم الطلب.",
+  "Dossier attribué."
+ ],
+ "submitted for another reviewer.": [
+  "أُرسل إلى مراجع آخر.",
+  "Transmis à un autre modérateur."
+ ],
+ "could not copy the level id.": [
+  "تعذّر نسخ معرّف المرحلة.",
+  "Copie de l’identifiant impossible."
+ ],
+ "give up before starting a new roulette.": [
+  "انسحب قبل بدء جولة جديدة.",
+  "Abandonnez avant de lancer une nouvelle partie."
+ ],
+ "invalid percentage.": [
+  "نسبة غير صالحة.",
+  "Pourcentage invalide."
+ ],
+ "list is currently empty.": [
+  "القائمة فارغة حاليًا.",
+  "La liste est vide."
+ ],
+ "this will overwrite the currently running roulette. continue?": [
+  "سيحل هذا محل الجولة الجارية. هل تريد المتابعة؟",
+  "Remplacer la partie en cours ?"
+ ],
+ "submission updated and returned to the queue.": [
+  "حُدّث الطلب وأُعيد إلى قائمة المراجعة.",
+  "Envoi mis à jour et remis en attente."
+ ],
+ "this submission has been accepted and is now a record. updating it will send it back into the queue.": [
+  "قُبل الطلب وأصبح إنجازًا. سيعيده التعديل إلى قائمة المراجعة.",
+  "Votre record a été accepté. Toute modification le renverra en attente de vérification."
+ ],
+ "unable to load submissions.": [
+  "تعذّر تحميل الطلبات.",
+  "Chargement des envois impossible."
+ ],
+ "unable to update submission.": [
+  "تعذّر تحديث الطلب.",
+  "Modification de l’envoi impossible."
+ ],
+ "requesting test…": [
+  "جارٍ طلب الاختبار…",
+  "Demande de test…"
+ ],
+ "test timed out. check the bot and saved server id.": [
+  "انتهت مهلة الاختبار. تحقّق من البوت ومعرّف الخادم.",
+  "Délai dépassé. Vérifiez le bot et l’identifiant du serveur."
+ ],
+ "test unavailable.": [
+  "الاختبار غير متاح.",
+  "Test indisponible."
+ ],
+ "at least": [
+  "على الأقل",
+  "Au moins"
+ ]
+}

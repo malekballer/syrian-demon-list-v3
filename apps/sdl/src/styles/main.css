@@ -151,7 +151,7 @@
 
 @font-face {
     font-family: 'Hayyakum Allah';
-    src: url('https://syrian.zone/syid-assets/fonts/HayyakumAllah/WOFF/HayyakumAllah-Regular.woff') format('woff');
+    src: url('/HayyakumAllah-Regular.woff') format('woff');
     font-weight: normal;
     font-style: normal;
 }
@@ -588,14 +588,12 @@ table.list td.level button span.level-name,
     text-shadow: 0 2px 8px rgba(0, 0, 0, 0.9) !important;
 }
 
-table.list td.level:not(.active) button:hover,
-.leaderboard-container table.completed-list td.level button:hover {
+table.list td.level:not(.active) button:hover {
     border-color: rgba(185, 167, 121, 0.6) !important;
     transform: translateX(3px) !important;
 }
 
-table.list td.level:not(.active) button:hover::before,
-.leaderboard-container table.completed-list td.level button:hover::before {
+table.list td.level:not(.active) button:hover::before {
     background: linear-gradient(90deg, rgba(0, 24, 22, 0.65) 0%, rgba(0, 38, 35, 0.35) 55%, rgba(0, 38, 35, 0.1) 100%) !important;
 }
 
@@ -1223,7 +1221,6 @@ main.loading-container {
 
 .page-list .list .level button:hover,
 .leaderboard-container table.players-list td.player button:hover,
-.leaderboard-container table.completed-list td.level button:hover,
 .home-partners-grid a:hover {
     transform: translateY(-2px);
     border-color: rgba(185, 167, 121, 0.65);
@@ -2306,5 +2303,58 @@ header {
         min-height: 0 !important;
         overflow-y: auto !important;
         overflow-x: hidden !important;
+    }
+}
+
+/* A bottom-sticky tab bar stays within the page, above the footer. */
+@media (max-width:1024px) {
+    body#app main:is(.page-list,.page-leaderboard-container) {
+        --dock-gap:calc(14px + env(safe-area-inset-bottom, 0px));
+        display:flex !important;
+        flex-direction:column !important;
+        min-height:calc(100dvh - 3.5rem) !important;
+        height:auto !important;
+        max-height:none !important;
+        overflow:visible !important;
+        padding-bottom:var(--dock-gap) !important;
+        box-sizing:border-box;
+    }
+    body#app main.page-leaderboard-container .page-leaderboard.leaderboard-container {
+        flex:1 0 auto !important;
+        display:flex !important;
+        flex-direction:column;
+        overflow:visible !important;
+    }
+    body#app main.page-leaderboard-container .board-and-profile-grid { flex:1 0 auto !important; }
+    body#app main.page-list > .mobile-tab-active,
+    body#app main.page-leaderboard-container :is(.mobile-tab-active,.board-scroll-wrap,.completions-scroll-wrap) {
+        padding-bottom:0 !important;
+        min-height:0 !important;
+        flex-shrink:0 !important;
+    }
+    body#app main .mobile-tab-switcher {
+        flex:none !important;
+        margin: auto auto 0;
+        align-self:center;
+        position:sticky !important;
+        bottom:var(--dock-gap) !important;
+        z-index:50 !important;
+    }
+    body#app main.page-list > .mobile-tab-active { margin-bottom:1rem !important; }
+    body#app main.page-leaderboard-container .board-and-profile-grid { margin-bottom:1rem; }
+}
+
+body#app.dark.no-bg-pattern { background-image:none !important; }
+body#app.dark.no-bg-pattern[data-liquid-glass]::before,
+body#app.dark.no-bg-pattern[data-liquid-glass]::after { display:none !important; }
+@media (min-width:1025px) {
+    body#app main:is(.page-list,.page-leaderboard-container,.admin-panel-page) {
+        box-sizing:border-box !important;
+        width:100% !important;
+        padding-inline:calc(var(--desktop-gutter) + var(--desktop-panel-gap)) !important;
+    }
+    body#app main.page-leaderboard-container .page-leaderboard { padding-inline:0 !important; }
+    body#app .submit-layout, body#app .home-page-wrapper {
+        width:calc(100% - 2 * (var(--desktop-gutter) + var(--desktop-panel-gap))) !important;
     }
 }

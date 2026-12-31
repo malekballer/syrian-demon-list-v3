@@ -1,10 +1,9 @@
-import { getSyrianEntries, insertEntry } from '@/lib/admin-levels';
+import { getSyrianEntries, placeLevel } from '@/lib/admin-levels';
 import { NextResponse } from 'next/server';
 import { revalidatePath } from 'next/cache';
-import { getSupabaseAdmin } from '@arab-gd/shared';
 import { requirePermission } from '@/lib/admin-auth';
 import { logAdminAction } from '@/lib/admin-audit';
-import { extractTagNames, getAredlCreators, getAredlLevel, getAredlLevels, getGdbrowserLevel, logActivity, upsertDemon } from '@/lib/aredl';
+import { extractTagNames, getAredlCreators, getAredlLevel, getAredlLevels, getGdbrowserLevel, upsertDemon } from '@/lib/aredl';
 
 export async function POST(request: Request) {
   const auth = await requirePermission('add_level');
@@ -49,29 +48,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: 'Level is already on the Syrian list.' }, { status: 409 });
     }
     const aredlRank = summary.position || null;
-    const position = await insertEntry(entries, demon.id, aredlRank);
-    const admin = getSupabaseAdmin();
-
-    const orderedEntries = [...(entries || [])].sort((a, b) => (a.position || 0) - (b.position || 0));
-    const neighborIds = [
-      orderedEntries[position - 2]?.demon_id,
-      orderedEntries[position - 1]?.demon_id,
-    ].filter((id): id is number => id !== undefined);
-    const { data: neighbors } = neighborIds.length
-      ? await admin.from('demons').select('id, name').in('id', neighborIds)
-      : { data: [] as Array<{ id: number; name: string }> };
-    const above = neighbors?.find((neighbor) => neighbor.id === neighborIds[0])?.name || 'none';
-    const below = neighbors?.find((neighbor) => neighbor.id === neighborIds[1])?.name || 'none';
-
-    await logActivity('level_placed', {
-      level_id: demon.id,
-      gd_level_id: numericId,
-      level_name: demon.name,
-      message: `${demon.name} has been placed at #${position}, above ${above} and below ${below}`,
-      position,
-      aredl_rank: aredlRank,
-      author: auth.player.username,
-    }, `level_placed:${demon.id}:${position}`);
+    const position = await placeLevel(entries, demon, numericId, aredlRank, auth.player.username);
     revalidatePath('/', 'layout');
     return NextResponse.json({ success: true, demon, position, auditLogged: await logAdminAction(auth.player, 'Level added', String(numericId)) });
   } catch (e) {

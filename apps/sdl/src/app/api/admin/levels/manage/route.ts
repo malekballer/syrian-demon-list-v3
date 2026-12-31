@@ -3,7 +3,7 @@ import { revalidatePath } from 'next/cache';
 import { getSupabaseAdmin } from '@arab-gd/shared';
 import { requirePermission } from '@/lib/admin-auth';
 import { logAdminAction } from '@/lib/admin-audit';
-import { extractTagNames, getAredlCreators, getAredlLevel, getAredlLevels, logActivity } from '@/lib/aredl';
+import { extractTagNames, getAredlCreators, getAredlLevel, getAredlLevels, verifierName, logActivity } from '@/lib/aredl';
 import { getSyrianEntries, inGroups, saveOrder } from '@/lib/admin-levels';
 
 export async function POST(request: Request) {
@@ -19,7 +19,7 @@ export async function POST(request: Request) {
       const demonId = Number(body.demonId);
       if (!demonId) return NextResponse.json({ error: 'demonId is required.' }, { status: 400 });
       const updates: Record<string, unknown> = {};
-      for (const key of ['name', 'creator', 'creators', 'verifier', 'publisher', 'video_url', 'percent_to_qualify', 'tags', 'thumbnail_url', 'is_platformer', 'password']) {
+      for (const key of ['name', 'creator', 'creators', 'verifier', 'publisher', 'video_url', 'tags', 'thumbnail_url', 'is_platformer', 'password']) {
         if (body[key] !== undefined) updates[key] = body[key];
       }
       const { data, error } = await admin.from('demons').update(updates).eq('id', demonId).select().single();
@@ -71,17 +71,20 @@ export async function POST(request: Request) {
       if (!current) return NextResponse.json({ error: 'Level is not on the Syrian list.' }, { status: 404 });
       const { error } = await admin.from('list_entries').delete().eq('list_id', 'syrian').eq('demon_id', demonId);
       if (error) throw error;
-      await saveOrder(entries, entries.filter(entry => entry.demon_id !== demonId));
       const { data: removedLevel } = await admin.from('demons').select('name').eq('id', demonId).maybeSingle();
       const levelName = removedLevel?.name || `Level ${demonId}`;
-      await logActivity('removed', {
-        level_id: demonId,
-        level_name: levelName,
-        message: `${levelName} has been removed from the list`,
-        position: current?.position,
-        author: auth.player.username,
-      });
-      revalidatePath('/', 'layout');
+      try {
+        await logActivity('removed', {
+          level_id: demonId,
+          level_name: levelName,
+          message: `${levelName} has been removed from the list`,
+          position: current?.position,
+          author: auth.player.username,
+        });
+      } finally {
+        await saveOrder(entries, entries.filter(entry => entry.demon_id !== demonId));
+        revalidatePath('/', 'layout');
+      }
       return NextResponse.json({ success: true, auditLogged: await logAdminAction(auth.player, 'Level removed', String(demonId)) });
     }
 
@@ -109,6 +112,7 @@ export async function POST(request: Request) {
       if (demon) {
         const { error: updateError } = await admin.from('demons').update({
           name: detailed.name,
+          ...(verifierName(detailed) ? { verifier: verifierName(detailed) } : {}),
           creator: creatorNames[0] || publisher,
           creators: creatorNames,
           publisher,

@@ -1,3 +1,5 @@
+import VersionCheck from '@/components/VersionCheck';
+import { publicVersion } from '@/lib/public-version';
 import { profileMetadata } from '@/lib/share';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
@@ -33,10 +35,12 @@ export default async function PlayerPage({ params }: Props) {
   const allPlayers = [...allLeaderboardData.leaderboard, ...allLeaderboardData.unrankedPlayers];
   const playerIndex = allPlayers.findIndex(p => p.user.toLowerCase() === player.user.toLowerCase());
 
-  return <PlayerClient 
+  return <>
+  <VersionCheck scope="leaderboard" version={await publicVersion('leaderboard')} />
+  <PlayerClient 
     player={player}
     editors={editors}
     playerIndex={playerIndex}
     allPlayers={allPlayers}
-  />;
+  /></>;
 }

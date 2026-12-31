@@ -1,3 +1,5 @@
+import { victorOrder } from './victor-order';
+import {withDates,mediaEntries} from '@/lib/media-data';
 import { cache } from 'react';
 import { unstable_cache } from 'next/cache';
 import {
@@ -26,7 +28,6 @@ export interface LevelWithRecords {
   publisher: string | null;
   video_url: string | null;
   showcase_video_url: string | null;
-  percent_to_qualify: number;
   tags: string[];
   thumbnail_url: string | null;
   password: string | null;
@@ -36,10 +37,11 @@ export interface LevelWithRecords {
   records: {
     user: string;
     pfp: string;
-    percent: number;
     link: string;
     mobile: boolean;
     createdAt?: string;
+    uploadedAt?: string | null;
+    sortDate?: string;
     id?: string;
   }[];
 }
@@ -92,6 +94,8 @@ export interface LeaderboardEntry {
     score: number;
     link: string;
     levelId: number | null;
+    tags?: string[];
+    device?: string;
   }>;
   completed: Array<{
     rank: number;
@@ -99,14 +103,8 @@ export interface LeaderboardEntry {
     score: number;
     link: string;
     levelId: number | null;
-  }>;
-  progressed: Array<{
-    rank: number;
-    level: string;
-    percent: number;
-    score: number;
-    link: string;
-    levelId: number | null;
+    tags?: string[];
+    device?: string;
   }>;
   pfp_url: string | null;
   governorate: string | null;
@@ -129,11 +127,11 @@ export interface LeaderboardData {
 // Share the three reads when home needs both rankings in a single render.
 const loadRanks = cache(() => getRankedList('syrian'));
 const loadRecords = cache(async () =>
-  (await getApprovedRecords('syrian')).filter(record => record.is_private !== true)
+  withDates((await getApprovedRecords('syrian')).filter(record => record.progress === 100 && record.is_private !== true))
 );
 const loadBans = cache(getBannedUsernames);
 
-async function fetchSdlDataUncached(): Promise<SdlPageData> {
+export async function fetchSdlDataUncached(): Promise<SdlPageData> {
   const [rankedList, allApprovedRecords, bannedUsernames] = await Promise.all([
     loadRanks(),
     loadRecords(),
@@ -150,23 +148,18 @@ async function fetchSdlDataUncached(): Promise<SdlPageData> {
     existing.push({
       user: username,
       pfp,
-      percent: record.progress,
       link: record.video_url,
       mobile: record.notes?.toLowerCase().includes('mobile') || false,
       createdAt: record.created_at,
+      uploadedAt: record.sort_date || record.video_uploaded_at,
+      sortDate: record.sort_date || record.video_uploaded_at || record.created_at,
       id: String(record.id),
     });
     recordsByDemon.set(record.demon_id, existing);
   }
 
   for (const records of recordsByDemon.values()) {
-    records.sort((a, b) => {
-      if (b.percent !== a.percent) return b.percent - a.percent;
-      const createdA = a.createdAt || '';
-      const createdB = b.createdAt || '';
-      if (createdA !== createdB) return createdA.localeCompare(createdB);
-      return (a.id || '').localeCompare(b.id || '');
-    });
+    records.sort(victorOrder);
   }
 
   const levels = rankedList
@@ -180,9 +173,8 @@ async function fetchSdlDataUncached(): Promise<SdlPageData> {
       verifier: level.verifier,
       publisher: level.publisher,
       video_url: level.video_url,
-      showcase_video_url: recordsByDemon.get(level.id)?.find((record) => getEmbedUrl(record.link))?.link
+      showcase_video_url: recordsByDemon.get(level.id)?.[0]?.link
         || (getEmbedUrl(level.video_url || '') ? level.video_url : null),
-      percent_to_qualify: level.percent_to_qualify,
       tags: level.tags,
       thumbnail_url: level.thumbnail_url,
       password: level.password,
@@ -200,7 +192,7 @@ async function fetchSdlDataUncached(): Promise<SdlPageData> {
 const getCachedSdlData = unstable_cache(async () => {
   const data = await fetchSdlDataUncached();
   return { ...data, bannedUsernames: [...data.bannedUsernames] };
-}, ['sdl-data-v2'], { revalidate: 60 });
+}, ['sdl-data-v4'], { revalidate: 60 });
 
 export const getSdlData = cache(async (): Promise<SdlPageData> => {
   const data = await getCachedSdlData();
@@ -224,11 +216,7 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
   const activeLevels = rankedList.filter((level) => (activeRecordCountByDemon.get(level.id) || 0) > 0);
   const totalLevels = activeLevels.length;
 
-  const levelIdByName = new Map<string, { rank: number; levelId: number; gdLevelId: number | null }>();
-  activeLevels.forEach((level, index) => {
-    const rank = index + 1;
-    levelIdByName.set(level.name.trim().toLowerCase(), { rank, levelId: level.id, gdLevelId: level.gd_level_id });
-  });
+  const byDemon = new Map(activeLevels.map((level,index) => [level.id, {level,rank:index+1}]));
 
   const playerMap = new Map<string, LeaderboardEntry>();
   const backgroundByGdLevelId = new Map<string, string>();
@@ -238,8 +226,14 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
     }
   });
 
-  // Initialize playerMap with ALL Syrian players (not just those with records)
+  // Imported memberships alone also include Arab AREDL placeholders.
+  const roster:Record<string,boolean>=JSON.parse((await mediaEntries('sdl_members')).get('syrian:membership')||'{}');
+  const approvedIds = new Set(allApprovedRecords.map(record => record.player_id));
   allSyrianPlayers.forEach((player) => {
+    if(!approvedIds.has(player.id)){
+      if(roster[player.id]===false)return;
+      if(!player.governorate && !(player.country_code==='SY' && roster[player.id]===true))return;
+    }
     if (!player?.username) return;
     
     const key = player.username.trim().toLowerCase();
@@ -262,7 +256,6 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
       total: 0,
       verified: [],
       completed: [],
-      progressed: [],
       pfp_url: pfp,
       governorate: player.governorate || null,
       bio: player.bio || null,
@@ -287,14 +280,11 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
     const key = player.username.trim().toLowerCase();
     if (bannedUsernames.has(key)) return;
 
-    const levelInfo = levelIdByName.get(record.demon_id.toString()) || 
-                      Array.from(levelIdByName.values()).find(l => l.levelId === record.demon_id);
-
+    const levelInfo = byDemon.get(record.demon_id);
     if (!levelInfo) return;
-
-    const { rank, levelId, gdLevelId } = levelInfo;
-    const levelData = activeLevels.find(l => l.id === levelId);
-    const earnedScore = scoreSdl(rank, record.progress, levelData?.percent_to_qualify || 0, totalLevels);
+    const {rank,level:levelData} = levelInfo;
+    const gdLevelId = levelData.gd_level_id;
+    const earnedScore = scoreSdl(rank, 100, 100, totalLevels);
 
     // Player should already exist in playerMap from allSyrianPlayers init
     let playerEntry = playerMap.get(key);
@@ -316,7 +306,6 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
         total: 0,
         verified: [],
         completed: [],
-        progressed: [],
         pfp_url: pfp,
         governorate: player.governorate || null,
         bio: player.bio || null,
@@ -326,6 +315,7 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
         twitter: player.socials?.twitter || null,
         tiktok: player.socials?.tiktok || null,
         discord_tag: discordTag,
+        socials: { ...(player.socials || {}) },
       };
       playerMap.set(key, playerEntry);
     }
@@ -333,34 +323,22 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
     const recordObj = {
       rank,
       level: levelData?.name || 'Unknown',
+      tags: levelData?.tags ?? [],
+      device: record.platform || undefined,
       score: earnedScore,
       link: record.video_url,
       levelId: gdLevelId,
     };
 
-    if (record.progress >= 100) {
-      const existsIndex = playerEntry.completed.findIndex(c => c.level === recordObj.level);
-      if (existsIndex !== -1) {
-        playerEntry.total -= playerEntry.completed[existsIndex].score;
-        playerEntry.completed[existsIndex] = recordObj;
-        playerEntry.total += earnedScore;
-      } else {
-        const verifiedExists = playerEntry.verified.findIndex(v => v.level === recordObj.level);
-        if (verifiedExists === -1) {
-          playerEntry.completed.push(recordObj);
-          playerEntry.total += earnedScore;
-        }
-      }
+    const existsIndex = playerEntry.completed.findIndex(c => c.level === recordObj.level);
+    if (existsIndex !== -1) {
+      playerEntry.total -= playerEntry.completed[existsIndex].score;
+      playerEntry.completed[existsIndex] = recordObj;
+      playerEntry.total += earnedScore;
     } else {
-      const identicalIndex = playerEntry.progressed.findIndex(p => p.level === recordObj.level);
-      if (identicalIndex !== -1) {
-        if (record.progress > playerEntry.progressed[identicalIndex].percent) {
-          playerEntry.total -= playerEntry.progressed[identicalIndex].score;
-          playerEntry.progressed[identicalIndex] = { ...recordObj, percent: record.progress };
-          playerEntry.total += earnedScore;
-        }
-      } else {
-        playerEntry.progressed.push({ ...recordObj, percent: record.progress });
+      const verifiedExists = playerEntry.verified.findIndex(v => v.level === recordObj.level);
+      if (verifiedExists === -1) {
+        playerEntry.completed.push(recordObj);
         playerEntry.total += earnedScore;
       }
     }
@@ -372,8 +350,13 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
   playerMap.forEach((player) => {
     player.verified.sort((a, b) => a.rank - b.rank);
     player.completed.sort((a, b) => a.rank - b.rank);
-    player.progressed.sort((a, b) => a.rank - b.rank);
 
+    const wins = [...player.completed, ...player.verified].sort((a,b) => a.rank - b.rank);
+    if (player.socials?.hide_profile_banner === 'true') {
+      player.profile_background_url = null;
+    } else if (!player.profile_background_url && wins.length) {
+      player.profile_background_url = backgroundByGdLevelId.get(String(wins[0].levelId)) ?? null;
+    }
     const completionsCount = player.verified.length + player.completed.length;
     
     if (player.total > 0 || completionsCount > 0) {
@@ -385,7 +368,6 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
         total: 0,
         verified: [],
         completed: [],
-        progressed: [],
       });
     }
   });
@@ -405,7 +387,7 @@ export async function fetchLeaderboardData(): Promise<LeaderboardData> {
   };
 }
 
-export const getLeaderboardData = cache(unstable_cache(fetchLeaderboardData, ['leaderboard-data'], { revalidate: 60 }));
+export const getLeaderboardData = cache(unstable_cache(fetchLeaderboardData, ['leaderboard-data-v4'], { revalidate: 60, tags:['sdl-leaderboard'] }));
 
 export async function fetchPlayerProfile(username: string): Promise<LeaderboardEntry | null> {
   const data = await getLeaderboardData();
@@ -574,7 +556,7 @@ async function loadActivity(): Promise<ActivityItem[]> {
   try {
     const admin = getSupabaseAdmin();
     const [{ data, error }, { data: listEntries }] = await Promise.all([
-      admin.from('gd_activity').select('id, kind, payload, created_at').eq('list_id', 'syrian').neq('kind', 'admin_audit').order('created_at', { ascending: false }).limit(20),
+      admin.from('gd_activity').select('id, kind, payload, created_at').eq('list_id', 'syrian').neq('kind', 'admin_audit').neq('kind', 'rank_snapshot').neq('kind', 'position_edit').neq('kind','record_date').neq('kind','video_date').neq('kind','level_translation').neq('kind','sdl_members').order('created_at', { ascending: false }).limit(20),
       admin.from('list_entries').select('demon:demons(id, gd_level_id, name)').eq('list_id', 'syrian'),
     ]);
     if (error) throw error;

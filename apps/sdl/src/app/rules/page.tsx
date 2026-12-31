@@ -1,3 +1,4 @@
+import { T } from '@/components/Language';
 import { Metadata } from 'next';
 import Link from 'next/link';
 import PageTransition from '@/components/PageTransition';
@@ -72,21 +73,23 @@ export default function RulesPage() {
     <PageTransition className="info-page">
       <div className="info-container">
         <div className="info-hero">
-          <h1>Submission Rules</h1>
+          <h1><T text={"Submission Rules"}/></h1>
           <p>
-            Review every requirement before submitting. Fair, transparent, and verifiable completions keep the list
-            meaningful for everyone.
+            <T text={"Review every requirement before submitting. Fair, transparent, and verifiable completions keep the list meaningful for everyone."}/>
           </p>
         </div>
 
         <div className="info-page__rules-grid">
           {RULE_SECTIONS.map((section) => (
             <section className={`info-page__card${section.number === '05' ? ' info-page__card--wide' : ''}`} key={section.title}>
-              <h2><span>{section.number}</span> {section.title}</h2>
+              <h2><span>{section.number}</span> <T text={section.title}/></h2>
               <ul>
                 {section.points.map((point) => (
-                  <li key={point}>{point}</li>
+                  <li key={point}><T text={point}/></li>
                 ))}
+                {section.number === '04' && <li>
+                  <a href="https://docs.google.com/spreadsheets/d/1UpSH8wRfmM5NBBnCkXzV5kj2uWyoRjgMcBVBb3xIidc" target="_blank" rel="noopener noreferrer" style={{ color: '#b9a779', textDecoration: 'underline', textUnderlineOffset: '3px' }}><T text={"Check the full list of allowed and disallowed mods ↗"}/></a>
+                </li>}
               </ul>
             </section>
           ))}
@@ -94,11 +97,11 @@ export default function RulesPage() {
 
         <section className="info-page__card info-page__cta">
           <div>
-            <h2>Ready to submit your completion?</h2>
-            <p>Make sure your video and record details satisfy every requirement above.</p>
+            <h2><T text={"Ready to submit your completion?"}/></h2>
+            <p><T text="Make sure your video and record details satisfy every requirement above."/></p>
           </div>
           <Link className="info-page__button" href="/submit">
-            Submit Record
+            <T text={"Submit Record"}/>
           </Link>
         </section>
       </div>

@@ -25,6 +25,7 @@ export async function GET() {
     }
 
     const resolved = await resolveAuthPlayer(user);
+    if (!resolved) return NextResponse.json({ user: null }, { status: 403 });
     return NextResponse.json({
       user: {
         id: resolved?.id || user.id,

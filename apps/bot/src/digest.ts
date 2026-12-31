@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 interface Snapshot {
   version: number;
-  records: { approvedAt: string | null; percent: number }[];
+  records: { approvedAt: string | null }[];
   changes: { date: string }[];
 }
 
@@ -43,7 +43,7 @@ export async function publishDigest() {
     throw new Error('Unexpected SDL snapshot format.');
   }
   const records = snapshot.records.filter(record => dayMatches(record.approvedAt));
-  const completions = records.filter(record => record.percent === 100).length;
+
   const changes = snapshot.changes.filter(change => dayMatches(change.date)).length;
   if (!records.length && !changes) return;
 
@@ -80,7 +80,7 @@ export async function publishDigest() {
   }
   const line = (count: number, name: string) => `${count} ${name}${count === 1 ? '' : 's'}`;
   const highlights = [
-    records.length ? `${line(records.length, 'approved record')} (${line(completions, 'full clear')})` : '',
+    records.length ? `${line(records.length, 'approved record')}` : '',
     changes ? line(changes, 'list change') : '',
   ].filter(Boolean);
   const response = await fetch('https://api.x.com/2/tweets', {

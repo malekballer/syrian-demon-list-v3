@@ -1,3 +1,5 @@
+import { revalidateTag } from 'next/cache';
+import { requestMerge } from '@/lib/merge-requests';
 import { NextResponse } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 import { cookies } from 'next/headers';
@@ -11,7 +13,6 @@ const GOVERNORATES = [
 ];
 
 const SOCIAL_KEYS = ['youtube', 'twitch', 'twitter', 'tiktok', 'instagram', 'aredl', 'pointercrate', 'spreadsheet'];
-const SOCIAL_PREFERENCE_KEYS = ['profile_bg_level_id', 'show_thumbnails', 'hide_from_leaderboard'];
 
 export async function POST(request: Request) {
   try {
@@ -44,24 +45,7 @@ export async function POST(request: Request) {
 
     if (body.action === 'merge_request') {
       const fromUsername = typeof body.fromUsername === 'string' ? body.fromUsername.trim() : '';
-      if (!fromUsername || fromUsername.length > 32) {
-        return NextResponse.json({ error: 'A valid source username is required' }, { status: 400 });
-      }
-
-      const admin = getSupabaseAdmin();
-      const { error } = await admin.from('merges').insert({
-        id: `merge_${Date.now()}`,
-        player_id: resolved.id,
-        from_username: fromUsername,
-        to_username: resolved.username,
-        status: 'pending',
-      });
-
-      if (error) {
-        return NextResponse.json({ error: error.message }, { status: 500 });
-      }
-
-      return NextResponse.json({ success: true });
+      return await requestMerge(resolved, fromUsername);
     }
 
     if (body.action === 'refresh_discord') {
@@ -136,16 +120,12 @@ export async function POST(request: Request) {
           socials[key] = val || null;
         }
       }
-      for (const key of SOCIAL_PREFERENCE_KEYS) {
-        if (key in body.socials) {
-          const val = body.socials[key];
-          if (key === 'profile_bg_level_id') {
-            const numeric = typeof val === 'number' ? val : Number(val);
-            socials[key] = Number.isFinite(numeric) && numeric > 0 ? Math.trunc(numeric) : null;
-          } else {
-            socials[key] = Boolean(val);
-          }
-        }
+      if ('hide_profile_banner' in body.socials) {
+        socials.hide_profile_banner = body.socials.hide_profile_banner === 'true' ? 'true' : null;
+      }
+      if ('profile_bg_level_id' in body.socials) {
+        const numeric = Number(body.socials.profile_bg_level_id);
+        socials.profile_bg_level_id = Number.isFinite(numeric) && numeric > 0 ? Math.trunc(numeric) : null;
       }
       updates.socials = socials;
     }
@@ -170,6 +150,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: error.message }, { status: 500 });
     }
 
+    revalidateTag('sdl-leaderboard', {expire:0});
     return NextResponse.json({
       user: {
         id: updated.id,

@@ -35,14 +35,38 @@ if (previous !== snapshot || process.env.SDL_FORCE_CAPTURE === 'true') {
   }
   async function capture(name, route, mobile, prepare) {
     await page.setViewportSize(mobile ? { width: 390, height: 844 } : { width: 1440, height: 840 });
+    await page.addInitScript(()=>{ localStorage.setItem('sdl-language','en'); localStorage.setItem('sdl-liquid-glass-alpha-v1','off'); });
     const navigation = await page.goto(new URL(route, origin).href, { waitUntil: 'domcontentloaded' });
     if (!navigation?.ok() || new URL(page.url()).origin !== origin.origin) throw new Error(`Could not load ${route}.`);
     await prepare();
     await page.evaluate(async () => {
       await document.fonts.ready;
-      const visible = [...document.images].filter(image => image.getBoundingClientRect().top < innerHeight);
-      await Promise.race([Promise.allSettled(visible.map(image => image.decode())), new Promise(resolve => setTimeout(resolve, 3000))]);
+      // Level art is a CSS background, so document.images alone misses it.
+      const visible = node => {
+        const r = node.getBoundingClientRect();
+        return r.width && r.height && r.top < innerHeight && r.bottom > 0 && r.right > 0 && r.left < innerWidth;
+      };
+      const urls = new Set();
+      for (const el of document.querySelectorAll('main [style*="background-image"]')) {
+        if (!visible(el)) continue;
+        for (const match of el.style.backgroundImage.matchAll(/url\("([^"]+)"\)/g)) urls.add(match[1]);
+      }
+      const art = [...urls].map(src => {
+        const image = new Image();
+        image.src = src;
+        return image.decode();
+      });
+      const avatars = [...document.images].filter(visible).map(image => image.decode().catch(() => {}));
+      await Promise.race([
+        Promise.all([...art, ...avatars]),
+        new Promise((_, reject) => setTimeout(() => reject(new Error('Preview images timed out')), 20000)),
+      ]);
     });
+    const video = page.locator('#videoframe:visible');
+    if (await video.count()) {
+      await video.evaluate(frame => { frame.loading = 'eager'; });
+      await page.frameLocator('#videoframe').locator('body').waitFor({ timeout: 12000 });
+    }
     await round(name, await page.screenshot(), mobile ? 20 : 28);
   }
   try {

@@ -74,7 +74,7 @@ async function getCard(kind: string, id: string, logo: Promise<string>) {
     const [portrait, ...images] = await Promise.all([avatar(player.pfp_url), ...best.map(win => thumbnail(win.levelId))]);
     return <ShareCard logo={await logo} title={player.user} portrait={portrait} rank={index < 0 ? 'Unranked' : '#' + (index + 1)}
       subtitle={player.governorate || 'Syria'} section="Hardest completions"
-      stats={[[points(player.total), 'Points'], [String(wins.length), 'Completed'], [String(player.progressed.length), 'Progress']]}
+      stats={[[points(player.total), 'Points'], [String(wins.length), 'Completed'], [String(player.verified.length), 'Verified']]}
       rows={best.map((win, i) => ({ label: win.level, value: '#' + win.rank, image: images[i] }))} />;
   }
   if (kind === 'level' && /^\d+$/.test(id)) {
@@ -83,10 +83,10 @@ async function getCard(kind: string, id: string, logo: Promise<string>) {
     const best = level.records.slice(0, 4);
     const [cover, ...faces] = await Promise.all([thumbnail(level.gd_level_id), ...best.map(record => avatar(record.pfp))]);
     return <ShareCard logo={await logo} level title={level.name} portrait={cover} rank={'#' + level.rank}
-      subtitle={level.creator ? 'By ' + level.creator : 'Syrian Demon List'}
+      subtitle={(level.publisher || level.creator) ? 'Published by ' + (level.publisher || level.creator) : 'Syrian Demon List'}
       section={'Records  ·  ' + level.records.length}
-      stats={[[String(level.gd_level_id ?? '—'), 'Level ID'], [level.percent_to_qualify + '%', 'Minimum'], [points(level.points_100), 'Points']]}
-      rows={best.map((record, i) => ({ label: record.user, value: record.percent + '%', image: faces[i] }))} />;
+      stats={[[String(level.gd_level_id ?? '—'), 'Level ID'], [String(level.records.length), 'Records'], [points(level.points_100), 'Points']]}
+      rows={best.map((record, i) => ({ label: record.user, value: 'Completed', image: faces[i] }))} />;
   }
 }
 

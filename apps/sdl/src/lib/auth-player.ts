@@ -29,35 +29,33 @@ export function findPlayer(conditions: string[]) {
     .maybeSingle();
 }
 
+// Only use the Discord identity verified by Supabase, never editable profile metadata.
+export async function verifiedMember(user: User) {
+  const id = user.identities?.find(identity => identity.provider === 'discord')?.id;
+  const guild = process.env.GD_SYRIA_GUILD_ID;
+  const token = process.env.DISCORD_BOT_TOKEN?.replace(/^Bot\s+/i, '');
+  if (!id || !/^\d{16,22}$/.test(id)) return null;
+  if (!guild || !token) throw new Error('Discord membership verification is unavailable.');
+  const response = await fetch(`https://discord.com/api/v10/guilds/${guild}/members/${id}`, {
+    headers: { Authorization: 'Bot ' + token }, cache: 'no-store', signal: AbortSignal.timeout(6000),
+  });
+  if (response.status === 404) return null;
+  if (!response.ok) throw new Error('Discord membership verification is unavailable.');
+  const member = await response.json();
+  return member.user?.id === id && !member.pending ? { id, roles: member.roles as string[] } : null;
+}
+
 export async function resolvePlayerFromAuthUser(user: User | null): Promise<ResolvedPlayer | null> {
   if (!user) return null;
   try {
-    const meta = user.user_metadata || {};
-    const discordId = meta.provider_id || meta.sub || null;
-
+    const discordId = (await verifiedMember(user))?.id;
+    if (!discordId) return null;
     const conditions = [`auth_uid.eq.${user.id}`, `id.eq.${user.id}`];
     if (discordId) conditions.push(`discord_id.eq.${discordId}`);
 
-    const { data: player } = await findPlayer(conditions);
-
-    if (!player) {
-      const fallbackName = meta.full_name || meta.name || meta.preferred_username || meta.user_name || `Player_${user.id.slice(0, 5)}`;
-      const fallbackAvatar = meta.avatar_url || meta.picture || null;
-      return {
-        id: user.id,
-        auth_uid: user.id,
-        discord_id: discordId || undefined,
-        username: fallbackName,
-        avatar_url: fallbackAvatar,
-        governorate: null,
-        is_admin: false,
-        is_editor: false,
-        staff_roles: [],
-        isEditor: false,
-        isAdmin: false,
-        permissions: [],
-      };
-    }
+    const { data: player, error } = await findPlayer(conditions);
+    if (error || !player || (player.discord_id && player.discord_id !== discordId)
+      || (player.auth_uid && player.auth_uid !== user.id)) return null;
 
     const { staffRoles, permissions } = await getPlayerPermissions(player);
     const isEditor = Boolean(player.is_admin || player.is_editor || staffRoles.length > 0);
@@ -82,20 +80,7 @@ export async function resolvePlayerFromAuthUser(user: User | null): Promise<Reso
     return resolved;
   } catch (e) {
     console.error('Error resolving auth player:', e);
-    const meta = user.user_metadata || {};
-    return {
-      id: user.id,
-      auth_uid: user.id,
-      username: meta.full_name || meta.name || `Player_${user.id.slice(0, 5)}`,
-      avatar_url: meta.avatar_url || null,
-      governorate: null,
-      is_admin: false,
-      is_editor: false,
-      staff_roles: [],
-      isEditor: false,
-      isAdmin: false,
-      permissions: [],
-    };
+    return null;
   }
 }
 

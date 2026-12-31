@@ -3,7 +3,6 @@
 import { MotionConfig } from "motion/react";
 import { createContext, useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { createClient } from '@/lib/supabase-client';
-import type { User } from '@supabase/supabase-js';
 
 export interface AuthUser {
   id: string;
@@ -20,12 +19,6 @@ export interface AuthUser {
   permissions: string[];
 }
 
-const AUTH_STORAGE_KEY = 'sdl-auth-snapshot';
-
-type AuthSnapshot = {
-  user: AuthUser | null;
-};
-
 type AuthContextValue = {
   user: AuthUser | null;
   loading: boolean;
@@ -35,35 +28,13 @@ type AuthContextValue = {
 
 const AuthContext = createContext<AuthContextValue | null>(null);
 
-function readStoredSnapshot(): AuthSnapshot | null {
-  if (typeof window === 'undefined') return null;
-
-  try {
-    const stored = window.sessionStorage.getItem(AUTH_STORAGE_KEY);
-    if (!stored) return null;
-    return JSON.parse(stored) as AuthSnapshot;
-  } catch {
-    return null;
-  }
-}
-
-function storeSnapshot(snapshot: AuthSnapshot) {
-  if (typeof window === 'undefined') return;
-
-  try {
-    window.sessionStorage.setItem(AUTH_STORAGE_KEY, JSON.stringify(snapshot));
-  } catch {
-    return;
-  }
-}
-
 export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(null);
   const [loading, setLoading] = useState(true);
 
   const applyUser = useCallback((nextUser: AuthUser | null) => {
+    document.body.classList.toggle('no-bg-pattern', !!nextUser?.disable_bg_pattern);
     setUser(nextUser);
-    storeSnapshot({ user: nextUser });
   }, []);
 
   const refreshAuth = useCallback(async () => {
@@ -79,12 +50,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, [applyUser]);
 
   useEffect(() => {
-    const storedSnapshot = readStoredSnapshot();
-    if (storedSnapshot) {
-      setUser(storedSnapshot.user);
-      setLoading(false);
-    } else {
-      void refreshAuth();
+    void refreshAuth();
+    const url = new URL(window.location.href);
+    const error = url.searchParams.get('auth');
+    if (error === 'join-guild' || error === 'unavailable') {
+      url.searchParams.delete('auth');
+      window.history.replaceState(window.history.state, '', url);
+      window.alert(error === 'join-guild' ? 'Join the GD Syria Discord server and finish membership screening before signing in.' : 'Could not verify your Discord membership. Please try again.');
     }
 
     const supabase = createClient();
@@ -124,15 +96,4 @@ export function useAuth() {
     throw new Error('useAuth must be used within an AuthProvider');
   }
   return context;
-}
-
-export function useAuthUser(): User | null {
-  const [user, setUser] = useState<User | null>(null);
-
-  useEffect(() => {
-    const supabase = createClient();
-    supabase.auth.getUser().then(({ data: { user: u } }) => setUser(u));
-  }, []);
-
-  return user;
 }

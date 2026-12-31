@@ -1,4 +1,6 @@
 import { site } from '@/lib/share';
+import VersionCheck from '@/components/VersionCheck';
+import { publicVersion } from '@/lib/public-version';
 import type { Metadata } from 'next';
 import { Suspense } from 'react';
 import Client from './leaderboard-client';
@@ -31,12 +33,13 @@ export const metadata: Metadata = {
   },
 };
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export default async function LeaderboardPage() {
   const [data, editors] = await Promise.all([getLeaderboardData(), fetchEditors()]);
   return (
     <Suspense fallback={null}>
+      <VersionCheck scope="leaderboard" version={await publicVersion('leaderboard')} />
       <Client
         initialLeaderboard={data.leaderboard}
         initialUnranked={data.unrankedPlayers}

@@ -1,8 +1,11 @@
+import { getTimeline } from '@/lib/position-data';
+import VersionCheck from '@/components/VersionCheck';
+import { publicVersion } from '@/lib/public-version';
 import { findLevel, levelMetadata } from '@/lib/share';
 import { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { Suspense } from 'react';
-import { getSdlData, fetchEditors, fetchActivity } from '@/lib/sdl-data';
+import { getSdlData, fetchActivity } from '@/lib/sdl-data';
 import ListClient from '@/app/list-client';
 
 interface Props {
@@ -14,13 +17,12 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return levelMetadata(await findLevel(id));
 }
 
-export const revalidate = 60;
+export const revalidate = 0;
 
 export default async function ListPage({ params }: Props) {
   const { id } = await params;
-  const [levelsData, editors, activity] = await Promise.all([
+  const [levelsData, activity] = await Promise.all([
     getSdlData(),
-    fetchEditors(),
     fetchActivity(),
   ]);
   
@@ -35,7 +37,8 @@ export default async function ListPage({ params }: Props) {
   
   return (
     <Suspense fallback={null}>
-      <ListClient initialLevels={levels} initialSelectedIndex={selectedIndex} initialEditors={editors} initialActivity={activity} initialDetail />
+      <VersionCheck scope="list" version={await publicVersion('list')} />
+      <ListClient timeline={await getTimeline()} initialLevels={levels} initialSelectedIndex={selectedIndex} initialActivity={activity} initialDetail />
     </Suspense>
   );
 }

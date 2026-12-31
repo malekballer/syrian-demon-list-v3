@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from '@/components/Language';
+import { LanguageProvider } from './Language';
 import { createContext, useContext, useEffect, useRef, useState, type ReactNode } from "react";
 
 const preferenceKey = "sdl-liquid-glass-alpha-v1";
@@ -89,19 +91,20 @@ export function LiquidGlassProvider({ children }: { children: ReactNode }) {
 
   return (
     <GlassContext.Provider value={{ enabled, activate, disable }}>
-      {children}
-      {engineError && enabled && <span role="status" className="glass-alpha-status">Liquid Glass is using simplified rendering.</span>}
+      <LanguageProvider saveTheme={on=>on ? activate() : disable()}>{children}
+      {engineError && enabled && <span role="status" className="glass-alpha-status"><T text="Liquid Glass is using simplified rendering."/></span>}
       <dialog className="glass-alpha-dialog" ref={dialog} aria-labelledby="glass-alpha-title" aria-describedby="glass-alpha-detail">
-        <p className="glass-alpha-stage">Experimental appearance · Warning {step + 1} of {warnings.length}</p>
+        <p className="glass-alpha-stage"><T text="Experimental appearance"/> · <T text="Warning"/> {step + 1} / {warnings.length}</p>
         <div aria-live="polite" aria-atomic="true">
-          <h2 id="glass-alpha-title">{warning.title}</h2>
-          <p id="glass-alpha-detail">{warning.detail}</p>
+          <h2 id="glass-alpha-title"><T text={warning.title}/></h2>
+          <p id="glass-alpha-detail"><T text={warning.detail}/></p>
         </div>
         <div className="glass-alpha-actions">
-          <button type="button" autoFocus onClick={() => dialog.current?.close()}>Keep standard appearance</button>
-          <button type="button" onClick={confirm}>{warning.next}</button>
+          <button type="button" autoFocus onClick={() => dialog.current?.close()}><T text={"Keep standard appearance"}/></button>
+          <button type="button" onClick={confirm}><T text={warning.next}/></button>
         </div>
       </dialog>
+    </LanguageProvider>
     </GlassContext.Provider>
   );
 }
@@ -111,13 +114,13 @@ export function LiquidGlassSettings() {
   return (
     <section className="account-card">
       <div className="account-card-heading">
-        <span>Site Appearance</span>
-        <small>Changes apply to this browser</small>
+        <span><T text={"Site Appearance"}/></span>
+        <small><T text={"Changes apply to this browser"}/></small>
       </div>
       <div className="account-toggle-row glass-settings-row">
         <div>
-          <strong>Liquid Glass · Alpha</strong>
-          <p>Experimental refraction and animations that may cause rendering bugs or slowdowns.</p>
+          <strong><T text="Liquid Glass · Alpha"/></strong>
+          <p><T text={"Experimental refraction and animations that may cause rendering bugs or slowdowns."}/></p>
         </div>
         <button
           type="button"
@@ -125,7 +128,7 @@ export function LiquidGlassSettings() {
           aria-haspopup={enabled ? undefined : "dialog"}
           onClick={enabled ? disable : activate}
         >
-          {enabled ? "Turn off Liquid Glass" : "Try Liquid Glass"}
+          <T text={enabled ? "Turn off Liquid Glass" : "Try Liquid Glass"}/>
         </button>
       </div>
     </section>
